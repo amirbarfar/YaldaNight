@@ -1,21 +1,37 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { toPng } from "html-to-image";
 import hafezData from "@/data/hafez.json";
 import { HafezPoem } from "@/types/yalda";
 import { toPersianDigits } from "@/lib/persian";
-import { StoryCardPreview } from "./StoryCardPreview";
+import {
+  STORY_THEMES,
+  StoryCardPreview,
+  StoryThemeId,
+} from "./StoryCardPreview";
 
 const POEMS = hafezData as HafezPoem[];
 
 export function FalSection() {
   const [selectedPoem, setSelectedPoem] = useState<HafezPoem | null>(null);
   const [isDivining, setIsDivining] = useState(false);
+  const [shufflingVerse, setShufflingVerse] = useState("");
   const [isDownloading, setIsDownloading] = useState(false);
+  const [copiedFal, setCopiedFal] = useState(false);
   const [customWish, setCustomWish] = useState("");
+  const [themeId, setThemeId] = useState<StoryThemeId>("parchment");
   const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isDivining) return;
+    const interval = setInterval(() => {
+      const randomPoem = POEMS[Math.floor(Math.random() * POEMS.length)];
+      setShufflingVerse(randomPoem.firstHemistich);
+    }, 140);
+    return () => clearInterval(interval);
+  }, [isDivining]);
 
   const drawFortune = () => {
     setIsDivining(true);
@@ -23,17 +39,19 @@ export function FalSection() {
       const nextPoem = POEMS[Math.floor(Math.random() * POEMS.length)];
       setSelectedPoem(nextPoem);
       setIsDivining(false);
-    }, 950);
+    }, 1150);
   };
 
   const handleDownloadStory = async () => {
     if (!cardRef.current || isDownloading) return;
     setIsDownloading(true);
+    const activeTheme =
+      STORY_THEMES.find((item) => item.id === themeId) ?? STORY_THEMES[0];
     try {
       const dataUrl = await toPng(cardRef.current, {
         cacheBust: true,
         pixelRatio: 3,
-        backgroundColor: "#FAF6EE",
+        backgroundColor: activeTheme.bg,
       });
       const link = document.createElement("a");
       link.download = `yalda-hafez-${selectedPoem?.ghazalNumber ?? "fal"}.png`;
@@ -41,6 +59,21 @@ export function FalSection() {
       link.click();
     } finally {
       setIsDownloading(false);
+    }
+  };
+
+  const handleCopyPoem = async () => {
+    if (!selectedPoem) return;
+    const text = `فال شب یلدا (غزل ${toPersianDigits(
+      selectedPoem.ghazalNumber
+    )} حافظ):\n\n${selectedPoem.firstHemistich}\n${
+      selectedPoem.secondHemistich
+    }\n\nتعبیر: ${selectedPoem.interpretation}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedFal(true);
+      setTimeout(() => setCopiedFal(false), 2500);
+    } catch {
     }
   };
 
@@ -60,8 +93,8 @@ export function FalSection() {
           تفال به دیوان حافظ
         </h2>
         <p className="text-sm sm:text-base text-secondary leading-relaxed">
-          نیت کنید، فال شب یلدای خود را بگیرید و کارت استوری اختصاصی‌اش را
-          برای دوستانتان بفرستید.
+          نیت کنید، فال شب یلدای خود را بگیرید و کارت استوری اختصاصی‌اش را با
+          طرح دلخواه برای دوستانتان بفرستید.
         </p>
       </motion.div>
 
@@ -71,26 +104,69 @@ export function FalSection() {
             key="fal-idle"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96 }}
+            exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.5 }}
-            className="py-10 sm:py-16 px-6 text-center flex flex-col items-center"
+            className="py-8 sm:py-14 px-6 text-center flex flex-col items-center"
           >
-            <motion.svg
-              viewBox="0 0 80 80"
-              className="w-20 h-20 text-gold mb-6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.3"
-              animate={{ rotate: [0, 360] }}
-              transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-              aria-hidden="true"
-            >
-              <circle cx="40" cy="40" r="34" strokeDasharray="3 5" />
-              <circle cx="40" cy="40" r="22" stroke="var(--accent-ruby)" strokeOpacity="0.6" />
-              <path d="M40 12v10M40 58v10M12 40h10M58 40h10" />
-            </motion.svg>
+            <div className="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center mb-6">
+              <motion.svg
+                viewBox="0 0 180 180"
+                className="w-full h-full overflow-visible"
+                fill="none"
+                aria-hidden="true"
+              >
+                <g transform="translate(90, 90)">
+                  <motion.circle
+                    cx="0"
+                    cy="0"
+                    r="80"
+                    stroke="var(--accent-gold)"
+                    strokeWidth="1.2"
+                    strokeDasharray="4 6"
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 55, repeat: Infinity, ease: "linear" }}
+                  />
+                  <motion.rect
+                    x="-46"
+                    y="-46"
+                    width="92"
+                    height="92"
+                    stroke="var(--accent-gold)"
+                    strokeWidth="1.3"
+                    strokeOpacity="0.7"
+                    animate={{ rotate: -360 }}
+                    transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
+                  />
+                  <motion.rect
+                    x="-46"
+                    y="-46"
+                    width="92"
+                    height="92"
+                    stroke="var(--accent-ruby)"
+                    strokeWidth="1.3"
+                    strokeOpacity="0.7"
+                    initial={{ rotate: 45 }}
+                    animate={{ rotate: 405 }}
+                    transition={{ duration: 75, repeat: Infinity, ease: "linear" }}
+                  />
+                  <circle
+                    cx="0"
+                    cy="0"
+                    r="24"
+                    fill="var(--accent-ruby)"
+                    fillOpacity="0.1"
+                    stroke="var(--accent-ruby)"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z"
+                    fill="var(--accent-gold)"
+                  />
+                </g>
+              </motion.svg>
+            </div>
 
-            <h3 className="text-xl sm:text-2xl font-bold text-primary mb-3">
+            <h3 className="font-display text-2xl sm:text-3xl text-primary mb-3">
               چشم‌ها را ببندید و نیت کنید
             </h3>
             <p className="text-sm text-secondary max-w-md leading-relaxed mb-8">
@@ -101,9 +177,9 @@ export function FalSection() {
             <motion.button
               type="button"
               onClick={drawFortune}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="rounded-full bg-ruby px-8 py-4 text-sm sm:text-base font-bold text-[#FAF6EE] shadow-[0_12px_32px_rgba(155,27,48,0.28)] transition-colors hover:bg-ruby/90 cursor-pointer"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.96 }}
+              className="rounded-full bg-ruby px-9 py-4 text-sm sm:text-base font-bold text-[#FAF6EE] shadow-[0_12px_32px_rgba(155,27,48,0.28)] transition-colors hover:bg-ruby/90 cursor-pointer"
             >
               نیت کن و فال بگیر
             </motion.button>
@@ -117,15 +193,18 @@ export function FalSection() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.03 }}
             transition={{ duration: 0.35 }}
-            className="py-20 px-6 text-center flex flex-col items-center justify-center"
+            className="py-24 px-6 text-center flex flex-col items-center justify-center"
           >
             <motion.div
               animate={{ rotate: 360, scale: [1, 1.12, 1] }}
-              transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+              transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
               className="w-16 h-16 rounded-full border-2 border-gold border-t-ruby mb-6"
             />
-            <p className="text-base sm:text-lg font-medium text-primary">
+            <p className="text-base sm:text-lg font-bold text-primary mb-2">
               در حال گشودن دیوان خواجه شیراز...
+            </p>
+            <p className="font-display text-xl text-ruby/80 h-8">
+              {shufflingVerse}
             </p>
           </motion.div>
         )}
@@ -167,7 +246,36 @@ export function FalSection() {
                 </p>
               </div>
 
-              <div className="pt-2">
+              <div>
+                <span className="block text-xs font-medium text-secondary mb-2.5">
+                  انتخاب رنگ کارت استوری
+                </span>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {STORY_THEMES.map((theme) => {
+                    const isSelected = theme.id === themeId;
+                    return (
+                      <button
+                        key={theme.id}
+                        type="button"
+                        onClick={() => setThemeId(theme.id)}
+                        className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-all cursor-pointer ${
+                          isSelected
+                            ? "border-ruby bg-ruby/10 text-ruby font-bold"
+                            : "border-gold-subtle bg-surface text-secondary hover:text-primary"
+                        }`}
+                      >
+                        <span
+                          className="w-3 h-3 rounded-full border border-gold/50"
+                          style={{ backgroundColor: theme.bg }}
+                        />
+                        <span>{theme.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
                 <label
                   htmlFor="custom-wish"
                   className="block text-xs font-medium text-secondary mb-2"
@@ -185,7 +293,7 @@ export function FalSection() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <motion.button
                   type="button"
                   onClick={handleDownloadStory}
@@ -203,8 +311,16 @@ export function FalSection() {
 
                 <button
                   type="button"
+                  onClick={handleCopyPoem}
+                  className="rounded-full border border-gold-subtle bg-surface px-5 py-3.5 text-sm font-medium text-primary hover:border-gold transition-colors cursor-pointer"
+                >
+                  {copiedFal ? "کپی شد ✓" : "کپی متن فال"}
+                </button>
+
+                <button
+                  type="button"
                   onClick={drawFortune}
-                  className="rounded-full border border-gold-subtle bg-surface px-6 py-3.5 text-sm font-medium text-primary hover:border-gold transition-colors cursor-pointer"
+                  className="rounded-full border border-gold-subtle bg-transparent px-5 py-3.5 text-sm font-medium text-secondary hover:text-primary hover:border-gold transition-colors cursor-pointer"
                 >
                   فال دوباره
                 </button>
@@ -221,6 +337,7 @@ export function FalSection() {
                   ref={cardRef}
                   poem={selectedPoem}
                   customWish={customWish}
+                  themeId={themeId}
                 />
               </motion.div>
             </div>
