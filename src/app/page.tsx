@@ -6,7 +6,6 @@ import { TimelineSection } from "@/features/timeline/TimelineSection";
 import { SecretsProvider } from "@/features/facts/SecretsContext";
 import { SecretsShowcaseSection } from "@/features/facts/SecretsShowcaseSection";
 import { SecretModal } from "@/features/facts/SecretModal";
-import { SecretCounter } from "@/features/facts/SecretCounter";
 import { ShahnamehSection } from "@/features/shahnameh/ShahnamehSection";
 import { FalSection } from "@/features/fal/FalSection";
 import { AmbientToggle } from "@/features/ambient/AmbientToggle";
@@ -18,7 +17,6 @@ export default function Home() {
       <main className="min-h-screen bg-main text-primary relative">
         <SideTimelineRail />
         <FloatingMarginOrnaments />
-        <SecretCounter />
         <HeroSection />
         <YaldaOrnamentDivider variant="pomegranate" />
         <TimelineSection />
