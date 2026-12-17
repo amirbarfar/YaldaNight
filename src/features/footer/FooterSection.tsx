@@ -182,7 +182,7 @@ export function FooterSection() {
           </motion.button>
         </div>
 
-        <h2 className="text-3xl sm:text-4xl font-black text-primary tracking-tight mb-4">
+        <h2 className="font-display text-4xl sm:text-5xl text-primary mb-4">
           یلدایتان روشن و پربرکت
         </h2>
 
@@ -219,11 +219,11 @@ export function FooterSection() {
           </button>
         </div>
 
-        <div className="pt-8 border-t border-gold-subtle/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-          <span className="font-bold text-ruby">
+        <div className="pt-8 border-t border-gold-subtle/70 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span className="font-display text-lg text-ruby">
             یادگارِ کهنِ ایران‌زمین — شبِ پیروزیِ روشنایی بر تاریکی
           </span>
-          <span className="font-bold text-gold">
+          <span className="font-display text-lg text-gold">
             با مهر و ارادت به فرهنگ، شعر و تاریخِ جاودانِ ایران
           </span>
         </div>

@@ -103,7 +103,7 @@ export function SecretsShowcaseSection() {
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-4xl font-black text-primary leading-snug">
+                <h3 className="font-display text-3xl sm:text-4xl text-primary leading-snug">
                   {activeFact.question}
                 </h3>
 
