@@ -384,25 +384,27 @@ export function TimelineSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="scroll-mt-24 mt-28 sm:mt-36 max-w-4xl mx-auto"
+        className="scroll-mt-24 mt-28 sm:mt-36 max-w-3xl mx-auto"
       >
         <div className="text-center max-w-xl mx-auto mb-8">
           <h3 className="font-display text-3xl sm:text-4xl text-primary mb-2">
             آوای شب یلدا با صدای استاد شجریان
           </h3>
           <p className="text-xs sm:text-sm text-secondary leading-relaxed">
-            لحظه‌ای ماندگار با صدای جاودانهٔ استاد محمدرضا شجریان در بلندترین شب سال
+            لحظه‌ای ماندگار با صدای جاودانهٔ استاد محمدرضا شجریان از ساندکلاد
           </p>
         </div>
 
-        <div className="relative rounded-2xl border border-gold/30 bg-surface p-2 sm:p-3 shadow-[0_20px_60px_rgba(31,26,23,0.12)]">
-          <div className="relative w-full aspect-video overflow-hidden rounded-xl bg-main">
+        <div className="relative rounded-2xl border border-gold/35 bg-surface p-2 sm:p-3 shadow-[0_20px_60px_rgba(31,26,23,0.1)]">
+          <div className="relative w-full overflow-hidden rounded-xl bg-main">
             <iframe
-              src="https://www.aparat.com/video/video/embed/videohash/a81ge65/vt/frame"
-              title="صحبت حکام ظلمت شب یلداست - استاد شجریان"
-              allowFullScreen
+              title="آوای استاد شجریان - شب یلدا"
+              width="100%"
+              height="320"
+              allow="autoplay"
               loading="lazy"
-              className="absolute inset-0 w-full h-full border-0"
+              src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/gooshe-net/sets/shajariyan_love_songs&color=%239b1b30&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"
+              className="w-full border-0"
             />
           </div>
         </div>
