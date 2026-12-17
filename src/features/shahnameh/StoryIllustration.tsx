@@ -113,19 +113,20 @@ export function StoryIllustration({ artKey }: { artKey: StoryArtKey }) {
     case "jamshid":
       return (
         <svg viewBox="0 0 220 220" className="w-44 h-44 sm:w-52 sm:h-52 mx-auto overflow-visible" fill="none" aria-hidden="true">
-          <motion.circle
-            cx="110"
-            cy="110"
-            r="64"
-            stroke="var(--accent-gold)"
-            strokeWidth="1.4"
-            strokeDasharray="6 6"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-            style={{ transformOrigin: "110px 110px" }}
-          />
-          <circle cx="110" cy="110" r="36" fill="var(--accent-gold)" fillOpacity="0.15" stroke="var(--accent-gold)" strokeWidth="1.8" />
-          <path d="M84 148 H136 L144 126 L124 134 L110 116 L96 134 L76 126 Z" fill="var(--accent-ruby)" fillOpacity="0.2" stroke="var(--accent-ruby)" strokeWidth="1.6" strokeLinejoin="round" />
+          <g transform="translate(110, 110)">
+            <motion.circle
+              cx="0"
+              cy="0"
+              r="64"
+              stroke="var(--accent-gold)"
+              strokeWidth="1.4"
+              strokeDasharray="6 6"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+            />
+            <circle cx="0" cy="0" r="36" fill="var(--accent-gold)" fillOpacity="0.15" stroke="var(--accent-gold)" strokeWidth="1.8" />
+            <path d="M-26 38 H26 L34 16 L14 24 L0 6 L-14 24 L-34 16 Z" fill="var(--accent-ruby)" fillOpacity="0.2" stroke="var(--accent-ruby)" strokeWidth="1.6" strokeLinejoin="round" />
+          </g>
         </svg>
       );
     case "rakhsh":

@@ -43,7 +43,11 @@ export function ShahnamehSection() {
   const flipProgress = useMotionValue(0);
   const leafRotateNext = useTransform(flipProgress, [0, 1], [0, 180]);
   const leafRotatePrev = useTransform(flipProgress, [0, 1], [0, -180]);
-  const castShadowOpacity = useTransform(flipProgress, [0, 0.5, 1], [0, 0.24, 0]);
+  const leafSkewNext = useTransform(flipProgress, [0, 0.5, 1], [0, -4, 0]);
+  const leafSkewPrev = useTransform(flipProgress, [0, 0.5, 1], [0, 4, 0]);
+  const leafScale = useTransform(flipProgress, [0, 0.5, 1], [1, 1.035, 1]);
+  const leafSheenOpacity = useTransform(flipProgress, [0, 0.45, 0.55, 1], [0, 0.28, 0.28, 0]);
+  const castShadowOpacity = useTransform(flipProgress, [0, 0.5, 1], [0, 0.3, 0]);
 
   const total = SHAHNAMEH_TALES.length;
   const activeTale = SHAHNAMEH_TALES[selectedIndex];
@@ -79,8 +83,8 @@ export function ShahnamehSection() {
     setFlipState({ direction, targetIndex: nextIndex });
 
     animate(flipProgress, 1, {
-      duration: 0.68,
-      ease: [0.32, 0.08, 0.24, 1],
+      duration: 0.88,
+      ease: [0.24, 0.82, 0.28, 1],
       onComplete: () => completeFlip(nextIndex),
     });
   };
@@ -216,14 +220,14 @@ export function ShahnamehSection() {
         })}
       </nav>
 
-      <div className="lg:hidden">
+      <div className="lg:hidden [perspective:1400px]">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTale.id}
-            initial={{ opacity: 0, x: mobileDirection > 0 ? -24 : 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: mobileDirection > 0 ? 24 : -24 }}
-            transition={{ duration: 0.35 }}
+            initial={{ opacity: 0, rotateY: mobileDirection > 0 ? -35 : 35, scale: 0.96 }}
+            animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+            exit={{ opacity: 0, rotateY: mobileDirection > 0 ? 35 : -35, scale: 0.96 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="rounded-2xl border-2 border-gold/45 bg-surface overflow-hidden shadow-[0_20px_50px_rgba(31,26,23,0.12)]"
           >
             <BookTextPage tale={activeTale} index={selectedIndex} total={total} />
@@ -255,7 +259,7 @@ export function ShahnamehSection() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          style={{ perspective: "2400px" }}
+          style={{ perspective: "1600px" }}
           className="relative grid grid-cols-2 min-h-[540px] rounded-2xl border-2 border-gold/50 bg-surface shadow-[0_28px_72px_rgba(31,26,23,0.15)] overflow-visible cursor-grab active:cursor-grabbing"
         >
           <div
@@ -301,6 +305,8 @@ export function ShahnamehSection() {
             <motion.div
               style={{
                 rotateY: leafRotateNext,
+                skewY: leafSkewNext,
+                scale: leafScale,
                 transformOrigin: "right center",
                 transformStyle: "preserve-3d",
               }}
@@ -308,12 +314,16 @@ export function ShahnamehSection() {
             >
               <div
                 style={{ backfaceVisibility: "hidden" }}
-                className="absolute inset-0 rounded-l-[14px] overflow-hidden border-r border-gold-subtle shadow-[-8px_0_24px_rgba(31,26,23,0.14)]"
+                className="absolute inset-0 rounded-l-[14px] border-r border-gold-subtle shadow-[-12px_8px_32px_rgba(31,26,23,0.2)]"
               >
                 <BookArtPage
                   tale={SHAHNAMEH_TALES[selectedIndex]}
                   index={selectedIndex}
                   total={total}
+                />
+                <motion.div
+                  style={{ opacity: leafSheenOpacity }}
+                  className="absolute inset-0 rounded-l-[14px] bg-gradient-to-l from-black/35 via-transparent to-white/25 pointer-events-none"
                 />
               </div>
 
@@ -322,12 +332,16 @@ export function ShahnamehSection() {
                   backfaceVisibility: "hidden",
                   transform: "rotateY(180deg)",
                 }}
-                className="absolute inset-0 rounded-r-[14px] overflow-hidden border-l border-gold-subtle shadow-[8px_0_24px_rgba(31,26,23,0.14)]"
+                className="absolute inset-0 rounded-r-[14px] border-l border-gold-subtle shadow-[12px_8px_32px_rgba(31,26,23,0.2)]"
               >
                 <BookTextPage
                   tale={SHAHNAMEH_TALES[flipState.targetIndex]}
                   index={flipState.targetIndex}
                   total={total}
+                />
+                <motion.div
+                  style={{ opacity: leafSheenOpacity }}
+                  className="absolute inset-0 rounded-r-[14px] bg-gradient-to-r from-black/35 via-transparent to-white/25 pointer-events-none"
                 />
               </div>
             </motion.div>
@@ -337,6 +351,8 @@ export function ShahnamehSection() {
             <motion.div
               style={{
                 rotateY: leafRotatePrev,
+                skewY: leafSkewPrev,
+                scale: leafScale,
                 transformOrigin: "left center",
                 transformStyle: "preserve-3d",
               }}
@@ -344,12 +360,16 @@ export function ShahnamehSection() {
             >
               <div
                 style={{ backfaceVisibility: "hidden" }}
-                className="absolute inset-0 rounded-r-[14px] overflow-hidden border-l border-gold-subtle shadow-[8px_0_24px_rgba(31,26,23,0.14)]"
+                className="absolute inset-0 rounded-r-[14px] border-l border-gold-subtle shadow-[12px_8px_32px_rgba(31,26,23,0.2)]"
               >
                 <BookTextPage
                   tale={SHAHNAMEH_TALES[selectedIndex]}
                   index={selectedIndex}
                   total={total}
+                />
+                <motion.div
+                  style={{ opacity: leafSheenOpacity }}
+                  className="absolute inset-0 rounded-r-[14px] bg-gradient-to-r from-black/35 via-transparent to-white/25 pointer-events-none"
                 />
               </div>
 
@@ -358,12 +378,16 @@ export function ShahnamehSection() {
                   backfaceVisibility: "hidden",
                   transform: "rotateY(180deg)",
                 }}
-                className="absolute inset-0 rounded-l-[14px] overflow-hidden border-r border-gold-subtle shadow-[-8px_0_24px_rgba(31,26,23,0.14)]"
+                className="absolute inset-0 rounded-l-[14px] border-r border-gold-subtle shadow-[-12px_8px_32px_rgba(31,26,23,0.2)]"
               >
                 <BookArtPage
                   tale={SHAHNAMEH_TALES[flipState.targetIndex]}
                   index={flipState.targetIndex}
                   total={total}
+                />
+                <motion.div
+                  style={{ opacity: leafSheenOpacity }}
+                  className="absolute inset-0 rounded-l-[14px] bg-gradient-to-l from-black/35 via-transparent to-white/25 pointer-events-none"
                 />
               </div>
             </motion.div>
