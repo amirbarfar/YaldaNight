@@ -46,16 +46,25 @@ function ChapterMithra() {
         <span className="text-xs font-bold text-ruby tracking-wide">
           {station.era}
         </span>
-        <h3 className="font-display text-3xl sm:text-5xl text-primary mt-2 mb-4">
+        <h3 className="font-display text-3xl sm:text-5xl text-primary mt-2 mb-5">
           {station.title}
         </h3>
-        <p className="text-base sm:text-xl text-primary/90 leading-9 mb-6 max-w-2xl mx-auto">
-          هزاران سال پیش، نیاکان ما در فلات ایران با رصد ستارگان دریافتند شبِ
-          سی‌ام آذر بلندترین و تاریک‌ترین شب سال است؛ اما به جای هراس، آن را لحظه{" "}
-          <span className="text-ruby font-bold">زایش دوباره مهر و خورشید</span>{" "}
-          نامیدند.
-        </p>
-        <p className="text-sm font-medium text-gold">{station.highlight}</p>
+        <div className="space-y-4 text-base sm:text-lg text-primary/90 leading-9 max-w-2xl mx-auto">
+          <p>
+            هزاران سال پیش، پیش از آنکه بسیاری از تمدن‌های جهان تقویمی دقیق برای
+            گردش آسمان داشته باشند، نیاکان ما در فلات ایران با رصد ستارگان
+            دریافتند شبِ سی‌ام آذر بلندترین و تاریک‌ترین شب سال است.
+          </p>
+          <p>
+            اما ایرانیان به جای ترس از این تاریکی، آن را لحظه{" "}
+            <span className="text-ruby font-bold">
+              زایش دوباره مهر (ایزد روشنایی، راستی و پیمان)
+            </span>{" "}
+            نامیدند؛ چرا که از فردای این شب، خورشید پیروزمندانه اوج می‌گیرد و
+            روزها لحظه‌به‌لحظه بلندتر می‌شوند.
+          </p>
+        </div>
+        <p className="text-sm font-medium text-gold mt-6">{station.highlight}</p>
       </div>
     </motion.article>
   );
@@ -81,18 +90,22 @@ function ChapterCheleh() {
       transition={{ duration: 0.75 }}
       className="scroll-mt-24 max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
     >
-      <motion.div
-        style={{ x: rightX }}
-        className="lg:col-span-6 space-y-4"
-      >
+      <motion.div style={{ x: rightX }} className="lg:col-span-6 space-y-4">
         <span className="text-xs font-bold text-gold">
           فصل {toPersianDigits(2)} — {station.era}
         </span>
-        <h3 className="text-3xl sm:text-4xl font-black text-primary">
+        <h3 className="font-display text-3xl sm:text-4xl text-primary">
           {station.title}
         </h3>
         <p className="text-base sm:text-lg text-primary/90 leading-9">
-          واژه «یلدا» در زبان سریانی به معنای <span className="text-ruby font-bold">زایش</span> است و در فرهنگ ایرانی زمستان به دو بخش تقسیم می‌شد: چله بزرگ در آغاز سرما و چله کوچک در آستانه بیدار شدن زمین.
+          واژه «یلدا» در زبان سریانی به معنای{" "}
+          <span className="text-ruby font-bold">زایش</span> است و پس از هم‌نشینی
+          فرهنگ‌های کهن در کنار نام اصیل «شب چله» نشست.
+        </p>
+        <p className="text-sm sm:text-base text-secondary leading-8">
+          در گاه‌شماری مردمی ایران، زمستان بر پایه تجربه زیستن با طبیعت به دو
+          دوره تقسیم می‌شد: چله بزرگ در آغاز سرما و چله کوچک که با گذشتن از
+          سردترین روزهای بهمن، نوید بیداری زمین و نزدیکی بهار را می‌داد.
         </p>
         <p className="border-r-2 border-ruby pr-4 text-sm text-secondary leading-relaxed">
           {station.highlight}
@@ -111,8 +124,8 @@ function ChapterCheleh() {
           <span className="text-sm font-bold text-primary mt-2 block">
             چله کوچک
           </span>
-          <span className="text-xs text-secondary mt-1 block">
-            ۱۰ بهمن تا پایان بهمن
+          <span className="text-xs text-secondary mt-1.5 block leading-6">
+            ۱۰ تا پایان بهمن • سوز زمستان و آستانه بهار
           </span>
         </div>
         <div className="flex-1 text-center px-4 sm:px-8">
@@ -122,8 +135,8 @@ function ChapterCheleh() {
           <span className="text-sm font-bold text-primary mt-2 block">
             چله بزرگ
           </span>
-          <span className="text-xs text-secondary mt-1 block">
-            ۱ دی تا ۱۰ بهمن
+          <span className="text-xs text-secondary mt-1.5 block leading-6">
+            ۱ دی تا ۱۰ بهمن • سرمای استوار و جشن سده
           </span>
         </div>
       </motion.div>
@@ -136,17 +149,20 @@ function ChapterSofreh() {
   const symbols = [
     {
       name: "انار سرخ",
-      meaning: "نماد برکت، زایش و سرخی سپیده‌دم خورشید",
+      meaning:
+        "تاج انار و دانه‌های یاقوتی بی‌شمارش در باور نیاکان ما نماد خورشید، زایش و برکت بود؛ شکافتن آن در شب چله نشانه گشوده شدن آسمان به روی روشنایی است.",
       accent: "border-ruby/45 text-ruby",
     },
     {
       name: "هندوانه",
-      meaning: "ذخیره گرمای تابستان برای تندرستی در زمستان",
+      meaning:
+        "نگه‌داشتن هندوانه از تابستان تا شب چله، رسم ذخیره گرمای خورشید بود؛ باور داشتند کسی که در این شب هندوانه بخورد در سراسر زمستان از بیماری ایمن می‌ماند.",
       accent: "border-gold/50 text-gold",
     },
     {
       name: "آجیل شیرین",
-      meaning: "شیرین‌کامی جمع و آرزوی گشایش در سال نو",
+      meaning:
+        "پسته، بادام، گردو، کشمش و توت خشک برای شیرین‌کامی جمع و گره‌گشایی از کارها بر سفره می‌نشست تا سال پیش رو با مهر و سلامتی همراه شود.",
       accent: "border-ruby/45 text-primary",
     },
   ];
@@ -158,20 +174,20 @@ function ChapterSofreh() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.75 }}
-      className="scroll-mt-24 max-w-4xl mx-auto text-center"
+      className="scroll-mt-24 max-w-5xl mx-auto text-center"
     >
       <span className="text-xs font-bold text-ruby">
         فصل {toPersianDigits(3)} — {station.era}
       </span>
-      <h3 className="text-3xl sm:text-4xl font-black text-primary mt-2 mb-4">
+      <h3 className="font-display text-3xl sm:text-4xl text-primary mt-2 mb-4">
         {station.title}
       </h3>
-      <p className="text-base sm:text-lg text-secondary leading-8 max-w-2xl mx-auto mb-10">
-        سفره یلدا یک پذیرایی ساده نیست؛ هر خوراکیِ روی سفره، یک دعای قدیمی برای
-        گرما، برکت و سلامتی در دل زمستان است.
+      <p className="text-base sm:text-lg text-secondary leading-8 max-w-2xl mx-auto mb-12">
+        سفره یلدا یک پذیرایی ساده نیست؛ هر خوراکیِ روی سفره، یک دعای قدیمی و
+        شاعرانه برای گرما، برکت و سلامتی در دل زمستان است.
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {symbols.map((sym, idx) => (
           <motion.div
             key={sym.name}
@@ -180,10 +196,12 @@ function ChapterSofreh() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.55, delay: idx * 0.1 }}
             whileHover={{ y: -4 }}
-            className={`border-t-2 ${sym.accent} pt-5 text-center`}
+            className={`border-t-2 ${sym.accent} pt-6 text-center px-2`}
           >
-            <h4 className="font-display text-2xl mb-2">{sym.name}</h4>
-            <p className="text-sm text-secondary leading-7">{sym.meaning}</p>
+            <h4 className="font-display text-2xl sm:text-3xl mb-3">
+              {sym.name}
+            </h4>
+            <p className="text-sm text-secondary leading-8">{sym.meaning}</p>
           </motion.div>
         ))}
       </div>
@@ -234,14 +252,21 @@ function ChapterGathering() {
         <span className="text-xs font-bold text-gold block mb-2">
           فصل {toPersianDigits(4)} — {station.era}
         </span>
-        <h3 className="font-display text-3xl sm:text-4xl text-primary mb-4">
+        <h3 className="font-display text-3xl sm:text-4xl text-primary mb-5">
           {station.title}
         </h3>
-        <p className="text-base sm:text-lg text-primary/90 leading-9 mb-6">
-          خانواده‌ها از پیر و جوان گردِ کرسی گرم می‌نشستند، چراغ‌ها را روشن
-          نگه می‌داشتند و با شاهنامه‌خوانی و تفال به حافظ، تا سپیده‌دم خورشید
-          را همراهی می‌کردند.
-        </p>
+        <div className="space-y-4 text-base sm:text-lg text-primary/90 leading-9 mb-6">
+          <p>
+            در شب یلدا، خانه‌ها پناهگاه نور و همبستگی می‌شدند. خانواده‌ها از
+            پیر و جوان گردِ کرسی گرم می‌نشستند و چراغ‌ها را تا سپیده‌دم روشن
+            نگه می‌داشتند تا خورشید را در نبرد با تاریکی تنها نگذارند.
+          </p>
+          <p className="text-sm sm:text-base text-secondary leading-8">
+            بزرگان خانواده قصه‌های کهن و حماسه‌های شاهنامه می‌خواندند و در پایان،
+            دیوان حافظ گشوده می‌شد تا هر کس با نیتی روشن، پیام سال تازه را از
+            لسان‌الغیب شیراز بگیرد.
+          </p>
+        </div>
         <p className="text-sm font-medium text-ruby">{station.highlight}</p>
       </div>
     </motion.article>
@@ -265,7 +290,7 @@ export function TimelineSection() {
           داستانِ شب یلدا
         </h2>
         <p className="text-sm sm:text-base text-secondary leading-relaxed">
-          چهار پرده از یک آیین چند هزار ساله
+          چهار پرده از یک آیین چند هزار ساله؛ از رصدخانه‌های باستان تا کرسیِ امشب
         </p>
       </motion.div>
 

@@ -21,7 +21,7 @@ export function ShahnamehSection() {
         transition={{ duration: 0.7 }}
         className="text-center max-w-2xl mx-auto mb-12"
       >
-        <h2 className="text-3xl sm:text-5xl font-black text-primary tracking-tight mb-3">
+        <h2 className="font-display text-4xl sm:text-5xl text-primary mb-3">
           قصه‌گویی و شاهنامه‌خوانیِ کرسی
         </h2>
         <p className="text-sm sm:text-base text-secondary leading-relaxed">

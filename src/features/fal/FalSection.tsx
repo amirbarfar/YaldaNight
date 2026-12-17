@@ -150,10 +150,10 @@ export function FalSection() {
               </div>
 
               <div className="space-y-2 border-r-2 border-gold pr-4 py-1">
-                <p className="text-xl sm:text-2xl font-extrabold text-primary leading-10">
+                <p className="font-display text-2xl sm:text-3xl text-primary leading-10">
                   {selectedPoem.firstHemistich}
                 </p>
-                <p className="text-xl sm:text-2xl font-extrabold text-ruby leading-10">
+                <p className="font-display text-2xl sm:text-3xl text-ruby leading-10">
                   {selectedPoem.secondHemistich}
                 </p>
               </div>
