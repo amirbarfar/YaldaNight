@@ -1,4 +1,6 @@
 import { SideTimelineRail } from "@/components/ui/SideTimelineRail";
+import { FloatingMarginOrnaments } from "@/components/ui/FloatingMarginOrnaments";
+import { YaldaOrnamentDivider } from "@/components/ui/YaldaOrnamentDivider";
 import { HeroSection } from "@/features/hero/HeroSection";
 import { TimelineSection } from "@/features/timeline/TimelineSection";
 import { FactsSection } from "@/features/facts/FactsSection";
@@ -11,10 +13,15 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-main text-primary relative">
       <SideTimelineRail />
+      <FloatingMarginOrnaments />
       <HeroSection />
+      <YaldaOrnamentDivider variant="pomegranate" />
       <TimelineSection />
+      <YaldaOrnamentDivider variant="crescent" />
       <FactsSection />
+      <YaldaOrnamentDivider variant="feather" />
       <ShahnamehSection />
+      <YaldaOrnamentDivider variant="pomegranate" />
       <FalSection />
       <FooterSection />
       <AmbientToggle />
