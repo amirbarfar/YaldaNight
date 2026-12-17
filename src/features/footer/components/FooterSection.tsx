@@ -100,7 +100,7 @@ export function FooterSection() {
         <p className="mt-6 text-xs text-secondary/85">
           طراحی و توسعه با مهر توسط{" "}
           <a
-            href="https://github.com/amirbarfar/YaldaNight"
+            href="https://www.instagram.com/amir.h.barfar/"
             target="_blank"
             rel="noopener noreferrer"
             className="font-bold text-ruby hover:text-gold transition-colors"
