@@ -54,19 +54,14 @@ export function FalSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.7 }}
-        className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gold-subtle pb-8 mb-14"
+        className="text-center max-w-xl mx-auto mb-14"
       >
-        <div>
-          <span className="block text-xs font-medium text-ruby mb-2">
-            آیین تفال به لسان‌الغیب
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-primary tracking-tight">
-            فال حافظ و کارت استوری
-          </h2>
-        </div>
-        <p className="text-sm text-secondary max-w-md leading-relaxed">
-          نیت کنید، فال شب یلدای خود را بگیرید و کارت اختصاصی‌اش را برای
-          اشتراک‌گذاری در استوری دانلود کنید.
+        <h2 className="font-display text-4xl sm:text-5xl text-ruby mb-3">
+          تفال به دیوان حافظ
+        </h2>
+        <p className="text-sm sm:text-base text-secondary leading-relaxed">
+          نیت کنید، فال شب یلدای خود را بگیرید و کارت استوری اختصاصی‌اش را
+          برای دوستانتان بفرستید.
         </p>
       </motion.div>
 

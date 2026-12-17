@@ -1,150 +1,241 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { TIMELINE_STATIONS } from "@/data/timeline";
-import { TimelineStation } from "@/types/yalda";
 import { toPersianDigits } from "@/lib/persian";
-import { ambientAudio } from "@/lib/ambientAudio";
 import { ChapterArtwork } from "./ChapterArtwork";
 
-interface ChapterRowProps {
-  station: TimelineStation;
-  index: number;
-}
+const SOFREH_ITEMS = [
+  {
+    id: "anar",
+    label: "انار سرخ",
+    meaning: "دانه‌های یاقوتی انار نماد برکت، زایش و سرخی سپیده‌دم خورشید در دل زمستان است.",
+  },
+  {
+    id: "hendevaneh",
+    label: "هندوانه",
+    meaning: "باور داشتند خوردن هندوانه در شب چله، گرمای تابستان را در تن ذخیره می‌کند تا در زمستان بیمار نشوید.",
+  },
+  {
+    id: "ajil",
+    label: "آجیل هفت‌مغز",
+    meaning: "ترکیب پسته، بادام، گردو و توت خشک برای شیرین‌کامی، سلامتی و گشایش در روزهای سرد پیش رو.",
+  },
+];
 
-function ChapterRow({ station, index }: ChapterRowProps) {
-  const rowRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: rowRef,
-    offset: ["start end", "end start"],
-  });
+function InteractiveChapterToy({ stationId }: { stationId: string }) {
+  const [sunLit, setSunLit] = useState(false);
+  const [activeCheleh, setActiveCheleh] = useState<"bozorg" | "koochak">("bozorg");
+  const [activeSofreh, setActiveSofreh] = useState(SOFREH_ITEMS[0]);
+  const [candleLit, setCandleLit] = useState(false);
 
-  const artworkY = useTransform(scrollYProgress, [0, 1], [45, -45]);
-  const artworkRotate = useTransform(
-    scrollYProgress,
-    [0, 1],
-    index % 2 === 0 ? [-10, 10] : [10, -10]
-  );
-  const artworkScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.92, 1.04, 0.94]);
+  if (stationId === "mithraism") {
+    return (
+      <div className="mt-5 rounded-2xl border border-gold-subtle bg-surface/80 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p className="text-xs font-bold text-ruby mb-1">تجربه آیین مهر</p>
+          <p className="text-xs text-secondary leading-relaxed">
+            {sunLit
+              ? "خورشید از دل بلندترین شب زاده شد؛ از فردا روزها لحظه‌به‌لحظه بلندتر می‌شوند."
+              : "اکنون اوج تاریکیِ سی‌ام آذر است. برای بیدار کردنِ خورشید دکمه را بزنید."}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setSunLit((prev) => !prev)}
+          className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
+            sunLit
+              ? "bg-gold text-main shadow-[0_0_24px_rgba(166,124,38,0.45)]"
+              : "bg-ruby text-[#FAF6EE] hover:bg-ruby/90"
+          }`}
+        >
+          {sunLit ? "خورشید طلوع کرد ☀" : "زایش خورشید"}
+        </button>
+      </div>
+    );
+  }
 
-  const isReversed = index % 2 === 1;
+  if (stationId === "cheleh") {
+    return (
+      <div className="mt-5 rounded-2xl border border-gold-subtle bg-surface/80 p-4">
+        <div className="flex items-center gap-2 mb-3">
+          <button
+            type="button"
+            onClick={() => setActiveCheleh("bozorg")}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+              activeCheleh === "bozorg"
+                ? "bg-ruby text-[#FAF6EE]"
+                : "bg-main text-secondary hover:text-primary"
+            }`}
+          >
+            چله بزرگ ({toPersianDigits(40)} روز)
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveCheleh("koochak")}
+            className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+              activeCheleh === "koochak"
+                ? "bg-gold text-main"
+                : "bg-main text-secondary hover:text-primary"
+            }`}
+          >
+            چله کوچک ({toPersianDigits(20)} روز)
+          </button>
+        </div>
+        <p className="text-xs sm:text-sm text-primary/90 leading-7">
+          {activeCheleh === "bozorg"
+            ? "از یکم دی تا دهم بهمن؛ چهل روزِ نخستِ زمستان که سرمای استوار و بارش برف از آنِ اوست."
+            : "از دهم بهمن تا پایان بهمن؛ بیست روزِ پایانیِ سرما که با وجود سوزِ شدیدش، نوید نزدیکیِ بهار و نوروز را می‌دهد."}
+        </p>
+      </div>
+    );
+  }
+
+  if (stationId === "sofreh") {
+    return (
+      <div className="mt-5 rounded-2xl border border-gold-subtle bg-surface/80 p-4">
+        <div className="flex flex-wrap items-center gap-2 mb-3">
+          {SOFREH_ITEMS.map((item) => {
+            const isSelected = activeSofreh.id === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveSofreh(item)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                  isSelected
+                    ? "bg-ruby text-[#FAF6EE]"
+                    : "bg-main text-secondary hover:text-primary"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={activeSofreh.id}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.25 }}
+            className="text-xs sm:text-sm text-primary/90 leading-7"
+          >
+            {activeSofreh.meaning}
+          </motion.p>
+        </AnimatePresence>
+      </div>
+    );
+  }
 
   return (
-    <motion.article
-      id={`chapter-${station.id}`}
-      ref={rowRef}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-      className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
-    >
-      <div
-        className={`lg:col-span-7 ${
-          isReversed ? "lg:order-2" : "lg:order-1"
+    <div className="mt-5 rounded-2xl border border-gold-subtle bg-surface/80 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p className="text-xs sm:text-sm text-primary/90 leading-7">
+        {candleLit
+          ? "چراغِ کرسی روشن شد! امشب به یاد همه‌کسانی که دوستشان دارید لبخندی هدیه دهید."
+          : "نیاکان ما در بلندترین شب سال، چراغ خانه را تا سپیده‌دم روشن نگه می‌داشتند."}
+      </p>
+      <button
+        type="button"
+        onClick={() => setCandleLit((prev) => !prev)}
+        className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
+          candleLit
+            ? "bg-gold text-main shadow-[0_0_20px_rgba(166,124,38,0.4)]"
+            : "border border-ruby text-ruby hover:bg-ruby hover:text-[#FAF6EE]"
         }`}
       >
-        <div className="flex items-baseline gap-3 mb-3">
-          <span className="text-2xl sm:text-3xl font-black text-ruby tabular-nums">
-            {toPersianDigits(String(index + 1).padStart(2, "0"))}
-          </span>
-          <span className="text-xs sm:text-sm font-medium text-gold">
-            {station.era.replace(" • ", " / ")}
-          </span>
-        </div>
-
-        <h3 className="text-2xl sm:text-4xl font-extrabold text-primary mb-2 tracking-tight">
-          {station.title}
-        </h3>
-        <p className="text-sm sm:text-base font-medium text-gold mb-5">
-          {station.subtitle}
-        </p>
-
-        <p className="text-base sm:text-[17px] text-primary/90 leading-9 mb-6">
-          {station.narrative}
-        </p>
-
-        <motion.p
-          initial={{ opacity: 0, x: 14 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="border-r-2 border-ruby pr-4 text-sm font-medium text-secondary leading-relaxed"
-        >
-          {station.highlight}
-        </motion.p>
-      </div>
-
-      <motion.div
-        style={{ y: artworkY, rotate: artworkRotate, scale: artworkScale }}
-        className={`lg:col-span-5 flex items-center justify-center py-4 ${
-          isReversed ? "lg:order-1" : "lg:order-2"
-        }`}
-      >
-        <ChapterArtwork iconKey={station.iconKey} />
-      </motion.div>
-    </motion.article>
+        {candleLit ? "کرسی گرم و روشن است" : "روشن کردن چراغ یلدا"}
+      </button>
+    </div>
   );
 }
 
 export function TimelineSection() {
-  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
-
-  useEffect(() => {
-    setIsAudioPlaying(ambientAudio.getIsPlaying());
-    return ambientAudio.subscribe(() => {
-      setIsAudioPlaying(ambientAudio.getIsPlaying());
-    });
-  }, []);
-
-  const handleToggleAudio = () => {
-    ambientAudio.toggle();
-  };
-
   return (
     <section
       id="timeline"
-      className="relative py-24 sm:py-32 px-5 sm:px-8 max-w-6xl mx-auto"
+      className="relative py-20 sm:py-28 px-5 sm:px-8 max-w-5xl mx-auto"
     >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.7 }}
-        className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-gold-subtle pb-8 mb-20 sm:mb-28"
+        className="text-center max-w-2xl mx-auto mb-20 sm:mb-28"
       >
-        <div>
-          <span className="block text-xs font-medium text-gold mb-2">
-            روایت تاریخی
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-primary tracking-tight">
-            سفر در زمان
-          </h2>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleToggleAudio}
-          className="inline-flex items-center gap-2.5 text-xs sm:text-sm font-medium text-ruby hover:text-primary transition-colors cursor-pointer"
-        >
-          <span
-            className={`w-2 h-2 rounded-full ${
-              isAudioPlaying ? "bg-ruby animate-ping" : "bg-gold"
-            }`}
-          />
-          <span>
-            {isAudioPlaying
-              ? "توقف نوای شب چله"
-              : "شنیدن نوای سنتی همراه با روایت"}
-          </span>
-        </button>
+        <h2 className="font-display text-4xl sm:text-6xl text-primary mb-4">
+          چطور یلدا ساخته شد؟
+        </h2>
+        <p className="text-sm sm:text-base text-secondary leading-relaxed">
+          چهار ایستگاه کوتاه و تعاملی از ریشه‌های باستانی تا سفره امشب؛ هر بخش را
+          لمس کنید و امتحان کنید.
+        </p>
       </motion.div>
 
-      <div className="flex flex-col gap-24 sm:gap-36">
-        {TIMELINE_STATIONS.map((station, index) => (
-          <ChapterRow key={station.id} station={station} index={index} />
-        ))}
+      <div className="flex flex-col gap-20 sm:gap-28">
+        {TIMELINE_STATIONS.map((station, index) => {
+          const isReversed = index % 2 === 1;
+          const sentences = station.narrative.split(".").filter(Boolean);
+          const leadSentence = sentences[0] ? `${sentences[0].trim()}.` : "";
+          const restNarrative = sentences.slice(1).join(".").trim();
+
+          return (
+            <motion.article
+              key={station.id}
+              id={`chapter-${station.id}`}
+              initial={{ opacity: 0, y: 36 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+            >
+              <div
+                className={`lg:col-span-7 ${
+                  isReversed ? "lg:order-2" : "lg:order-1"
+                }`}
+              >
+                <div className="inline-flex items-center gap-2.5 text-xs font-bold text-ruby mb-3">
+                  <span className="tabular-nums">
+                    {toPersianDigits(String(index + 1).padStart(2, "0"))}
+                  </span>
+                  <span className="w-4 h-px bg-ruby/50" />
+                  <span className="text-gold">{station.era.replace(" • ", " — ")}</span>
+                </div>
+
+                <h3 className="text-2xl sm:text-4xl font-black text-primary mb-2">
+                  {station.title}
+                </h3>
+                <p className="text-sm font-medium text-ruby/90 mb-5">
+                  {station.subtitle}
+                </p>
+
+                <p className="text-base sm:text-lg font-medium text-primary leading-8 mb-3">
+                  {leadSentence}
+                </p>
+
+                {restNarrative && (
+                  <p className="text-sm sm:text-[15px] text-secondary leading-8 mb-4">
+                    {restNarrative}.
+                  </p>
+                )}
+
+                <InteractiveChapterToy stationId={station.id} />
+              </div>
+
+              <motion.div
+                whileHover={{ scale: 1.04, rotate: isReversed ? -3 : 3 }}
+                transition={{ type: "spring", stiffness: 200, damping: 18 }}
+                className={`lg:col-span-5 flex items-center justify-center py-2 ${
+                  isReversed ? "lg:order-1" : "lg:order-2"
+                }`}
+              >
+                <ChapterArtwork iconKey={station.iconKey} />
+              </motion.div>
+            </motion.article>
+          );
+        })}
       </div>
 
       <motion.div
@@ -153,20 +244,14 @@ export function TimelineSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="scroll-mt-24 mt-24 sm:mt-32 pt-16 border-t border-gold-subtle"
+        className="scroll-mt-24 mt-24 sm:mt-32"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span className="block text-xs font-medium text-gold mb-2">
-              مستند تصویری
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-primary">
-              تاریخچه شب یلدا (شب چله)
-            </h3>
-          </div>
-          <p className="text-xs sm:text-sm text-secondary max-w-md leading-relaxed">
-            نگاهی کوتاه و شنیدنی به ریشه‌های تاریخی، فلسفه زایش خورشید و آیین‌های
-            کهن ایرانی در بلندترین شب سال.
+        <div className="text-center max-w-xl mx-auto mb-8">
+          <h3 className="font-display text-3xl sm:text-4xl text-primary mb-2">
+            روایت تصویری شب چله
+          </h3>
+          <p className="text-xs sm:text-sm text-secondary leading-relaxed">
+            یک مستند کوتاه و شنیدنی درباره تاریخچه و فلسفه یلدا
           </p>
         </div>
 

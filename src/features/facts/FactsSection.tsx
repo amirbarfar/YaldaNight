@@ -15,19 +15,13 @@ export function FactsSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.7 }}
-        className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gold-subtle pb-8 mb-14"
+        className="text-center max-w-xl mx-auto mb-14"
       >
-        <div>
-          <span className="block text-xs font-medium text-gold mb-2">
-            شگفتی‌های تاریخ
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-primary tracking-tight">
-            رازهای کمدانسته‌شده
-          </h2>
-        </div>
-        <p className="text-sm text-secondary max-w-md leading-relaxed">
-          روی هر کارت بزنید تا روایت تاریخی پنهان در پسِ آیین‌های شب چله آشکار
-          شود.
+        <h2 className="font-display text-4xl sm:text-5xl text-primary mb-3">
+          رازهای کمدانسته‌شده
+        </h2>
+        <p className="text-sm sm:text-base text-secondary leading-relaxed">
+          چهار پرسش کوتاه که کمتر کسی پاسخشان را می‌داند؛ هر کارت را لمس کنید.
         </p>
       </motion.div>
 

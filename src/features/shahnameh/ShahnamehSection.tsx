@@ -19,20 +19,14 @@ export function ShahnamehSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.35 }}
         transition={{ duration: 0.7 }}
-        className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gold-subtle pb-8 mb-14"
+        className="max-w-2xl mb-12"
       >
-        <div>
-          <span className="block text-xs font-medium text-gold mb-2">
-            آیین قصه‌گویی بزرگان گرد کرسی
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-primary tracking-tight">
-            شاهنامه‌خوانی شب چله
-          </h2>
-        </div>
-        <p className="text-sm text-secondary max-w-md leading-relaxed">
-          در شب یلدا، پدربزرگ‌ها و مادربزرگ‌ها کتابِ شاهنامه فردوسی را می‌گشودند
-          تا قصهٔ پهلوانی، خرد و پیروزیِ نور را سینه به سینه به نسل تازه
-          بسپارند.
+        <h2 className="text-3xl sm:text-5xl font-black text-primary tracking-tight mb-3">
+          قصه‌گویی و شاهنامه‌خوانیِ کرسی
+        </h2>
+        <p className="text-sm sm:text-base text-secondary leading-relaxed">
+          در شب یلدا، پدربزرگ‌ها و مادربزرگ‌ها شاهنامه را می‌گشودند تا قصهٔ
+          پهلوانی، خرد و پیروزیِ نور را سینه به سینه به نسل تازه بسپارند.
         </p>
       </motion.div>
 
