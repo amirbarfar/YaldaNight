@@ -214,9 +214,13 @@ export function FooterSection() {
             </button>
           </div>
 
-          <div className="pt-8 border-t border-gold-subtle/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-secondary">
-            <span>میراث فرهنگی شب چله</span>
-            <span>ساخته‌شده با عشق به فرهنگ و ادبیات ایران</span>
+          <div className="pt-8 border-t border-gold-subtle/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <span className="font-display text-lg text-ruby">
+              یادگارِ کهنِ ایران‌زمین — شبِ پیروزیِ روشنایی بر تاریکی
+            </span>
+            <span className="font-medium text-secondary">
+              با مهر و ارادت به فرهنگ، شعر و تاریخِ جاودانِ ایران
+            </span>
           </div>
         </div>
       </footer>

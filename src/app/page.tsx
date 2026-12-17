@@ -4,6 +4,7 @@ import { YaldaOrnamentDivider } from "@/components/ui/YaldaOrnamentDivider";
 import { HeroSection } from "@/features/hero/HeroSection";
 import { TimelineSection } from "@/features/timeline/TimelineSection";
 import { SecretsProvider } from "@/features/facts/SecretsContext";
+import { SecretsShowcaseSection } from "@/features/facts/SecretsShowcaseSection";
 import { SecretModal } from "@/features/facts/SecretModal";
 import { SecretCounter } from "@/features/facts/SecretCounter";
 import { ShahnamehSection } from "@/features/shahnameh/ShahnamehSection";
@@ -21,6 +22,8 @@ export default function Home() {
         <HeroSection />
         <YaldaOrnamentDivider variant="pomegranate" />
         <TimelineSection />
+        <YaldaOrnamentDivider variant="crescent" />
+        <SecretsShowcaseSection />
         <YaldaOrnamentDivider variant="feather" />
         <ShahnamehSection />
         <YaldaOrnamentDivider variant="crescent" />

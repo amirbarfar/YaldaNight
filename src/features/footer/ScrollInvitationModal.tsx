@@ -60,14 +60,16 @@ export function ScrollInvitationModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#18120E]/70 backdrop-blur-sm p-4 overflow-y-auto"
+          style={{ perspective: "1500px" }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#140E0A]/75 backdrop-blur-sm p-4 overflow-y-auto"
         >
           <motion.div
-            initial={{ opacity: 0, scaleY: 0.18 }}
-            animate={{ opacity: 1, scaleY: 1 }}
-            exit={{ opacity: 0, scaleY: 0.18 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, scaleY: 0.16, rotateX: 36, y: 30 }}
+            animate={{ opacity: 1, scaleY: 1, rotateX: 4, y: 0 }}
+            exit={{ opacity: 0, scaleY: 0.16, rotateX: 36, y: 20 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
+            style={{ transformStyle: "preserve-3d" }}
             className="relative max-w-lg w-full my-auto origin-center"
           >
             <div
@@ -76,9 +78,9 @@ export function ScrollInvitationModal({
               style={{ fontFamily: "var(--font-vazirmatn), sans-serif" }}
               className="p-2"
             >
-              <div className="relative z-20 h-6 mx-1 rounded-full bg-gradient-to-b from-[#6F4B27] via-[#4A2F15] to-[#2B1909] shadow-[0_6px_14px_rgba(0,0,0,0.45)] flex items-center justify-between px-0.5">
-                <span className="w-4 h-8 rounded-full bg-gradient-to-r from-[#8D6B2E] to-[#4A3212] border border-[#C6A259]/60 shadow-md" />
-                <span className="w-4 h-8 rounded-full bg-gradient-to-l from-[#8D6B2E] to-[#4A3212] border border-[#C6A259]/60 shadow-md" />
+              <div className="relative z-20 h-7 mx-0.5 rounded-full bg-gradient-to-b from-[#8A6136] via-[#533518] to-[#261607] shadow-[0_10px_22px_rgba(0,0,0,0.55)] flex items-center justify-between px-0.5">
+                <span className="w-5 h-9 rounded-full bg-gradient-to-r from-[#A47D3B] via-[#6B4A1E] to-[#3B260C] border border-[#D7B673]/60 shadow-lg" />
+                <span className="w-5 h-9 rounded-full bg-gradient-to-l from-[#A47D3B] via-[#6B4A1E] to-[#3B260C] border border-[#D7B673]/60 shadow-lg" />
               </div>
 
               <div
@@ -88,9 +90,9 @@ export function ScrollInvitationModal({
                   backgroundImage:
                     "radial-gradient(circle at 18% 22%, rgba(139, 90, 43, 0.22) 0%, transparent 45%), radial-gradient(circle at 84% 76%, rgba(120, 72, 28, 0.28) 0%, transparent 50%), radial-gradient(circle at 50% 50%, rgba(250, 240, 215, 0.45) 0%, rgba(188, 146, 86, 0.25) 100%)",
                   boxShadow:
-                    "inset 0 0 46px rgba(82, 46, 14, 0.48), inset 0 0 14px rgba(48, 24, 6, 0.4)",
+                    "inset 0 22px 32px rgba(45, 24, 6, 0.35), inset 0 -22px 32px rgba(45, 24, 6, 0.35), inset 0 0 46px rgba(82, 46, 14, 0.48)",
                 }}
-                className="relative mx-4 -my-1 px-8 sm:px-11 py-10 text-center text-[#2B1A0E]"
+                className="relative mx-4 -my-1.5 px-8 sm:px-11 py-10 text-center text-[#2B1A0E]"
               >
                 <div
                   className="pointer-events-none absolute inset-0 opacity-[0.14]"
@@ -116,15 +118,6 @@ export function ScrollInvitationModal({
                   <circle cx="100" cy="100" r="54" />
                   <path d="M100 10 V190 M10 100 H190 M36 36 L164 164 M164 36 L36 164" />
                 </svg>
-
-                <span
-                  className="pointer-events-none absolute top-10 left-12 w-2.5 h-2 rounded-full bg-[#683E1B]/25 rotate-12"
-                  aria-hidden="true"
-                />
-                <span
-                  className="pointer-events-none absolute bottom-20 right-10 w-3.5 h-2.5 rounded-full bg-[#683E1B]/20 -rotate-12"
-                  aria-hidden="true"
-                />
 
                 <div className="relative z-10 space-y-5">
                   <span className="inline-block text-[11px] font-bold text-[#7B1826] tracking-[0.16em]">
@@ -186,13 +179,13 @@ export function ScrollInvitationModal({
                 </div>
               </div>
 
-              <div className="relative z-20 h-6 mx-1 rounded-full bg-gradient-to-b from-[#6F4B27] via-[#4A2F15] to-[#2B1909] shadow-[0_6px_14px_rgba(0,0,0,0.45)] flex items-center justify-between px-0.5">
-                <span className="w-4 h-8 rounded-full bg-gradient-to-r from-[#8D6B2E] to-[#4A3212] border border-[#C6A259]/60 shadow-md" />
-                <span className="w-4 h-8 rounded-full bg-gradient-to-l from-[#8D6B2E] to-[#4A3212] border border-[#C6A259]/60 shadow-md" />
+              <div className="relative z-20 h-7 mx-0.5 rounded-full bg-gradient-to-b from-[#8A6136] via-[#533518] to-[#261607] shadow-[0_10px_22px_rgba(0,0,0,0.55)] flex items-center justify-between px-0.5">
+                <span className="w-5 h-9 rounded-full bg-gradient-to-r from-[#A47D3B] via-[#6B4A1E] to-[#3B260C] border border-[#D7B673]/60 shadow-lg" />
+                <span className="w-5 h-9 rounded-full bg-gradient-to-l from-[#A47D3B] via-[#6B4A1E] to-[#3B260C] border border-[#D7B673]/60 shadow-lg" />
               </div>
             </div>
 
-            <div className="mt-4 rounded-2xl bg-main/95 border border-gold/40 p-4 space-y-3 shadow-2xl">
+            <div className="mt-4 px-5 py-4 rounded-2xl bg-[#24160D]/90 border border-[#C6A259]/35 text-[#F5EAD3] backdrop-blur-md shadow-2xl space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
                   type="text"
@@ -200,7 +193,7 @@ export function ScrollInvitationModal({
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
                   placeholder="نام مهمان (مثلاً: سارا جان)"
-                  className="border-b border-gold/45 bg-transparent py-2 px-1 text-xs sm:text-sm text-primary placeholder:text-secondary/60 focus:border-ruby focus:outline-none"
+                  className="border-b border-[#C6A259]/40 bg-transparent py-1.5 px-1 text-xs sm:text-sm text-[#FAF6EE] placeholder:text-[#CBBBA0]/60 focus:border-[#E5C878] focus:outline-none"
                 />
                 <input
                   type="text"
@@ -208,12 +201,12 @@ export function ScrollInvitationModal({
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder="نام شما (فرستنده)"
-                  className="border-b border-gold/45 bg-transparent py-2 px-1 text-xs sm:text-sm text-primary placeholder:text-secondary/60 focus:border-ruby focus:outline-none"
+                  className="border-b border-[#C6A259]/40 bg-transparent py-1.5 px-1 text-xs sm:text-sm text-[#FAF6EE] placeholder:text-[#CBBBA0]/60 focus:border-[#E5C878] focus:outline-none"
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div className="flex flex-wrap items-center gap-4">
                   <button
                     type="button"
                     onClick={handleDownloadScroll}
@@ -225,7 +218,7 @@ export function ScrollInvitationModal({
                   <button
                     type="button"
                     onClick={handleCopyInvite}
-                    className="text-xs font-medium text-primary border-b border-gold/50 pb-0.5 hover:text-ruby cursor-pointer"
+                    className="text-xs font-medium text-[#E5C878] border-b border-[#E5C878]/50 pb-0.5 hover:text-white cursor-pointer"
                   >
                     {copied ? "متن و لینک کپی شد ✓" : "کپی متن و لینک"}
                   </button>
@@ -234,9 +227,9 @@ export function ScrollInvitationModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="text-xs text-secondary hover:text-primary cursor-pointer"
+                  className="text-xs text-[#CBBBA0] hover:text-white cursor-pointer"
                 >
-                  بستن
+                  بستن ✕
                 </button>
               </div>
             </div>
