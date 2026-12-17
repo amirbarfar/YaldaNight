@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { useSecrets } from "@/features/facts/SecretsContext";
 
 interface YaldaOrnamentDividerProps {
   variant?: "pomegranate" | "crescent" | "feather";
@@ -10,6 +11,7 @@ interface YaldaOrnamentDividerProps {
 export function YaldaOrnamentDivider({
   variant = "pomegranate",
 }: YaldaOrnamentDividerProps) {
+  const { discoverSecret } = useSecrets();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -24,20 +26,31 @@ export function YaldaOrnamentDivider({
     <div
       ref={ref}
       className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-center gap-5"
-      aria-hidden="true"
     >
       <motion.span
         style={{ scaleX: lineScale }}
         className="h-px flex-1 origin-left bg-gradient-to-l from-gold/55 to-transparent"
+        aria-hidden="true"
       />
       <motion.div style={{ rotate: emblemRotate, scale: emblemScale }}>
 
       {variant === "pomegranate" && (
         <motion.svg
           viewBox="0 0 64 40"
-          className="w-14 h-9 overflow-visible shrink-0"
+          className="w-14 h-9 overflow-visible shrink-0 cursor-pointer"
           fill="none"
-          whileHover={{ scale: 1.12 }}
+          whileHover={{ scale: 1.2 }}
+          whileTap={{ scale: 0.92 }}
+          onClick={() => discoverSecret("pomegranate-sun")}
+          role="button"
+          tabIndex={0}
+          aria-label="انار یلدا"
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              discoverSecret("pomegranate-sun");
+            }
+          }}
         >
           <path
             d="M8 20 C16 14, 24 14, 32 20 C40 14, 48 14, 56 20"

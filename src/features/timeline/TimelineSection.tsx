@@ -4,8 +4,10 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { TIMELINE_STATIONS } from "@/data/timeline";
 import { toPersianDigits } from "@/lib/persian";
+import { useSecrets } from "@/features/facts/SecretsContext";
 
 function ChapterMithra() {
+  const { discoverSecret } = useSecrets();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -27,8 +29,19 @@ function ChapterMithra() {
     >
       <motion.div
         style={{ y: sunY, scale: sunScale }}
-        className="mx-auto w-72 h-36 sm:w-88 sm:h-44 flex items-end justify-center mb-6"
-        aria-hidden="true"
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => discoverSecret("ancient-astronomy")}
+        role="button"
+        tabIndex={0}
+        aria-label="خورشید در حال طلوع"
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            discoverSecret("ancient-astronomy");
+          }
+        }}
+        className="mx-auto w-72 h-36 sm:w-88 sm:h-44 flex items-end justify-center mb-6 cursor-pointer"
       >
         <svg viewBox="0 0 260 130" className="w-full h-full overflow-visible" fill="none">
           <path
@@ -247,6 +260,7 @@ function ChapterSofreh() {
 }
 
 function ChapterGathering() {
+  const { discoverSecret } = useSecrets();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -263,14 +277,20 @@ function ChapterGathering() {
       className="scroll-mt-24 max-w-2xl mx-auto"
     >
       <div className="rounded-t-[160px] border border-gold/40 bg-surface/55 pt-16 pb-12 px-7 sm:px-14 text-center relative">
-        <div className="w-10 h-10 mx-auto mb-5 flex items-center justify-center">
+        <motion.button
+          type="button"
+          onClick={() => discoverSecret("vigil-of-light")}
+          whileHover={{ scale: 1.2 }}
+          whileTap={{ scale: 0.92 }}
+          aria-label="شعله چراغ کرسی"
+          className="w-12 h-12 mx-auto mb-5 flex items-center justify-center cursor-pointer"
+        >
           <motion.svg
             viewBox="0 0 40 48"
             className="w-8 h-10"
             fill="none"
             animate={{ scale: [1, 1.08, 1] }}
             transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-            aria-hidden="true"
           >
             <path
               d="M20 4c6 10 10 17 10 24a10 10 0 0 1-20 0c0-7 4-14 10-24Z"
@@ -284,7 +304,7 @@ function ChapterGathering() {
               fill="var(--accent-ruby)"
             />
           </motion.svg>
-        </div>
+        </motion.button>
 
         <span className="text-xs font-bold text-gold block mb-2">
           فصل {toPersianDigits(4)} — {station.era}

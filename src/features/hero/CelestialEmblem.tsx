@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, MotionValue, useTransform } from "framer-motion";
+import { useSecrets } from "@/features/facts/SecretsContext";
 
 interface CelestialEmblemProps {
   scrollYProgress: MotionValue<number>;
@@ -31,6 +32,7 @@ const SUN_RAYS = RAY_ANGLES.map((angle) => {
 });
 
 export function CelestialEmblem({ scrollYProgress }: CelestialEmblemProps) {
+  const { discoverSecret } = useSecrets();
   const outerRotate = useTransform(scrollYProgress, [0, 1], [0, 75]);
   const sunRotate = useTransform(scrollYProgress, [0, 1], [0, -90]);
   const sunScale = useTransform(scrollYProgress, [0, 0.7], [0.9, 1.18]);
@@ -40,8 +42,19 @@ export function CelestialEmblem({ scrollYProgress }: CelestialEmblemProps) {
   return (
     <motion.div
       style={{ opacity: emblemOpacity, y: emblemY }}
-      className="relative flex items-center justify-center w-44 h-44 sm:w-56 sm:h-56 mx-auto mb-8 select-none"
-      aria-hidden="true"
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.96 }}
+      onClick={() => discoverSecret("sasanian-equality")}
+      role="button"
+      tabIndex={0}
+      aria-label="نشان ماه و خورشید"
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          discoverSecret("sasanian-equality");
+        }
+      }}
+      className="relative flex items-center justify-center w-44 h-44 sm:w-56 sm:h-56 mx-auto mb-8 select-none cursor-pointer"
     >
       <div
         className="absolute inset-6 rounded-full blur-2xl opacity-20"
