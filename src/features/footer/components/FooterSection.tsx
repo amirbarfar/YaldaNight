@@ -96,6 +96,18 @@ export function FooterSection() {
             با مهر و ارادت به فرهنگ، شعر و تاریخِ جاودانِ ایران
           </span>
         </div>
+
+        <p className="mt-6 text-xs text-secondary/85">
+          طراحی و توسعه با مهر توسط{" "}
+          <a
+            href="https://github.com/amirbarfar/YaldaNight"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-ruby hover:text-gold transition-colors"
+          >
+            امیر برفر
+          </a>
+        </p>
       </div>
     </footer>
   );

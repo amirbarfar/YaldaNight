@@ -58,6 +58,7 @@ export const metadata: Metadata = {
   title: "شب یلدا | بلندترین شب سال، تولد دوباره مهر و روشنایی",
   description:
     "تجربه‌ای تعاملی و شاعرانه از آیین باستانی شب یلدا؛ سفر در تاریخ، رازهای ناگفته و فال حافظ با قابلیت ساخت کارت استوری.",
+  authors: [{ name: "امیر برفر", url: "https://github.com/amirbarfar" }],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

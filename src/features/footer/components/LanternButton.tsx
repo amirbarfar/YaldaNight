@@ -68,65 +68,148 @@ export function LanternButton({
           className="relative z-10 flex items-center justify-center"
         >
           <svg
-            viewBox="0 0 88 104"
+            viewBox="0 0 88 108"
             className="w-36 h-44 sm:w-44 sm:h-52 overflow-visible"
             fill="none"
           >
+            <defs>
+              <radialGradient id="lantern-glass-glow" cx="50%" cy="46%" r="52%">
+                <stop offset="0%" stopColor="#F8D27A" stopOpacity={isLit ? "0.45" : "0.14"} />
+                <stop offset="55%" stopColor="#D4AF37" stopOpacity={isLit ? "0.2" : "0.06"} />
+                <stop offset="100%" stopColor="#FAF6EE" stopOpacity="0.02" />
+              </radialGradient>
+              <linearGradient id="lantern-flame-outer" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stopColor="#F6C453" />
+                <stop offset="55%" stopColor="#D96B27" />
+                <stop offset="100%" stopColor="#9B1B30" />
+              </linearGradient>
+            </defs>
+
+            <circle
+              cx="44"
+              cy="8"
+              r="3.2"
+              stroke="var(--accent-gold)"
+              strokeWidth="1.4"
+            />
             <path
-              d="M44 6 V14"
+              d="M44 11.2 V15"
               stroke="var(--accent-gold)"
               strokeWidth="1.5"
               strokeLinecap="round"
             />
             <path
-              d="M32 22 L44 14 L56 22 Z"
+              d="M29 24 L44 15 L59 24 Z"
+              stroke="var(--accent-gold)"
+              strokeWidth="1.5"
+              fill="var(--accent-gold)"
+              fillOpacity="0.16"
+            />
+            <path
+              d="M24 24 H64"
+              stroke="var(--accent-gold)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+
+            <path
+              d="M26 24 C17 44, 21 67, 44 77 C67 67, 71 44, 62 24 Z"
+              stroke="var(--accent-gold)"
+              strokeWidth="1.6"
+              fill="url(#lantern-glass-glow)"
+            />
+            <path
+              d="M34 24 C29 44, 31 64, 44 77 M54 24 C59 44, 57 64, 44 77"
+              stroke="var(--accent-gold)"
+              strokeWidth="0.9"
+              strokeOpacity="0.45"
+            />
+
+            {isLit && (
+              <motion.g
+                animate={{ opacity: [0.45, 0.9, 0.45], scale: [0.95, 1.06, 0.95] }}
+                transition={{ duration: 2.1, repeat: Infinity, ease: "easeInOut" }}
+                style={{ transformOrigin: "44px 45px" }}
+              >
+                <line x1="44" y1="27" x2="44" y2="30" stroke="#E5A93B" strokeWidth="1.2" strokeLinecap="round" />
+                <line x1="30" y1="43" x2="33" y2="43" stroke="#E5A93B" strokeWidth="1.2" strokeLinecap="round" />
+                <line x1="55" y1="43" x2="58" y2="43" stroke="#E5A93B" strokeWidth="1.2" strokeLinecap="round" />
+                <line x1="34" y1="32" x2="36.5" y2="34.5" stroke="#E5A93B" strokeWidth="1.1" strokeLinecap="round" />
+                <line x1="54" y1="32" x2="51.5" y2="34.5" stroke="#E5A93B" strokeWidth="1.1" strokeLinecap="round" />
+              </motion.g>
+            )}
+
+            <motion.g
+              animate={
+                isLit
+                  ? { scaleY: [1, 1.1, 0.95, 1], scaleX: [1, 0.95, 1.04, 1], rotate: [-1.5, 1.5, -1.5] }
+                  : { opacity: [0.7, 0.95, 0.7] }
+              }
+              transition={{
+                duration: 1.9,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              style={{ transformOrigin: "44px 55px" }}
+            >
+              <path
+                d="M44 31 C49 38, 52 44, 52 49 A8 8 0 0 1 36 49 C36 44, 39 38, 44 31 Z"
+                fill="url(#lantern-flame-outer)"
+                fillOpacity={isLit ? 0.95 : 0.6}
+              />
+              <path
+                d="M44 37 C46.8 41.5, 48.2 45, 48.2 48.5 A4.2 4.2 0 0 1 39.8 48.5 C39.8 45, 41.2 41.5, 44 37 Z"
+                fill="#FCE39D"
+                fillOpacity={isLit ? 0.95 : 0.75}
+              />
+              <ellipse
+                cx="44"
+                cy="51"
+                rx="2"
+                ry="2.8"
+                fill="#FFFDF5"
+              />
+            </motion.g>
+
+            <line
+              x1="44"
+              y1="54"
+              x2="44"
+              y2="58"
+              stroke="#3B2F2A"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+            />
+            <rect
+              x="40.5"
+              y="58"
+              width="7"
+              height="10.5"
+              rx="1.2"
+              fill="#FAF6EE"
+              stroke="var(--accent-gold)"
+              strokeWidth="1.1"
+            />
+            <path
+              d="M35 68.5 H53 L50 72.5 H38 Z"
+              fill="var(--accent-gold)"
+              fillOpacity="0.35"
+              stroke="var(--accent-gold)"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+
+            <path
+              d="M34 77 H54 L59 90 H29 Z"
               stroke="var(--accent-gold)"
               strokeWidth="1.5"
               fill="var(--accent-gold)"
               fillOpacity="0.14"
             />
             <path
-              d="M26 22 C18 42, 22 66, 44 76 C66 66, 70 42, 62 22 Z"
+              d="M25 94 H63"
               stroke="var(--accent-gold)"
-              strokeWidth="1.6"
-              fill={isLit ? "var(--accent-gold)" : "var(--bg-surface)"}
-              fillOpacity={isLit ? 0.2 : 0.7}
-            />
-            <path
-              d="M35 22 L35 72 M53 22 L53 72"
-              stroke="var(--accent-gold)"
-              strokeWidth="0.9"
-              strokeOpacity="0.5"
-            />
-            <motion.path
-              d="M44 33 C49 41, 52 47, 52 52 A8 8 0 0 1 36 52 C36 47, 39 41, 44 33 Z"
-              fill={isLit ? "var(--accent-ruby)" : "var(--accent-gold)"}
-              fillOpacity={isLit ? 0.9 : 0.45}
-              stroke="var(--accent-ruby)"
-              strokeWidth="1.2"
-              animate={
-                isLit
-                  ? { scale: [1, 1.14, 0.96, 1] }
-                  : { opacity: [0.6, 0.9, 0.6] }
-              }
-              transition={{
-                duration: 2.2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              style={{ transformOrigin: "44px 52px" }}
-            />
-            <path
-              d="M34 76 H54 L58 88 H30 Z"
-              stroke="var(--accent-gold)"
-              strokeWidth="1.5"
-              fill="var(--accent-gold)"
-              fillOpacity="0.12"
-            />
-            <path
-              d="M26 92 H62"
-              stroke="var(--accent-gold)"
-              strokeWidth="1.6"
+              strokeWidth="1.7"
               strokeLinecap="round"
             />
           </svg>
