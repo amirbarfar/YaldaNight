@@ -18,7 +18,7 @@ export function FooterSection() {
   } = useFooterLantern();
 
   return (
-    <footer className="relative mt-24 pt-20 pb-14 px-5 sm:px-8 overflow-hidden">
+    <footer className="relative mt-24 pt-20 pb-28 sm:pb-20 px-5 sm:px-8 overflow-hidden">
       <svg
         viewBox="0 0 1200 90"
         className="w-full max-w-6xl mx-auto h-12 sm:h-16 mb-10 overflow-visible"
