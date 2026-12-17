@@ -9,8 +9,8 @@ export function CountdownTimer() {
 
   if (!timeLeft) {
     return (
-      <div className="h-24 flex items-center justify-center">
-        <div className="w-6 h-6 rounded-full border border-gold/40 border-t-gold animate-spin" />
+      <div className="h-20 flex items-center justify-center">
+        <span className="text-xs text-secondary tracking-widest">...</span>
       </div>
     );
   }
@@ -18,15 +18,15 @@ export function CountdownTimer() {
   if (timeLeft.isYaldaPassed) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-        className="inline-flex flex-col items-center gap-2 rounded-2xl border border-gold/30 bg-surface/80 px-8 py-5 backdrop-blur-sm"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        className="flex flex-col items-center gap-1.5 border-y border-gold-subtle py-4 px-8"
       >
         <span className="font-display text-2xl sm:text-3xl text-gold">
           یلدا مبارک
         </span>
-        <span className="text-xs sm:text-sm text-secondary">
+        <span className="text-xs text-secondary">
           خورشید از دل بلندترین شب سال دوباره متولد شد
         </span>
       </motion.div>
@@ -42,29 +42,32 @@ export function CountdownTimer() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.35 }}
-      className="flex flex-col items-center gap-3"
+      transition={{ duration: 0.8, delay: 0.3 }}
+      className="flex flex-col items-center gap-4"
     >
-      <p className="text-xs sm:text-sm text-secondary tracking-wide">
-        شمارش معکوس تا آستانه شب چله
-      </p>
-      <div className="grid grid-cols-4 gap-2.5 sm:gap-4" dir="ltr">
+      <div
+        className="inline-flex items-center divide-x divide-gold-subtle border-y border-gold-subtle py-3.5 px-2 sm:px-6"
+        dir="ltr"
+      >
         {units.map((unit) => (
           <div
             key={unit.label}
-            className="flex flex-col items-center justify-center w-16 h-18 sm:w-20 sm:h-22 rounded-xl border border-gold-subtle bg-surface/75 backdrop-blur-sm"
+            className="flex flex-col items-center px-4 sm:px-7"
           >
-            <span className="text-xl sm:text-3xl font-bold text-primary tabular-nums">
+            <span className="text-2xl sm:text-3xl font-light text-primary tabular-nums tracking-tight">
               {padTwoDigitsPersian(unit.value)}
             </span>
-            <span className="text-[11px] sm:text-xs text-gold/80 mt-1">
+            <span className="text-[11px] text-secondary mt-1">
               {unit.label}
             </span>
           </div>
         ))}
       </div>
+      <p className="text-[11px] sm:text-xs text-secondary/80 tracking-wide">
+        تا لحظه آغاز شب چله
+      </p>
     </motion.div>
   );
 }

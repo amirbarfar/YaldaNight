@@ -1,9 +1,20 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { CelestialEmblem } from "./CelestialEmblem";
 import { CountdownTimer } from "./CountdownTimer";
+import { HeroSideOrnaments } from "./HeroSideOrnaments";
+
+const FLOATING_STARS = [
+  { top: "14%", right: "12%", size: 3, delay: 0 },
+  { top: "22%", right: "82%", size: 2, delay: 0.8 },
+  { top: "38%", right: "18%", size: 2, delay: 1.4 },
+  { top: "64%", right: "85%", size: 3, delay: 0.4 },
+  { top: "76%", right: "14%", size: 2.5, delay: 1.9 },
+  { top: "82%", right: "72%", size: 2, delay: 1.1 },
+  { top: "18%", right: "48%", size: 2, delay: 2.2 },
+];
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -11,6 +22,9 @@ export function HeroSection() {
     target: sectionRef,
     offset: ["start start", "end start"],
   });
+
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
   const handleScrollToNarrative = () => {
     const timelineElement = document.getElementById("timeline");
@@ -21,45 +35,67 @@ export function HeroSection() {
 
   return (
     <section
+      id="hero"
       ref={sectionRef}
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-16 overflow-hidden"
     >
-      <div
-        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full opacity-20 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, var(--accent-ruby) 0%, transparent 70%)",
-        }}
-        aria-hidden="true"
-      />
+      <HeroSideOrnaments scrollYProgress={scrollYProgress} />
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        {FLOATING_STARS.map((star, idx) => (
+          <motion.span
+            key={idx}
+            style={{
+              top: star.top,
+              right: star.right,
+              width: star.size,
+              height: star.size,
+            }}
+            animate={{
+              opacity: [0.15, 0.85, 0.15],
+              scale: [0.9, 1.3, 0.9],
+            }}
+            transition={{
+              duration: 3.6 + (idx % 3),
+              repeat: Infinity,
+              delay: star.delay,
+              ease: "easeInOut",
+            }}
+            className={`absolute rounded-full ${
+              idx % 2 === 0 ? "bg-gold" : "bg-ruby/70"
+            }`}
+          />
+        ))}
+      </div>
 
-      <div className="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center">
-        <motion.span
-          initial={{ opacity: 0, y: -10 }}
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity }}
+        className="relative z-10 max-w-2xl mx-auto text-center flex flex-col items-center"
+      >
+        <motion.p
+          initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="inline-flex items-center gap-2 rounded-full border border-gold-subtle bg-surface/60 px-4 py-1.5 text-xs sm:text-sm text-gold mb-8"
+          className="text-xs sm:text-sm text-ruby tracking-[0.18em] font-medium mb-6"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-ruby" />
-          سی‌ام آذر • آیین کهن ایرانی
-        </motion.span>
+          سی‌ام آذر • گاه‌شماری کهن ایران
+        </motion.p>
 
         <CelestialEmblem scrollYProgress={scrollYProgress} />
 
         <motion.h1
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15 }}
-          className="font-display text-6xl sm:text-7xl md:text-8xl text-primary tracking-tight mb-5"
+          transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="font-display text-6xl sm:text-7xl md:text-8xl text-primary tracking-tight mb-4"
         >
           شب یلدا
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.25 }}
-          className="text-base sm:text-xl text-secondary max-w-xl leading-relaxed mb-10"
+          transition={{ duration: 0.85, delay: 0.25 }}
+          className="text-base sm:text-lg text-secondary max-w-md leading-relaxed mb-10"
         >
           بلندترین شب سال، تولد دوباره مهر و روشنایی
         </motion.p>
@@ -71,29 +107,31 @@ export function HeroSection() {
         <motion.button
           type="button"
           onClick={handleScrollToNarrative}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.45 }}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.98 }}
-          className="group inline-flex items-center gap-3 rounded-full border border-gold/40 bg-surface px-7 py-3.5 text-sm sm:text-base font-medium text-primary transition-colors hover:border-gold hover:bg-ruby/20 cursor-pointer"
+          whileHover={{ y: 2 }}
+          whileTap={{ scale: 0.97 }}
+          className="group inline-flex items-center gap-3 border-b-2 border-ruby/50 pb-2 text-sm sm:text-base font-medium text-primary transition-colors hover:border-ruby hover:text-ruby cursor-pointer"
         >
           <span>شروع روایت</span>
-          <svg
+          <motion.svg
             viewBox="0 0 24 24"
-            className="w-4 h-4 text-gold transition-transform duration-300 group-hover:translate-y-1"
+            className="w-4 h-4 text-ruby"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.8"
             strokeLinecap="round"
             strokeLinejoin="round"
+            animate={{ y: [0, 3, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             aria-hidden="true"
           >
             <path d="M12 5v14" />
-            <path d="m19 12-7 7-7-7" />
-          </svg>
+            <path d="m18 13-6 6-6-6" />
+          </motion.svg>
         </motion.button>
-      </div>
+      </motion.div>
     </section>
   );
 }

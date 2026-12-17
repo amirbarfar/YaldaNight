@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Lalezar, Vazirmatn } from "next/font/google";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${vazirmatn.variable} ${lalezar.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-main text-primary font-sans relative">
+        <ScrollProgress />
         <div className="noise-overlay" aria-hidden="true" />
         {children}
       </body>
