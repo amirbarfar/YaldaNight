@@ -44,7 +44,8 @@ export function SecretsShowcaseSection() {
   const midRingRotate = useTransform(smoothProgress, [0, 1], [0, -110]);
   const innerStarRotate = useTransform(smoothProgress, [0, 1], [0, 220]);
   const dialScale = useTransform(smoothProgress, [0, 0.5, 1], [0.92, 1.06, 0.96]);
-  const progressBarScaleX = useTransform(smoothProgress, [0, 1], [0.25, 1]);
+  const stageOpacity = useTransform(scrollYProgress, [0, 0.08, 0.88, 1], [0.2, 1, 1, 0]);
+  const stageY = useTransform(scrollYProgress, [0.88, 1], [0, -50]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     const total = YALDA_FACTS.length;
@@ -69,7 +70,10 @@ export function SecretsShowcaseSection() {
 
   return (
     <section id="secrets" ref={containerRef} className="relative h-[340vh]">
-      <div className="sticky top-0 min-h-screen flex flex-col justify-center px-5 sm:px-8 py-12 max-w-6xl mx-auto overflow-hidden">
+      <motion.div
+        style={{ opacity: stageOpacity, y: stageY }}
+        className="sticky top-0 min-h-screen flex flex-col justify-center px-5 sm:px-8 py-12 max-w-6xl mx-auto overflow-hidden"
+      >
         <div className="text-center max-w-xl mx-auto mb-8 sm:mb-12">
           <h2 className="font-display text-4xl sm:text-5xl text-primary mb-2">
             اسطرلابِ رازهای یلدا
@@ -94,7 +98,6 @@ export function SecretsShowcaseSection() {
                   <span className="font-display text-3xl sm:text-4xl text-ruby tabular-nums">
                     {toPersianDigits(String(activeIndex + 1).padStart(2, "0"))}
                   </span>
-                  <span className="h-px w-10 bg-gold/50" />
                   <span className="text-xs sm:text-sm font-bold text-gold">
                     {activeFact.title}
                   </span>
@@ -104,39 +107,31 @@ export function SecretsShowcaseSection() {
                   {activeFact.question}
                 </h3>
 
-                <p className="border-r-2 border-ruby/70 pr-4 text-base sm:text-lg text-primary/90 leading-9">
+                <p className="text-base sm:text-lg text-primary/90 leading-9">
                   {activeFact.fact}
                 </p>
 
-                <div className="pt-4 space-y-3">
-                  <div className="h-1 w-full max-w-xs bg-gold-subtle/40 rounded-full overflow-hidden">
-                    <motion.div
-                      style={{ scaleX: progressBarScaleX }}
-                      className="h-full origin-right bg-gradient-to-l from-ruby to-gold"
-                    />
-                  </div>
-                  <div className="flex items-center gap-3">
-                    {YALDA_FACTS.map((fact, idx) => {
-                      const isCurrent = idx === activeIndex;
-                      return (
-                        <button
-                          key={fact.id}
-                          type="button"
-                          onClick={() => handleJump(idx)}
-                          className={`text-xs font-bold tabular-nums transition-colors cursor-pointer ${
-                            isCurrent
-                              ? "text-ruby"
-                              : "text-secondary/60 hover:text-primary"
-                          }`}
-                        >
-                          {toPersianDigits(String(idx + 1).padStart(2, "0"))}
-                        </button>
-                      );
-                    })}
-                    <span className="text-xs text-secondary mr-2 tabular-nums">
-                      ({toPersianDigits(activeIndex + 1)} از {toPersianDigits(total)})
-                    </span>
-                  </div>
+                <div className="pt-2 flex items-center gap-3">
+                  {YALDA_FACTS.map((fact, idx) => {
+                    const isCurrent = idx === activeIndex;
+                    return (
+                      <button
+                        key={fact.id}
+                        type="button"
+                        onClick={() => handleJump(idx)}
+                        className={`text-xs font-bold tabular-nums transition-colors cursor-pointer ${
+                          isCurrent
+                            ? "text-ruby"
+                            : "text-secondary/60 hover:text-primary"
+                        }`}
+                      >
+                        {toPersianDigits(String(idx + 1).padStart(2, "0"))}
+                      </button>
+                    );
+                  })}
+                  <span className="text-xs text-secondary mr-2 tabular-nums">
+                    ({toPersianDigits(activeIndex + 1)} از {toPersianDigits(total)})
+                  </span>
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -301,7 +296,7 @@ export function SecretsShowcaseSection() {
             </motion.div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

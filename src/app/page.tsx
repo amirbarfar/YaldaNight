@@ -1,6 +1,7 @@
 import { SideTimelineRail } from "@/components/ui/SideTimelineRail";
 import { FloatingMarginOrnaments } from "@/components/ui/FloatingMarginOrnaments";
 import { YaldaOrnamentDivider } from "@/components/ui/YaldaOrnamentDivider";
+import { ScrollFadeSection } from "@/components/ui/ScrollFadeSection";
 import { HeroSection } from "@/features/hero/HeroSection";
 import { TimelineSection } from "@/features/timeline/TimelineSection";
 import { SecretsProvider } from "@/features/facts/SecretsContext";
@@ -19,14 +20,22 @@ export default function Home() {
         <FloatingMarginOrnaments />
         <HeroSection />
         <YaldaOrnamentDivider variant="pomegranate" />
-        <TimelineSection />
+        <ScrollFadeSection>
+          <TimelineSection />
+        </ScrollFadeSection>
         <YaldaOrnamentDivider variant="crescent" />
         <SecretsShowcaseSection />
         <YaldaOrnamentDivider variant="feather" />
-        <ShahnamehSection />
+        <ScrollFadeSection>
+          <ShahnamehSection />
+        </ScrollFadeSection>
         <YaldaOrnamentDivider variant="crescent" />
-        <FalSection />
-        <FooterSection />
+        <ScrollFadeSection>
+          <FalSection />
+        </ScrollFadeSection>
+        <ScrollFadeSection>
+          <FooterSection />
+        </ScrollFadeSection>
         <AmbientToggle />
         <SecretModal />
       </main>

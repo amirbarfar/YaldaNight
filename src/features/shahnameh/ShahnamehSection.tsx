@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  animate,
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useTransform,
-} from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { SHAHNAMEH_TALES } from "@/data/shahnameh";
 import { toPersianDigits } from "@/lib/persian";
 import { BookArtPage, BookTextPage } from "./ShahnamehBookPages";
@@ -28,57 +22,114 @@ interface FlipState {
   mode: "auto" | "drag";
 }
 
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
 export function ShahnamehSection() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [flipState, setFlipState] = useState<FlipState | null>(null);
   const [mobileDirection, setMobileDirection] = useState(1);
 
   const bookRef = useRef<HTMLDivElement>(null);
+  const leafRef = useRef<HTMLDivElement>(null);
+  const sheenFrontRef = useRef<HTMLDivElement>(null);
+  const sheenBackRef = useRef<HTMLDivElement>(null);
+  const underShadowRef = useRef<HTMLDivElement>(null);
+
+  const progressRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
   const dragSessionRef = useRef<{
     startX: number;
     direction: "next" | "prev" | null;
     targetIndex: number | null;
   } | null>(null);
 
-  const flipProgress = useMotionValue(0);
-  const leafRotateNext = useTransform(flipProgress, [0, 1], [0, 180]);
-  const leafRotatePrev = useTransform(flipProgress, [0, 1], [0, -180]);
-  const leafSheenOpacity = useTransform(
-    flipProgress,
-    [0, 0.35, 0.5, 0.65, 1],
-    [0, 0.22, 0.38, 0.22, 0]
-  );
-  const underShadowOpacity = useTransform(
-    flipProgress,
-    [0, 0.5, 1],
-    [0, 0.28, 0]
-  );
-
   const total = SHAHNAMEH_TALES.length;
   const activeTale = SHAHNAMEH_TALES[selectedIndex];
+
+  const applyProgressStyles = (
+    p: number,
+    direction: "next" | "prev"
+  ) => {
+    progressRef.current = p;
+    const angle = direction === "next" ? p * 180 : -p * 180;
+    const sheen = Math.sin(p * Math.PI) * 0.36;
+    const shadow = Math.sin(p * Math.PI) * 0.28;
+
+    if (leafRef.current) {
+      leafRef.current.style.transform = `rotateY(${angle}deg)`;
+    }
+    if (sheenFrontRef.current) {
+      sheenFrontRef.current.style.opacity = String(sheen);
+    }
+    if (sheenBackRef.current) {
+      sheenBackRef.current.style.opacity = String(sheen);
+    }
+    if (underShadowRef.current) {
+      underShadowRef.current.style.opacity = String(shadow);
+    }
+  };
+
+  const runProgressAnimation = (
+    from: number,
+    to: number,
+    durationMs: number,
+    direction: "next" | "prev",
+    onDone: () => void
+  ) => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+    }
+
+    const startTime = performance.now();
+
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const rawT = Math.min(1, elapsed / durationMs);
+      const eased = easeInOutCubic(rawT);
+      const current = from + (to - from) * eased;
+      applyProgressStyles(current, direction);
+
+      if (rawT < 1) {
+        rafRef.current = requestAnimationFrame(step);
+      } else {
+        rafRef.current = null;
+        onDone();
+      }
+    };
+
+    rafRef.current = requestAnimationFrame(step);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!flipState || flipState.mode !== "auto") return;
 
-    flipProgress.set(0);
-    let controls: ReturnType<typeof animate> | null = null;
-    const rafId = requestAnimationFrame(() => {
-      controls = animate(flipProgress, 1, {
-        duration: 0.9,
-        ease: [0.22, 1, 0.36, 1],
-        onComplete: () => {
-          setSelectedIndex(flipState.targetIndex);
-          setFlipState(null);
-          flipProgress.set(0);
-        },
+    applyProgressStyles(0, flipState.direction);
+    const id = requestAnimationFrame(() => {
+      runProgressAnimation(0, 1, 880, flipState.direction, () => {
+        setSelectedIndex(flipState.targetIndex);
+        setFlipState(null);
+        progressRef.current = 0;
       });
     });
 
     return () => {
-      cancelAnimationFrame(rafId);
-      controls?.stop();
+      cancelAnimationFrame(id);
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
     };
-  }, [flipState, flipProgress]);
+  }, [flipState]);
 
   const triggerFlip = (nextIndex: number) => {
     if (
@@ -99,7 +150,7 @@ export function ShahnamehSection() {
       return;
     }
 
-    flipProgress.set(0);
+    progressRef.current = 0;
     setFlipState({ direction, targetIndex: nextIndex, mode: "auto" });
   };
 
@@ -127,7 +178,7 @@ export function ShahnamehSection() {
       if (deltaX > 0 && selectedIndex < total - 1) {
         session.direction = "next";
         session.targetIndex = selectedIndex + 1;
-        flipProgress.set(0);
+        progressRef.current = 0;
         setFlipState({
           direction: "next",
           targetIndex: session.targetIndex,
@@ -136,7 +187,7 @@ export function ShahnamehSection() {
       } else if (deltaX < 0 && selectedIndex > 0) {
         session.direction = "prev";
         session.targetIndex = selectedIndex - 1;
-        flipProgress.set(0);
+        progressRef.current = 0;
         setFlipState({
           direction: "prev",
           targetIndex: session.targetIndex,
@@ -150,9 +201,10 @@ export function ShahnamehSection() {
     const bookWidth = bookRef.current.offsetWidth || 800;
     const rawProgress =
       session.direction === "next"
-        ? deltaX / (bookWidth * 0.42)
-        : -deltaX / (bookWidth * 0.42);
-    flipProgress.set(Math.max(0, Math.min(1, rawProgress)));
+        ? deltaX / (bookWidth * 0.44)
+        : -deltaX / (bookWidth * 0.44);
+    const clamped = Math.max(0, Math.min(1, rawProgress));
+    applyProgressStyles(clamped, session.direction);
   };
 
   const handlePointerUp = () => {
@@ -162,31 +214,24 @@ export function ShahnamehSection() {
 
     if (!session.direction || session.targetIndex === null) {
       setFlipState(null);
-      flipProgress.set(0);
+      progressRef.current = 0;
       return;
     }
 
+    const dir = session.direction;
     const targetIdx = session.targetIndex;
-    const currentProgress = flipProgress.get();
+    const currentProgress = progressRef.current;
 
     if (currentProgress > 0.25) {
-      animate(flipProgress, 1, {
-        duration: 0.48,
-        ease: [0.22, 1, 0.36, 1],
-        onComplete: () => {
-          setSelectedIndex(targetIdx);
-          setFlipState(null);
-          flipProgress.set(0);
-        },
+      runProgressAnimation(currentProgress, 1, 460, dir, () => {
+        setSelectedIndex(targetIdx);
+        setFlipState(null);
+        progressRef.current = 0;
       });
     } else {
-      animate(flipProgress, 0, {
-        duration: 0.34,
-        ease: [0.22, 1, 0.36, 1],
-        onComplete: () => {
-          setFlipState(null);
-          flipProgress.set(0);
-        },
+      runProgressAnimation(currentProgress, 0, 320, dir, () => {
+        setFlipState(null);
+        progressRef.current = 0;
       });
     }
   };
@@ -297,7 +342,7 @@ export function ShahnamehSection() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          style={{ perspective: "1800px" }}
+          style={{ perspective: "1600px" }}
           className="relative grid grid-cols-2 min-h-[540px] rounded-2xl border-2 border-gold/50 bg-surface shadow-[0_28px_72px_rgba(31,26,23,0.15)] overflow-visible cursor-grab active:cursor-grabbing select-none"
         >
           <div
@@ -332,19 +377,22 @@ export function ShahnamehSection() {
           </div>
 
           {flipState && (
-            <motion.div
-              style={{ opacity: underShadowOpacity }}
+            <div
+              ref={underShadowRef}
+              style={{ opacity: 0 }}
               className="absolute inset-0 rounded-[14px] bg-black pointer-events-none z-10"
               aria-hidden="true"
             />
           )}
 
           {flipState?.direction === "next" && (
-            <motion.div
+            <div
+              ref={leafRef}
               style={{
-                rotateY: leafRotateNext,
                 transformOrigin: "right center",
                 transformStyle: "preserve-3d",
+                transform: "rotateY(0deg)",
+                willChange: "transform",
               }}
               className="absolute top-0 bottom-0 left-0 w-1/2 z-20 pointer-events-none"
             >
@@ -360,8 +408,9 @@ export function ShahnamehSection() {
                   index={selectedIndex}
                   total={total}
                 />
-                <motion.div
-                  style={{ opacity: leafSheenOpacity }}
+                <div
+                  ref={sheenFrontRef}
+                  style={{ opacity: 0 }}
                   className="absolute inset-0 rounded-l-[14px] bg-gradient-to-l from-black/40 via-transparent to-white/25 pointer-events-none"
                 />
               </div>
@@ -378,20 +427,23 @@ export function ShahnamehSection() {
                   index={flipState.targetIndex}
                   total={total}
                 />
-                <motion.div
-                  style={{ opacity: leafSheenOpacity }}
+                <div
+                  ref={sheenBackRef}
+                  style={{ opacity: 0 }}
                   className="absolute inset-0 rounded-r-[14px] bg-gradient-to-r from-black/40 via-transparent to-white/25 pointer-events-none"
                 />
               </div>
-            </motion.div>
+            </div>
           )}
 
           {flipState?.direction === "prev" && (
-            <motion.div
+            <div
+              ref={leafRef}
               style={{
-                rotateY: leafRotatePrev,
                 transformOrigin: "left center",
                 transformStyle: "preserve-3d",
+                transform: "rotateY(0deg)",
+                willChange: "transform",
               }}
               className="absolute top-0 bottom-0 left-1/2 w-1/2 z-20 pointer-events-none"
             >
@@ -407,8 +459,9 @@ export function ShahnamehSection() {
                   index={selectedIndex}
                   total={total}
                 />
-                <motion.div
-                  style={{ opacity: leafSheenOpacity }}
+                <div
+                  ref={sheenFrontRef}
+                  style={{ opacity: 0 }}
                   className="absolute inset-0 rounded-r-[14px] bg-gradient-to-r from-black/40 via-transparent to-white/25 pointer-events-none"
                 />
               </div>
@@ -425,12 +478,13 @@ export function ShahnamehSection() {
                   index={flipState.targetIndex}
                   total={total}
                 />
-                <motion.div
-                  style={{ opacity: leafSheenOpacity }}
+                <div
+                  ref={sheenBackRef}
+                  style={{ opacity: 0 }}
                   className="absolute inset-0 rounded-l-[14px] bg-gradient-to-l from-black/40 via-transparent to-white/25 pointer-events-none"
                 />
               </div>
-            </motion.div>
+            </div>
           )}
         </div>
       </div>
