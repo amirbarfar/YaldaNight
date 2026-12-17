@@ -16,12 +16,12 @@ export function FlipCard({ item, index }: FlipCardProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, scale: 0.9 }}
+      whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.65, delay: index * 0.08 }}
-      whileHover={{ y: -4 }}
-      className="h-72 sm:h-80 [perspective:1200px] cursor-pointer"
+      whileHover={{ y: -6 }}
+      className="w-72 h-72 sm:w-80 sm:h-80 mx-auto [perspective:1200px] cursor-pointer"
       onClick={() => setIsFlipped((prev) => !prev)}
       role="button"
       tabIndex={0}
@@ -35,41 +35,32 @@ export function FlipCard({ item, index }: FlipCardProps) {
     >
       <motion.div
         animate={{ rotateY: isFlipped ? 180 : 0 }}
-        transition={{ type: "spring", stiffness: 220, damping: 24 }}
+        transition={{ type: "spring", stiffness: 200, damping: 22 }}
         className="relative w-full h-full [transform-style:preserve-3d]"
       >
-        <div className="absolute inset-0 [backface-visibility:hidden] rounded-2xl border border-gold-subtle bg-surface p-7 sm:p-8 flex flex-col justify-between shadow-[0_10px_30px_rgba(31,26,23,0.05)]">
-          <div className="flex items-center justify-between">
+        <div className="absolute inset-0 [backface-visibility:hidden] rounded-full border border-gold/40 bg-surface/65 p-8 flex flex-col items-center justify-center text-center shadow-[0_14px_40px_rgba(31,26,23,0.06)]">
+          <div className="absolute inset-2.5 rounded-full border border-dashed border-gold/30 pointer-events-none" />
+          <div className="mb-3">
             <FactEmblem emblemKey={item.emblemKey} />
-            <span className="text-xs font-bold text-gold tabular-nums">
-              {toPersianDigits(String(index + 1).padStart(2, "0"))}
-            </span>
           </div>
-
-          <div>
-            <p className="text-xs font-medium text-gold mb-2">{item.title}</p>
-            <h3 className="text-lg sm:text-xl font-bold text-primary leading-relaxed">
-              {item.question}
-            </h3>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs text-secondary">
-            <span>برای خواندن روایت لمس کنید</span>
-            <span aria-hidden="true">↺</span>
-          </div>
+          <span className="text-[11px] font-bold text-ruby mb-2 tabular-nums">
+            راز {toPersianDigits(index + 1)}
+          </span>
+          <h3 className="text-base sm:text-lg font-bold text-primary leading-relaxed max-w-[210px]">
+            {item.question}
+          </h3>
+          <span className="mt-4 text-[11px] text-gold font-medium">
+            لمس کنید ↺
+          </span>
         </div>
 
-        <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-2xl border-2 border-ruby/45 bg-main p-7 sm:p-8 flex flex-col justify-between shadow-[0_14px_36px_rgba(155,27,48,0.08)]">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-ruby">{item.title}</span>
-            <FactEmblem emblemKey={item.emblemKey} />
-          </div>
-
-          <p className="text-sm sm:text-[15px] text-primary/90 leading-7 sm:leading-8">
+        <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-full border-2 border-ruby/55 bg-main p-8 sm:p-10 flex flex-col items-center justify-center text-center shadow-[0_16px_44px_rgba(155,27,48,0.1)]">
+          <div className="absolute inset-2.5 rounded-full border border-ruby/20 pointer-events-none" />
+          <span className="text-xs font-bold text-ruby mb-2">{item.title}</span>
+          <p className="text-xs sm:text-[13px] text-primary/90 leading-6 max-w-[230px]">
             {item.fact}
           </p>
-
-          <span className="text-xs text-secondary">بازگشت ↺</span>
+          <span className="mt-3 text-[11px] text-secondary">بازگشت ↺</span>
         </div>
       </motion.div>
     </motion.div>

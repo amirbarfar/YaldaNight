@@ -73,11 +73,11 @@ export function FalSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.5 }}
-            className="rounded-3xl border border-gold-subtle bg-surface/70 py-16 sm:py-24 px-6 text-center flex flex-col items-center"
+            className="py-10 sm:py-16 px-6 text-center flex flex-col items-center"
           >
             <motion.svg
               viewBox="0 0 80 80"
-              className="w-16 h-16 text-gold mb-6"
+              className="w-20 h-20 text-gold mb-6"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.3"
@@ -117,7 +117,7 @@ export function FalSection() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.03 }}
             transition={{ duration: 0.35 }}
-            className="rounded-3xl border border-gold-subtle bg-surface/70 py-24 px-6 text-center flex flex-col items-center justify-center"
+            className="py-20 px-6 text-center flex flex-col items-center justify-center"
           >
             <motion.div
               animate={{ rotate: 360, scale: [1, 1.12, 1] }}
