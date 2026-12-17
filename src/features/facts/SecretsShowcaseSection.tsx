@@ -110,29 +110,6 @@ export function SecretsShowcaseSection() {
                 <p className="text-base sm:text-lg text-primary/90 leading-9">
                   {activeFact.fact}
                 </p>
-
-                <div className="pt-2 flex items-center gap-3">
-                  {YALDA_FACTS.map((fact, idx) => {
-                    const isCurrent = idx === activeIndex;
-                    return (
-                      <button
-                        key={fact.id}
-                        type="button"
-                        onClick={() => handleJump(idx)}
-                        className={`text-xs font-bold tabular-nums transition-colors cursor-pointer ${
-                          isCurrent
-                            ? "text-ruby"
-                            : "text-secondary/60 hover:text-primary"
-                        }`}
-                      >
-                        {toPersianDigits(String(idx + 1).padStart(2, "0"))}
-                      </button>
-                    );
-                  })}
-                  <span className="text-xs text-secondary mr-2 tabular-nums">
-                    ({toPersianDigits(activeIndex + 1)} از {toPersianDigits(total)})
-                  </span>
-                </div>
               </motion.div>
             </AnimatePresence>
           </div>

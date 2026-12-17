@@ -65,7 +65,7 @@ export function CountdownTimer() {
           </div>
         ))}
       </div>
-      <p className="text-[11px] sm:text-xs text-secondary/80 tracking-wide">
+      <p className="text-[11px] sm:text-xs text-secondary/80">
         تا لحظه آغاز شب چله
       </p>
     </motion.div>

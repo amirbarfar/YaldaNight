@@ -4,11 +4,8 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { TIMELINE_STATIONS } from "@/data/timeline";
 import { toPersianDigits } from "@/lib/persian";
-import { useSecrets } from "@/features/facts/SecretsContext";
 
 function ChapterMithra() {
-  const { discoverSecret, discoveredIds } = useSecrets();
-  const isSunDiscovered = discoveredIds.includes("ancient-astronomy");
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -30,29 +27,9 @@ function ChapterMithra() {
     >
       <motion.div
         style={{ y: sunY, scale: sunScale }}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => discoverSecret("ancient-astronomy")}
-        role="button"
-        tabIndex={0}
-        aria-label="خورشید در حال طلوع"
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            discoverSecret("ancient-astronomy");
-          }
-        }}
-        className="relative mx-auto w-72 h-36 sm:w-88 sm:h-44 flex items-end justify-center mb-6 cursor-pointer"
+        className="relative mx-auto w-72 h-36 sm:w-88 sm:h-44 flex items-end justify-center mb-6"
+        aria-hidden="true"
       >
-        {!isSunDiscovered && (
-          <span
-            className="absolute top-6 right-16 flex h-3 w-3 pointer-events-none"
-            aria-hidden="true"
-          >
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ruby opacity-80" />
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-ruby" />
-          </span>
-        )}
         <svg viewBox="0 0 260 130" className="w-full h-full overflow-visible" fill="none">
           <path
             d="M10 122 H250"
@@ -103,7 +80,7 @@ function ChapterMithra() {
       </motion.div>
 
       <div className="pt-2">
-        <span className="text-xs font-bold text-ruby tracking-wide">
+        <span className="text-xs font-bold text-ruby">
           فصل {toPersianDigits(1)} — {station.era}
         </span>
         <h3 className="font-display text-3xl sm:text-5xl text-primary mt-2 mb-5">
@@ -270,8 +247,6 @@ function ChapterSofreh() {
 }
 
 function ChapterGathering() {
-  const { discoverSecret, discoveredIds } = useSecrets();
-  const isFlameDiscovered = discoveredIds.includes("vigil-of-light");
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -288,23 +263,10 @@ function ChapterGathering() {
       className="scroll-mt-24 max-w-2xl mx-auto"
     >
       <div className="rounded-t-[160px] border border-gold/40 bg-surface/55 pt-16 pb-12 px-7 sm:px-14 text-center relative">
-        <motion.button
-          type="button"
-          onClick={() => discoverSecret("vigil-of-light")}
-          whileHover={{ scale: 1.2 }}
-          whileTap={{ scale: 0.92 }}
-          aria-label="شعله چراغ کرسی"
-          className="relative w-12 h-12 mx-auto mb-5 flex items-center justify-center cursor-pointer"
+        <div
+          className="relative w-12 h-12 mx-auto mb-5 flex items-center justify-center"
+          aria-hidden="true"
         >
-          {!isFlameDiscovered && (
-            <span
-              className="absolute -top-1 -right-1 flex h-2.5 w-2.5 pointer-events-none"
-              aria-hidden="true"
-            >
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ruby opacity-80" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-ruby" />
-            </span>
-          )}
           <motion.svg
             viewBox="0 0 40 48"
             className="w-8 h-10"
@@ -324,7 +286,7 @@ function ChapterGathering() {
               fill="var(--accent-ruby)"
             />
           </motion.svg>
-        </motion.button>
+        </div>
 
         <span className="text-xs font-bold text-gold block mb-2">
           فصل {toPersianDigits(4)} — {station.era}

@@ -123,7 +123,7 @@ export const StoryCardPreview = forwardRef<HTMLDivElement, StoryCardPreviewProps
 
         <div className="relative z-10 text-center pt-5">
           <span
-            className="inline-block text-[11px] font-bold tracking-wide mb-1"
+            className="inline-block text-[11px] font-bold mb-1"
             style={{ color: theme.accent }}
           >
             فال شب یلدا
@@ -201,10 +201,10 @@ export const StoryCardPreview = forwardRef<HTMLDivElement, StoryCardPreviewProps
 
         <div className="relative z-10 text-center pb-3">
           <span
-            className="text-[10px] tracking-wider"
+            className="text-[10px]"
             style={{ color: theme.muted }}
           >
-            شب چله • زایش مهر و روشنایی
+            شب چله — زایش مهر و روشنایی
           </span>
         </div>
       </div>

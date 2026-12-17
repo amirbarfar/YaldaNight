@@ -75,9 +75,9 @@ export function HeroSection() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="text-xs sm:text-sm text-ruby tracking-[0.18em] font-medium mb-6"
+          className="font-display text-base sm:text-lg text-ruby mb-6"
         >
-          سی‌ام آذر • گاه‌شماری کهن ایران
+          سی‌ام آذر — گاه‌شماری کهن ایران
         </motion.p>
 
         <CelestialEmblem scrollYProgress={scrollYProgress} />

@@ -177,11 +177,12 @@ export function FalSection() {
             <motion.button
               type="button"
               onClick={drawFortune}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.96 }}
-              className="rounded-full bg-ruby px-9 py-4 text-sm sm:text-base font-bold text-[#FAF6EE] shadow-[0_12px_32px_rgba(155,27,48,0.28)] transition-colors hover:bg-ruby/90 cursor-pointer"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="group relative inline-flex items-center gap-3 border border-ruby/55 bg-surface px-9 py-3.5 text-sm sm:text-base font-bold text-ruby transition-colors hover:bg-ruby hover:text-[#FAF6EE] cursor-pointer"
             >
-              نیت کن و فال بگیر
+              <span className="absolute inset-1 border border-gold/30 pointer-events-none" />
+              <span>نیت کن و فال بگیر</span>
             </motion.button>
           </motion.div>
         )}
@@ -285,13 +286,16 @@ export function FalSection() {
                   type="button"
                   onClick={handleDownloadStory}
                   disabled={isDownloading}
-                  whileHover={{ scale: 1.03 }}
+                  whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.97 }}
-                  className="rounded-full bg-ruby px-7 py-3 text-sm font-bold text-[#FAF6EE] shadow-[0_10px_24px_rgba(155,27,48,0.22)] hover:bg-ruby/90 disabled:opacity-60 cursor-pointer"
+                  className="relative border border-ruby/55 bg-surface px-7 py-3 text-sm font-bold text-ruby transition-colors hover:bg-ruby hover:text-[#FAF6EE] disabled:opacity-60 cursor-pointer"
                 >
-                  {isDownloading
-                    ? "در حال آماده‌سازی..."
-                    : "دریافت کارت استوری"}
+                  <span className="absolute inset-1 border border-gold/30 pointer-events-none" />
+                  <span>
+                    {isDownloading
+                      ? "در حال آماده‌سازی..."
+                      : "دریافت کارت استوری"}
+                  </span>
                 </motion.button>
 
                 <button
