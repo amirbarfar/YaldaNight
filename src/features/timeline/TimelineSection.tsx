@@ -27,43 +27,55 @@ function ChapterMithra() {
     >
       <motion.div
         style={{ y: sunY, scale: sunScale }}
-        className="mx-auto w-56 h-28 flex items-end justify-center mb-4"
+        className="mx-auto w-72 h-36 sm:w-88 sm:h-44 flex items-end justify-center mb-6"
         aria-hidden="true"
       >
-        <svg viewBox="0 0 220 110" className="w-full h-full overflow-visible" fill="none">
+        <svg viewBox="0 0 260 130" className="w-full h-full overflow-visible" fill="none">
           <path
-            d="M10 104 H210"
+            d="M10 122 H250"
             stroke="var(--accent-gold)"
-            strokeWidth="1.2"
-            strokeOpacity="0.6"
+            strokeWidth="1.5"
+            strokeOpacity="0.65"
           />
-          <path
-            d="M66 104 A44 44 0 0 1 154 104"
+          <motion.path
+            d="M66 122 A64 64 0 0 1 194 122"
             fill="var(--accent-gold)"
-            fillOpacity="0.14"
+            fillOpacity="0.16"
             stroke="var(--accent-gold)"
-            strokeWidth="1.6"
+            strokeWidth="2"
+            animate={{ scale: [1, 1.04, 1] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            style={{ transformOrigin: "130px 122px" }}
           />
-          <path
-            d="M84 104 A26 26 0 0 1 136 104"
+          <motion.path
+            d="M92 122 A38 38 0 0 1 168 122"
             fill="var(--accent-ruby)"
-            fillOpacity="0.18"
+            fillOpacity="0.22"
             stroke="var(--accent-ruby)"
-            strokeWidth="1.4"
+            strokeWidth="1.8"
+            animate={{ scale: [1, 1.08, 1] }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+            style={{ transformOrigin: "130px 122px" }}
           />
-          {[-60, -30, 0, 30, 60].map((deg) => (
-            <line
-              key={deg}
-              x1="110"
-              y1="48"
-              x2="110"
-              y2="30"
-              stroke="var(--accent-gold)"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              transform={`rotate(${deg} 110 104)`}
-            />
-          ))}
+          <motion.g
+            animate={{ rotate: [-4, 4, -4] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+            style={{ transformOrigin: "130px 122px" }}
+          >
+            {[-68, -45, -22, 0, 22, 45, 68].map((deg) => (
+              <line
+                key={deg}
+                x1="130"
+                y1="48"
+                x2="130"
+                y2="24"
+                stroke="var(--accent-gold)"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                transform={`rotate(${deg} 130 122)`}
+              />
+            ))}
+          </motion.g>
         </svg>
       </motion.div>
 
@@ -336,18 +348,18 @@ export function TimelineSection() {
       >
         <div className="text-center max-w-xl mx-auto mb-8">
           <h3 className="font-display text-3xl sm:text-4xl text-primary mb-2">
-            روایت تصویری شب چله
+            آوای شب یلدا با صدای استاد شجریان
           </h3>
           <p className="text-xs sm:text-sm text-secondary leading-relaxed">
-            یک مستند کوتاه و شنیدنی درباره تاریخچه و فلسفه یلدا
+            لحظه‌ای ماندگار با صدای جاودانهٔ استاد محمدرضا شجریان در بلندترین شب سال
           </p>
         </div>
 
         <div className="relative rounded-2xl border border-gold/30 bg-surface p-2 sm:p-3 shadow-[0_20px_60px_rgba(31,26,23,0.12)]">
           <div className="relative w-full aspect-video overflow-hidden rounded-xl bg-main">
             <iframe
-              src="https://www.aparat.com/video/video/embed/videohash/ecimnei/vt/frame"
-              title="تاریخچه شب یلدا (شب چله)"
+              src="https://www.aparat.com/video/video/embed/videohash/s09tlej/vt/frame"
+              title="استاد شجریان - شب یلدا"
               allowFullScreen
               loading="lazy"
               className="absolute inset-0 w-full h-full border-0"
