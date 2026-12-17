@@ -1,16 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
+  animate,
   AnimatePresence,
   motion,
-  PanInfo,
   useMotionValue,
   useTransform,
 } from "framer-motion";
 import { SHAHNAMEH_TALES } from "@/data/shahnameh";
 import { toPersianDigits } from "@/lib/persian";
-import { StoryIllustration } from "./StoryIllustration";
+import { BookArtPage, BookTextPage } from "./ShahnamehBookPages";
 
 const SHORT_TITLES = [
   "کاوه آهنگر",
@@ -22,53 +22,145 @@ const SHORT_TITLES = [
   "وفاداری رخش",
 ];
 
-const SHEET_VARIANTS = {
-  enter: (direction: number) => ({
-    rotateY: direction > 0 ? 85 : -85,
-    opacity: 0.25,
-  }),
-  center: {
-    rotateY: 0,
-    opacity: 1,
-  },
-  exit: (direction: number) => ({
-    rotateY: direction > 0 ? -85 : 85,
-    opacity: 0.25,
-  }),
-};
+interface FlipState {
+  direction: "next" | "prev";
+  targetIndex: number;
+}
 
 export function ShahnamehSection() {
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
+  const [flipState, setFlipState] = useState<FlipState | null>(null);
+  const [mobileDirection, setMobileDirection] = useState(1);
 
-  const dragX = useMotionValue(0);
-  const liveTiltY = useTransform(dragX, [-180, 0, 180], [-22, 0, 22]);
+  const bookRef = useRef<HTMLDivElement>(null);
+  const dragSessionRef = useRef<{
+    startX: number;
+    direction: "next" | "prev";
+    targetIndex: number;
+  } | null>(null);
+  const isAnimatingRef = useRef(false);
+
+  const flipProgress = useMotionValue(0);
+  const leafRotateNext = useTransform(flipProgress, [0, 1], [0, 180]);
+  const leafRotatePrev = useTransform(flipProgress, [0, 1], [0, -180]);
+  const castShadowOpacity = useTransform(flipProgress, [0, 0.5, 1], [0, 0.24, 0]);
 
   const total = SHAHNAMEH_TALES.length;
   const activeTale = SHAHNAMEH_TALES[selectedIndex];
 
-  const turnPage = (nextIndex: number) => {
-    if (nextIndex === selectedIndex || nextIndex < 0 || nextIndex >= total) return;
-    setDirection(nextIndex > selectedIndex ? 1 : -1);
-    setSelectedIndex(nextIndex);
+  const completeFlip = (targetIndex: number) => {
+    setSelectedIndex(targetIndex);
+    setFlipState(null);
+    flipProgress.set(0);
+    isAnimatingRef.current = false;
   };
 
-  const handleDragEnd = (
-    _event: MouseEvent | TouchEvent | PointerEvent,
-    info: PanInfo
-  ) => {
-    const swipeThreshold = 55;
-    const velocityThreshold = 300;
-
-    if (info.offset.x > swipeThreshold || info.velocity.x > velocityThreshold) {
-      turnPage(selectedIndex + 1);
-    } else if (
-      info.offset.x < -swipeThreshold ||
-      info.velocity.x < -velocityThreshold
+  const triggerFlip = (nextIndex: number) => {
+    if (
+      isAnimatingRef.current ||
+      nextIndex === selectedIndex ||
+      nextIndex < 0 ||
+      nextIndex >= total
     ) {
-      turnPage(selectedIndex - 1);
+      return;
+    }
+
+    const direction: "next" | "prev" =
+      nextIndex > selectedIndex ? "next" : "prev";
+    setMobileDirection(direction === "next" ? 1 : -1);
+
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      setSelectedIndex(nextIndex);
+      return;
+    }
+
+    isAnimatingRef.current = true;
+    flipProgress.set(0);
+    setFlipState({ direction, targetIndex: nextIndex });
+
+    animate(flipProgress, 1, {
+      duration: 0.68,
+      ease: [0.32, 0.08, 0.24, 1],
+      onComplete: () => completeFlip(nextIndex),
+    });
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isAnimatingRef.current || !bookRef.current) return;
+    if ((e.target as HTMLElement).closest("button")) return;
+
+    const rect = bookRef.current.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const isLeftHalf = clickX < rect.width / 2;
+
+    if (isLeftHalf && selectedIndex < total - 1) {
+      const targetIndex = selectedIndex + 1;
+      dragSessionRef.current = {
+        startX: e.clientX,
+        direction: "next",
+        targetIndex,
+      };
+      flipProgress.set(0);
+      setFlipState({ direction: "next", targetIndex });
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } else if (!isLeftHalf && selectedIndex > 0) {
+      const targetIndex = selectedIndex - 1;
+      dragSessionRef.current = {
+        startX: e.clientX,
+        direction: "prev",
+        targetIndex,
+      };
+      flipProgress.set(0);
+      setFlipState({ direction: "prev", targetIndex });
+      e.currentTarget.setPointerCapture(e.pointerId);
     }
   };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const session = dragSessionRef.current;
+    if (!session || !bookRef.current) return;
+
+    const bookWidth = bookRef.current.offsetWidth || 800;
+    const deltaX = e.clientX - session.startX;
+    const rawProgress =
+      session.direction === "next"
+        ? deltaX / (bookWidth * 0.45)
+        : -deltaX / (bookWidth * 0.45);
+    const clamped = Math.max(0, Math.min(1, rawProgress));
+    flipProgress.set(clamped);
+  };
+
+  const handlePointerUp = () => {
+    const session = dragSessionRef.current;
+    if (!session) return;
+    dragSessionRef.current = null;
+
+    const currentProgress = flipProgress.get();
+    isAnimatingRef.current = true;
+
+    if (currentProgress > 0.28) {
+      animate(flipProgress, 1, {
+        duration: 0.42,
+        ease: [0.22, 1, 0.36, 1],
+        onComplete: () => completeFlip(session.targetIndex),
+      });
+    } else {
+      animate(flipProgress, 0, {
+        duration: 0.3,
+        ease: [0.22, 1, 0.36, 1],
+        onComplete: () => {
+          setFlipState(null);
+          flipProgress.set(0);
+          isAnimatingRef.current = false;
+        },
+      });
+    }
+  };
+
+  const leftBaseIndex =
+    flipState?.direction === "next" ? flipState.targetIndex : selectedIndex;
+  const rightBaseIndex =
+    flipState?.direction === "prev" ? flipState.targetIndex : selectedIndex;
 
   return (
     <section
@@ -86,8 +178,8 @@ export function ShahnamehSection() {
           کتابِ قصه‌های شب چله
         </h2>
         <p className="text-sm sm:text-base text-secondary leading-relaxed">
-          صفحه‌های کتاب را با دست بکشید و ورق بزنید؛ همان قصه‌هایی که بزرگان
-          خانواده در شب یلدا گردِ کرسی می‌خواندند.
+          لبهٔ صفحه را بگیرید و روی کتاب بکشید تا واقعاً ورق بخورد؛ قصه‌هایی
+          که بزرگان در شب یلدا گردِ کرسی می‌خواندند.
         </p>
       </motion.div>
 
@@ -101,7 +193,7 @@ export function ShahnamehSection() {
             <button
               key={tale.id}
               type="button"
-              onClick={() => turnPage(index)}
+              onClick={() => triggerFlip(index)}
               className={`relative pb-1.5 text-xs sm:text-sm transition-colors cursor-pointer ${
                 isActive
                   ? "text-ruby font-bold"
@@ -124,19 +216,50 @@ export function ShahnamehSection() {
         })}
       </nav>
 
-      <div className="relative">
+      <div className="lg:hidden">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTale.id}
+            initial={{ opacity: 0, x: mobileDirection > 0 ? -24 : 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: mobileDirection > 0 ? 24 : -24 }}
+            transition={{ duration: 0.35 }}
+            className="rounded-2xl border-2 border-gold/45 bg-surface overflow-hidden shadow-[0_20px_50px_rgba(31,26,23,0.12)]"
+          >
+            <BookTextPage tale={activeTale} index={selectedIndex} total={total} />
+            <BookArtPage
+              tale={activeTale}
+              index={selectedIndex}
+              total={total}
+              onPrev={() => triggerFlip(selectedIndex - 1)}
+              onNext={() => triggerFlip(selectedIndex + 1)}
+            />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div className="hidden lg:block relative">
         <div
-          className="hidden sm:block absolute -bottom-2 inset-x-3 h-6 rounded-b-2xl border border-gold/30 bg-surface/80 -z-10"
+          className="absolute -bottom-2 inset-x-3 h-6 rounded-b-2xl border border-gold/30 bg-surface/85 -z-10"
           aria-hidden="true"
         />
         <div
-          className="hidden sm:block absolute -bottom-4 inset-x-6 h-6 rounded-b-2xl border border-gold/20 bg-surface/50 -z-20"
+          className="absolute -bottom-4 inset-x-6 h-6 rounded-b-2xl border border-gold/20 bg-surface/55 -z-20"
           aria-hidden="true"
         />
 
-        <div className="relative rounded-2xl border-2 border-gold/45 bg-surface shadow-[0_26px_70px_rgba(31,26,23,0.14)] overflow-hidden [perspective:2200px]">
+        <div
+          ref={bookRef}
+          dir="ltr"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          style={{ perspective: "2400px" }}
+          className="relative grid grid-cols-2 min-h-[540px] rounded-2xl border-2 border-gold/50 bg-surface shadow-[0_28px_72px_rgba(31,26,23,0.15)] overflow-visible cursor-grab active:cursor-grabbing"
+        >
           <div
-            className="hidden lg:block absolute top-0 left-1/2 -translate-x-1/2 w-5 h-12 bg-ruby z-30 shadow-md pointer-events-none"
+            className="absolute top-0 left-1/2 -translate-x-1/2 w-5 h-12 bg-ruby z-40 shadow-md pointer-events-none"
             style={{
               clipPath: "polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%)",
             }}
@@ -144,110 +267,107 @@ export function ShahnamehSection() {
           />
 
           <div
-            className="hidden lg:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 bg-gradient-to-r from-black/[0.02] via-black/[0.12] to-black/[0.02] pointer-events-none z-20"
+            className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 bg-gradient-to-r from-black/[0.02] via-black/[0.14] to-black/[0.02] pointer-events-none z-30"
             aria-hidden="true"
           />
 
-          <AnimatePresence mode="wait" custom={direction}>
+          <div className="relative h-full border-r border-gold-subtle rounded-l-[14px] overflow-hidden">
+            <BookArtPage
+              tale={SHAHNAMEH_TALES[leftBaseIndex]}
+              index={leftBaseIndex}
+              total={total}
+              onPrev={() => triggerFlip(selectedIndex - 1)}
+              onNext={() => triggerFlip(selectedIndex + 1)}
+            />
+          </div>
+
+          <div className="relative h-full rounded-r-[14px] overflow-hidden">
+            <BookTextPage
+              tale={SHAHNAMEH_TALES[rightBaseIndex]}
+              index={rightBaseIndex}
+              total={total}
+            />
+          </div>
+
+          {flipState && (
             <motion.div
-              key={activeTale.id}
-              custom={direction}
-              variants={SHEET_VARIANTS}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.22}
-              onDragEnd={handleDragEnd}
+              style={{ opacity: castShadowOpacity }}
+              className="absolute inset-0 rounded-[14px] bg-black pointer-events-none z-10"
+              aria-hidden="true"
+            />
+          )}
+
+          {flipState?.direction === "next" && (
+            <motion.div
               style={{
-                x: dragX,
-                rotateY: liveTiltY,
-                transformOrigin: "center center",
+                rotateY: leafRotateNext,
+                transformOrigin: "right center",
+                transformStyle: "preserve-3d",
               }}
-              whileDrag={{ cursor: "grabbing" }}
-              className="grid grid-cols-1 lg:grid-cols-2 [transform-style:preserve-3d] cursor-grab select-none"
+              className="absolute top-0 bottom-0 left-0 w-1/2 z-20 pointer-events-none"
             >
-              <div className="p-7 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-gold-subtle relative">
-                <div className="absolute inset-4 border border-gold/15 rounded-xl pointer-events-none" />
-
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between text-xs text-gold font-bold mb-4">
-                    <span>فصل {toPersianDigits(selectedIndex + 1)}</span>
-                    <span className="tabular-nums">
-                      صفحه {toPersianDigits(selectedIndex + 1)} از{" "}
-                      {toPersianDigits(total)}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display text-2xl sm:text-4xl text-primary mb-2">
-                    {activeTale.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm font-medium text-ruby mb-6">
-                    {activeTale.subtitle}
-                  </p>
-
-                  <div className="space-y-4 text-sm sm:text-base text-primary/90 leading-8 mb-6">
-                    {activeTale.paragraphs.map((para, idx) => (
-                      <p key={idx}>{para}</p>
-                    ))}
-                  </div>
-                </div>
-
-                <p className="relative z-10 border-r-2 border-ruby pr-3.5 text-xs sm:text-sm font-medium text-secondary leading-relaxed">
-                  {activeTale.moral}
-                </p>
+              <div
+                style={{ backfaceVisibility: "hidden" }}
+                className="absolute inset-0 rounded-l-[14px] overflow-hidden border-r border-gold-subtle shadow-[-8px_0_24px_rgba(31,26,23,0.14)]"
+              >
+                <BookArtPage
+                  tale={SHAHNAMEH_TALES[selectedIndex]}
+                  index={selectedIndex}
+                  total={total}
+                />
               </div>
 
-              <div className="p-7 sm:p-10 lg:p-12 bg-main/50 flex flex-col items-center justify-between text-center relative">
-                <div className="absolute inset-4 border border-gold/15 rounded-xl pointer-events-none" />
-
-                <div className="relative z-10 my-auto py-4">
-                  <div className="mb-8 rounded-t-[120px] border border-gold/30 bg-main/75 p-6 sm:p-8 inline-block">
-                    <StoryIllustration artKey={activeTale.artKey} />
-                  </div>
-
-                  <div className="max-w-sm mx-auto">
-                    <p className="font-display text-xl sm:text-2xl text-primary leading-relaxed">
-                      {activeTale.coupletFirst}
-                    </p>
-                    <p className="font-display text-xl sm:text-2xl text-ruby leading-relaxed mt-1">
-                      {activeTale.coupletSecond}
-                    </p>
-                    <span className="block text-[11px] text-secondary mt-2">
-                      حکیم ابوالقاسم فردوسی
-                    </span>
-                  </div>
-                </div>
-
-                <div className="relative z-10 w-full flex items-center justify-between pt-6 border-t border-gold-subtle mt-6">
-                  <button
-                    type="button"
-                    onClick={() => turnPage(selectedIndex - 1)}
-                    disabled={selectedIndex === 0}
-                    className="text-xs sm:text-sm font-medium text-secondary hover:text-primary disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                  >
-                    ورق قبل
-                  </button>
-
-                  <span className="text-[11px] text-gold/80 hidden sm:inline">
-                    برای ورق زدن صفحه را بکشید
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() => turnPage(selectedIndex + 1)}
-                    disabled={selectedIndex === total - 1}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ruby hover:text-primary disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                  >
-                    <span>ورق بعد</span>
-                    <span aria-hidden="true">←</span>
-                  </button>
-                </div>
+              <div
+                style={{
+                  backfaceVisibility: "hidden",
+                  transform: "rotateY(180deg)",
+                }}
+                className="absolute inset-0 rounded-r-[14px] overflow-hidden border-l border-gold-subtle shadow-[8px_0_24px_rgba(31,26,23,0.14)]"
+              >
+                <BookTextPage
+                  tale={SHAHNAMEH_TALES[flipState.targetIndex]}
+                  index={flipState.targetIndex}
+                  total={total}
+                />
               </div>
             </motion.div>
-          </AnimatePresence>
+          )}
+
+          {flipState?.direction === "prev" && (
+            <motion.div
+              style={{
+                rotateY: leafRotatePrev,
+                transformOrigin: "left center",
+                transformStyle: "preserve-3d",
+              }}
+              className="absolute top-0 bottom-0 left-1/2 w-1/2 z-20 pointer-events-none"
+            >
+              <div
+                style={{ backfaceVisibility: "hidden" }}
+                className="absolute inset-0 rounded-r-[14px] overflow-hidden border-l border-gold-subtle shadow-[8px_0_24px_rgba(31,26,23,0.14)]"
+              >
+                <BookTextPage
+                  tale={SHAHNAMEH_TALES[selectedIndex]}
+                  index={selectedIndex}
+                  total={total}
+                />
+              </div>
+
+              <div
+                style={{
+                  backfaceVisibility: "hidden",
+                  transform: "rotateY(180deg)",
+                }}
+                className="absolute inset-0 rounded-l-[14px] overflow-hidden border-r border-gold-subtle shadow-[-8px_0_24px_rgba(31,26,23,0.14)]"
+              >
+                <BookArtPage
+                  tale={SHAHNAMEH_TALES[flipState.targetIndex]}
+                  index={flipState.targetIndex}
+                  total={total}
+                />
+              </div>
+            </motion.div>
+          )}
         </div>
       </div>
     </section>
