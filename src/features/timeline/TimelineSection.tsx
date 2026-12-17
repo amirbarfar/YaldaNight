@@ -25,26 +25,51 @@ function ChapterMithra() {
       transition={{ duration: 0.75 }}
       className="scroll-mt-24 relative text-center max-w-3xl mx-auto py-8"
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none select-none font-display text-[120px] sm:text-[170px] leading-none text-gold/10 block -mb-16 sm:-mb-24"
-      >
-        {toPersianDigits("01")}
-      </span>
-
       <motion.div
         style={{ y: sunY, scale: sunScale }}
-        className="mx-auto w-56 h-28 overflow-hidden flex items-end justify-center mb-6"
+        className="mx-auto w-56 h-28 flex items-end justify-center mb-4"
         aria-hidden="true"
       >
-        <div className="w-44 h-44 rounded-full border-2 border-gold/60 bg-gradient-to-t from-ruby/20 via-gold/15 to-transparent translate-y-22 flex items-start justify-center pt-5">
-          <div className="w-20 h-20 rounded-full bg-ruby/15 border border-ruby/50" />
-        </div>
+        <svg viewBox="0 0 220 110" className="w-full h-full overflow-visible" fill="none">
+          <path
+            d="M10 104 H210"
+            stroke="var(--accent-gold)"
+            strokeWidth="1.2"
+            strokeOpacity="0.6"
+          />
+          <path
+            d="M66 104 A44 44 0 0 1 154 104"
+            fill="var(--accent-gold)"
+            fillOpacity="0.14"
+            stroke="var(--accent-gold)"
+            strokeWidth="1.6"
+          />
+          <path
+            d="M84 104 A26 26 0 0 1 136 104"
+            fill="var(--accent-ruby)"
+            fillOpacity="0.18"
+            stroke="var(--accent-ruby)"
+            strokeWidth="1.4"
+          />
+          {[-60, -30, 0, 30, 60].map((deg) => (
+            <line
+              key={deg}
+              x1="110"
+              y1="48"
+              x2="110"
+              y2="30"
+              stroke="var(--accent-gold)"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              transform={`rotate(${deg} 110 104)`}
+            />
+          ))}
+        </svg>
       </motion.div>
 
-      <div className="border-t border-gold/40 pt-8">
+      <div className="pt-2">
         <span className="text-xs font-bold text-ruby tracking-wide">
-          {station.era}
+          فصل {toPersianDigits(1)} — {station.era}
         </span>
         <h3 className="font-display text-3xl sm:text-5xl text-primary mt-2 mb-5">
           {station.title}
