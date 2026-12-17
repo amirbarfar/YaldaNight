@@ -41,12 +41,3 @@ npm run dev
 ### ساختار پروژه
 
 معماری پروژه بر پایهٔ **Feature-Based** چیده شده تا هر بخش (`hero`, `timeline`, `facts`, `shahnameh`, `fal`, `ambient`, `footer`) کامپوننت‌ها، هوک‌ها، سرویس‌ها و تایپ‌های مستقل خودش را داشته باشد.
-
----
-
-<div align="center">
-
-طراحی و توسعه توسط **امیر برفر**  
-[GitHub](https://github.com/amirbarfar) · [Instagram (@amir.h.barfar)](https://www.instagram.com/amir.h.barfar/)
-
-</div>
