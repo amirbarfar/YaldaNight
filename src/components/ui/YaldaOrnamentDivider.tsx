@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 interface YaldaOrnamentDividerProps {
   variant?: "pomegranate" | "crescent" | "feather";
@@ -9,16 +10,27 @@ interface YaldaOrnamentDividerProps {
 export function YaldaOrnamentDivider({
   variant = "pomegranate",
 }: YaldaOrnamentDividerProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  const emblemRotate = useTransform(scrollYProgress, [0, 1], [-22, 22]);
+  const emblemScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.75, 1.15, 0.75]);
+  const lineScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.3, 1, 0.3]);
+
   return (
-    <motion.div
-      initial={{ opacity: 0, scaleX: 0.85 }}
-      whileInView={{ opacity: 1, scaleX: 1 }}
-      viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+    <div
+      ref={ref}
       className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-center gap-5"
       aria-hidden="true"
     >
-      <span className="h-px flex-1 bg-gradient-to-l from-gold/45 to-transparent" />
+      <motion.span
+        style={{ scaleX: lineScale }}
+        className="h-px flex-1 origin-left bg-gradient-to-l from-gold/55 to-transparent"
+      />
+      <motion.div style={{ rotate: emblemRotate, scale: emblemScale }}>
 
       {variant === "pomegranate" && (
         <motion.svg
@@ -90,7 +102,12 @@ export function YaldaOrnamentDivider({
         </motion.svg>
       )}
 
-      <span className="h-px flex-1 bg-gradient-to-r from-gold/45 to-transparent" />
-    </motion.div>
+      </motion.div>
+
+      <motion.span
+        style={{ scaleX: lineScale }}
+        className="h-px flex-1 origin-right bg-gradient-to-r from-gold/55 to-transparent"
+      />
+    </div>
   );
 }
