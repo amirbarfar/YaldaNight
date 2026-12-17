@@ -1,0 +1,102 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { toPersianDigits } from "@/lib/persian";
+import { useFooterLantern } from "../hooks/useFooterLantern";
+import { LanternButton } from "./LanternButton";
+
+export function FooterSection() {
+  const {
+    litCount,
+    blessingIndex,
+    isLit,
+    activeBlessing,
+    copied,
+    lightLantern,
+    copyPageLink,
+    handleScrollTop,
+  } = useFooterLantern();
+
+  return (
+    <footer className="relative mt-24 pt-20 pb-14 px-5 sm:px-8 overflow-hidden">
+      <svg
+        viewBox="0 0 1200 90"
+        className="w-full max-w-6xl mx-auto h-12 sm:h-16 mb-10 overflow-visible"
+        fill="none"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 88 Q600 0 1200 88"
+          stroke="var(--accent-gold)"
+          strokeWidth="1.2"
+          strokeOpacity="0.45"
+        />
+      </svg>
+
+      <div className="max-w-3xl mx-auto text-center relative">
+        <div className="relative flex flex-col items-center mb-8">
+          <LanternButton
+            litCount={litCount}
+            isLit={isLit}
+            onLight={lightLantern}
+          />
+
+          <p className="mt-2 text-xs sm:text-sm font-bold text-ruby select-none">
+            {isLit
+              ? `چراغ سپیده روشن شد (${toPersianDigits(litCount)}) • دوباره بزنید`
+              : "برای بدرقهٔ شب، لالهٔ سپیده را روشن کن"}
+          </p>
+        </div>
+
+        <h2 className="font-nastaliq text-5xl sm:text-6xl font-normal text-primary leading-[1.7] mb-4">
+          یلدایتان روشن و پربرکت
+        </h2>
+
+        <div className="min-h-16 flex items-center justify-center mb-10">
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={isLit ? blessingIndex : "default"}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.4 }}
+              className="text-sm sm:text-base text-secondary leading-8 max-w-lg mx-auto"
+            >
+              {isLit
+                ? activeBlessing
+                : "هر شبِ تاریک و بلند، سرانجام به سپیدهٔ مهر می‌رسد. این یادگارِ کهن ایرانی را با عزیزانتان شریک شوید."}
+            </motion.p>
+          </AnimatePresence>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-6 mb-14">
+          <button
+            type="button"
+            onClick={copyPageLink}
+            className="text-xs sm:text-sm font-bold text-ruby border-b border-ruby/50 pb-1 hover:text-primary hover:border-primary transition-colors cursor-pointer"
+          >
+            {copied ? "لینک کپی شد ✓" : "کپی لینک برای اشتراک‌گذاری"}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleScrollTop}
+            className="text-xs sm:text-sm font-medium text-secondary hover:text-primary border-b border-gold-subtle pb-1 transition-colors cursor-pointer"
+          >
+            بازگشت به آغاز شب ↑
+          </button>
+        </div>
+
+        <div className="pt-8 border-t border-gold-subtle/70 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span className="font-nastaliq text-xl sm:text-2xl font-normal text-ruby leading-[2]">
+            یادگارِ کهنِ ایران‌زمین — شبِ پیروزیِ روشنایی بر تاریکی
+          </span>
+          <span className="font-nastaliq text-xl sm:text-2xl font-normal text-gold leading-[2]">
+            با مهر و ارادت به فرهنگ، شعر و تاریخِ جاودانِ ایران
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}

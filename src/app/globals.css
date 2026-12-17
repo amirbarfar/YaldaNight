@@ -18,14 +18,18 @@
   --color-gold: var(--accent-gold);
   --color-primary: var(--text-primary);
   --color-secondary: var(--text-secondary);
-  --font-sans: var(--font-vazirmatn), system-ui, sans-serif;
-  --font-display: var(--font-lalezar), var(--font-vazirmatn), serif;
+  --font-sans: var(--font-iranyekan), var(--font-vazirmatn), system-ui, sans-serif;
+  --font-display: var(--font-lalezar), var(--font-iranyekan), var(--font-vazirmatn), serif;
+  --font-nastaliq: var(--font-nastaliq), var(--font-lalezar), serif;
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg-main);
   color: var(--text-primary);
+}
+
+html:not(.lenis) {
+  scroll-behavior: smooth;
 }
 
 body {

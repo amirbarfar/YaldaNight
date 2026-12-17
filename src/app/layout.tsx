@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Lalezar, Vazirmatn } from "next/font/google";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { SmoothScrollProvider } from "@/components/ui/SmoothScrollProvider";
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -17,6 +19,41 @@ const lalezar = Lalezar({
   display: "swap",
 });
 
+const iranYekan = localFont({
+  src: [
+    {
+      path: "../../public/fonts/IRANYekanX-Thin.ttf",
+      weight: "100",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/IRANYekanX-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/IRANYekanX-Medium.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/IRANYekanX-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-iranyekan",
+  display: "swap",
+});
+
+const iranNastaliq = localFont({
+  src: "../../public/fonts/IranNastaliq-v304-Regular.ttf",
+  weight: "400",
+  style: "normal",
+  variable: "--font-nastaliq",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "شب یلدا | بلندترین شب سال، تولد دوباره مهر و روشنایی",
   description:
@@ -28,12 +65,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="fa"
       dir="rtl"
-      className={`${vazirmatn.variable} ${lalezar.variable} h-full antialiased`}
+      className={`${iranYekan.variable} ${vazirmatn.variable} ${lalezar.variable} ${iranNastaliq.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-main text-primary font-sans relative">
-        <ScrollProgress />
-        <div className="noise-overlay" aria-hidden="true" />
-        {children}
+        <SmoothScrollProvider>
+          <ScrollProgress />
+          <div className="noise-overlay" aria-hidden="true" />
+          {children}
+        </SmoothScrollProvider>
       </body>
     </html>
   );

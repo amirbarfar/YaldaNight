@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
-import { toPersianDigits } from "@/lib/persian";
+import { AnimatePresence, motion } from "framer-motion";
+import { useLenis } from "lenis/react";
+import { padTwoDigitsPersian } from "@/lib/persian";
+import { EASE_OUT_EXPO } from "@/lib/motion";
+import { scrollToElementById } from "@/lib/scroll";
 
 interface RailNode {
   id: string;
@@ -15,36 +18,32 @@ const RAIL_NODES: RailNode[] = [
   { id: "chapter-cheleh", label: "راز چله" },
   { id: "chapter-sofreh", label: "سفره یلدا" },
   { id: "chapter-gathering", label: "شب‌نشینی" },
-  { id: "documentary", label: "ساندکلاد" },
+  { id: "documentary", label: "آوای شجریان" },
   { id: "secrets", label: "رازها" },
   { id: "shahnameh", label: "شاهنامه" },
   { id: "fal", label: "فال حافظ" },
 ];
 
 export function SideTimelineRail() {
-  const [activeId, setActiveId] = useState<string>("hero");
-  const { scrollYProgress } = useScroll();
-  const smoothScaleY = useSpring(scrollYProgress, {
-    stiffness: 160,
-    damping: 26,
-    restDelta: 0.001,
-  });
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const lenis = useLenis();
 
   useEffect(() => {
     const handleScroll = () => {
       const viewportTrigger = window.innerHeight * 0.42;
-      let current = RAIL_NODES[0].id;
+      let currentIdx = 0;
 
-      for (const node of RAIL_NODES) {
+      RAIL_NODES.forEach((node, idx) => {
         const el = document.getElementById(node.id);
-        if (!el) continue;
+        if (!el) return;
         const rect = el.getBoundingClientRect();
         if (rect.top <= viewportTrigger) {
-          current = node.id;
+          currentIdx = idx;
         }
-      }
+      });
 
-      setActiveId(current);
+      setActiveIndex(currentIdx);
     };
 
     handleScroll();
@@ -53,63 +52,104 @@ export function SideTimelineRail() {
   }, []);
 
   const handleJump = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    scrollToElementById(id, lenis, 1.15);
   };
+
+  const progressPct =
+    RAIL_NODES.length > 1 ? (activeIndex / (RAIL_NODES.length - 1)) * 100 : 0;
 
   return (
     <aside
       dir="ltr"
-      aria-label="خط زمان صفحه"
-      className="fixed left-0 inset-y-0 z-40 hidden lg:flex flex-col justify-between py-14 pl-4 pointer-events-none"
+      aria-label="فهرست بخش‌های صفحه"
+      onMouseEnter={() => setIsExpanded(true)}
+      onMouseLeave={() => setIsExpanded(false)}
+      className="fixed left-4 xl:left-6 top-1/2 -translate-y-1/2 z-40 hidden lg:block"
     >
-      <div
-        className="absolute left-4 top-0 bottom-0 w-px bg-gold/25"
-        aria-hidden="true"
-      />
-
-      <motion.div
-        style={{ scaleY: smoothScaleY }}
-        className="absolute left-4 top-0 bottom-0 w-[2px] origin-top bg-gradient-to-b from-gold via-ruby to-ruby"
-        aria-hidden="true"
-      />
-
-      {RAIL_NODES.map((node, index) => {
-        const isActive = activeId === node.id;
-        return (
-          <button
-            key={node.id}
-            type="button"
-            onClick={() => handleJump(node.id)}
-            className="group relative flex items-center gap-2.5 pointer-events-auto cursor-pointer focus:outline-none"
+      <motion.nav
+        layout
+        transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
+        className="relative flex flex-col gap-1 rounded-2xl border border-gold/30 bg-main/92 backdrop-blur-md p-2 shadow-[0_14px_38px_rgba(31,26,23,0.09)]"
+      >
+        <div className="relative flex flex-col gap-1.5">
+          <div
+            className="absolute left-[11px] top-3 bottom-3 w-[1.5px] rounded-full bg-gold/20 pointer-events-none"
+            aria-hidden="true"
           >
-            <motion.span
-              animate={{
-                width: isActive ? 22 : 10,
-                backgroundColor: isActive ? "#9B1B30" : "rgba(166, 124, 38, 0.45)",
-              }}
-              transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              className="h-[2px] rounded-full group-hover:!w-5 group-hover:!bg-ruby transition-colors"
+            <motion.div
+              animate={{ height: `${progressPct}%` }}
+              transition={{ type: "spring", stiffness: 220, damping: 26 }}
+              className="w-full rounded-full bg-gradient-to-b from-gold to-ruby"
             />
+          </div>
 
-            <span
-              dir="rtl"
-              className={`inline-flex items-center gap-1.5 text-[11px] transition-all duration-300 whitespace-nowrap ${
-                isActive
-                  ? "text-ruby font-bold opacity-100 translate-x-0"
-                  : "text-secondary/50 font-medium opacity-55 group-hover:opacity-100 group-hover:text-primary"
-              }`}
-            >
-              <span className="tabular-nums opacity-70">
-                {toPersianDigits(String(index + 1).padStart(2, "0"))}
-              </span>
-              <span>{node.label}</span>
-            </span>
-          </button>
-        );
-      })}
+          {RAIL_NODES.map((node, index) => {
+            const isActive = activeIndex === index;
+            const isPassed = index < activeIndex;
+
+            return (
+              <button
+                key={node.id}
+                type="button"
+                onClick={() => handleJump(node.id)}
+                onFocus={() => setIsExpanded(true)}
+                onBlur={() => setIsExpanded(false)}
+                aria-current={isActive ? "location" : undefined}
+                aria-label={node.label}
+                className={`group relative z-10 flex items-center gap-2.5 rounded-xl px-1.5 py-1.5 transition-colors cursor-pointer focus:outline-none ${
+                  isExpanded
+                    ? isActive
+                      ? "bg-ruby/10 text-ruby"
+                      : "hover:bg-surface text-secondary hover:text-primary"
+                    : "hover:bg-surface/80"
+                }`}
+              >
+                <span className="relative flex h-3 w-3 shrink-0 items-center justify-center">
+                  {isActive && (
+                    <motion.span
+                      layoutId="rail-active-ring"
+                      transition={{ type: "spring", stiffness: 320, damping: 26 }}
+                      className="absolute inset-0 rounded-full bg-ruby/20 scale-150"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span
+                    className={`block transition-all duration-200 ${
+                      isActive
+                        ? "h-2.5 w-2.5 rotate-45 rounded-[2px] bg-ruby shadow-[0_0_8px_rgba(155,27,48,0.45)]"
+                        : isPassed
+                          ? "h-2 w-2 rounded-full bg-gold"
+                          : "h-1.5 w-1.5 rounded-full bg-gold/45 group-hover:bg-ruby/70 group-hover:scale-125"
+                    }`}
+                  />
+                </span>
+
+                <AnimatePresence initial={false}>
+                  {isExpanded && (
+                    <motion.span
+                      dir="rtl"
+                      initial={{ opacity: 0, width: 0 }}
+                      animate={{ opacity: 1, width: "auto" }}
+                      exit={{ opacity: 0, width: 0 }}
+                      transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+                      className={`overflow-hidden whitespace-nowrap inline-flex items-center gap-1.5 pl-1.5 text-xs ${
+                        isActive
+                          ? "font-bold text-ruby"
+                          : "font-medium text-secondary group-hover:text-primary"
+                      }`}
+                    >
+                      <span className="tabular-nums text-[10px] text-gold font-bold">
+                        {padTwoDigitsPersian(index + 1)}
+                      </span>
+                      <span>{node.label}</span>
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </button>
+            );
+          })}
+        </div>
+      </motion.nav>
     </aside>
   );
 }

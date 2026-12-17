@@ -1,22 +1,4 @@
-export type StoryArtKey =
-  | "kaveh"
-  | "zal"
-  | "rostam"
-  | "arash"
-  | "siavash"
-  | "jamshid"
-  | "rakhsh";
-
-export interface ShahnamehTale {
-  id: string;
-  title: string;
-  subtitle: string;
-  artKey: StoryArtKey;
-  coupletFirst: string;
-  coupletSecond: string;
-  paragraphs: string[];
-  moral: string;
-}
+import { ShahnamehTale } from "@/features/shahnameh/types/shahnameh.types";
 
 export const SHAHNAMEH_TALES: ShahnamehTale[] = [
   {
