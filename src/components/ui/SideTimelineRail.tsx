@@ -132,16 +132,20 @@ export function SideTimelineRail() {
                       animate={{ opacity: 1, width: "auto" }}
                       exit={{ opacity: 0, width: 0 }}
                       transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-                      className={`overflow-hidden whitespace-nowrap inline-flex items-center gap-1.5 pl-1.5 text-xs ${
-                        isActive
-                          ? "font-bold text-ruby"
-                          : "font-medium text-secondary group-hover:text-primary"
-                      }`}
+                      className="overflow-hidden whitespace-nowrap"
                     >
-                      <span className="tabular-nums text-[10px] text-gold font-bold">
-                        {padTwoDigitsPersian(index + 1)}
+                      <span
+                        className={`min-w-[108px] flex items-center justify-start gap-1.5 pr-1 text-right text-xs ${
+                          isActive
+                            ? "font-bold text-ruby"
+                            : "font-medium text-secondary group-hover:text-primary"
+                        }`}
+                      >
+                        <span className="tabular-nums text-[10px] text-gold font-bold shrink-0">
+                          {padTwoDigitsPersian(index + 1)}
+                        </span>
+                        <span>{node.label}</span>
                       </span>
-                      <span>{node.label}</span>
                     </motion.span>
                   )}
                 </AnimatePresence>
