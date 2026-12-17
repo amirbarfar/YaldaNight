@@ -182,7 +182,7 @@ export function FooterSection() {
           </motion.button>
         </div>
 
-        <h2 className="font-display text-4xl sm:text-5xl text-primary mb-4">
+        <h2 className="text-3xl sm:text-4xl font-black text-primary tracking-tight mb-4">
           یلدایتان روشن و پربرکت
         </h2>
 
@@ -193,7 +193,7 @@ export function FooterSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.4 }}
-            className="text-base sm:text-lg text-secondary leading-9 max-w-xl mx-auto mb-10"
+            className="text-sm sm:text-base text-secondary leading-8 max-w-lg mx-auto mb-10"
           >
             {isLit
               ? YALDA_BLESSINGS[blessingIndex]
@@ -205,7 +205,7 @@ export function FooterSection() {
           <button
             type="button"
             onClick={handleCopyLink}
-            className="text-xs sm:text-sm font-medium text-ruby border-b border-ruby/50 pb-0.5 hover:text-primary hover:border-primary transition-colors cursor-pointer"
+            className="text-xs sm:text-sm font-bold text-ruby border-b border-ruby/50 pb-1 hover:text-primary hover:border-primary transition-colors cursor-pointer"
           >
             {copied ? "لینک کپی شد ✓" : "کپی لینک برای اشتراک‌گذاری"}
           </button>
@@ -213,17 +213,17 @@ export function FooterSection() {
           <button
             type="button"
             onClick={handleScrollTop}
-            className="text-xs sm:text-sm font-medium text-secondary hover:text-primary border-b border-gold-subtle pb-0.5 transition-colors cursor-pointer"
+            className="text-xs sm:text-sm font-medium text-secondary hover:text-primary border-b border-gold-subtle pb-1 transition-colors cursor-pointer"
           >
             بازگشت به آغاز شب ↑
           </button>
         </div>
 
-        <div className="pt-8 border-t border-gold-subtle/70 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span className="font-display text-lg text-ruby">
+        <div className="pt-8 border-t border-gold-subtle/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+          <span className="font-bold text-ruby">
             یادگارِ کهنِ ایران‌زمین — شبِ پیروزیِ روشنایی بر تاریکی
           </span>
-          <span className="font-display text-lg text-gold">
+          <span className="font-bold text-gold">
             با مهر و ارادت به فرهنگ، شعر و تاریخِ جاودانِ ایران
           </span>
         </div>
