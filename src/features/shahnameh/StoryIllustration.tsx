@@ -50,14 +50,41 @@ export function StoryIllustration({ artKey }: { artKey: StoryArtKey }) {
     case "arash":
       return (
         <svg viewBox="0 0 220 220" className="w-44 h-44 sm:w-52 sm:h-52 mx-auto overflow-visible" fill="none" aria-hidden="true">
-          <path d="M72 44 C118 76, 118 144, 72 176" stroke="var(--accent-gold)" strokeWidth="2.2" strokeLinecap="round" />
-          <line x1="72" y1="44" x2="72" y2="176" stroke="var(--accent-gold)" strokeWidth="1" strokeOpacity="0.6" />
+          <motion.path
+            d="M72 44 C118 76, 118 144, 72 176"
+            stroke="var(--accent-gold)"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            animate={{
+              d: [
+                "M72 44 C118 76, 118 144, 72 176",
+                "M68 48 C114 78, 114 142, 68 172",
+                "M72 44 C118 76, 118 144, 72 176",
+              ],
+            }}
+            transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.path
+            d="M72 44 Q72 110 72 176"
+            stroke="var(--accent-gold)"
+            strokeWidth="1.3"
+            strokeOpacity="0.8"
+            animate={{
+              d: [
+                "M72 44 Q72 110 72 176",
+                "M68 48 Q38 110 68 172",
+                "M72 44 Q72 110 72 176",
+              ],
+            }}
+            transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+          />
           <motion.g
-            animate={{ x: [0, 8, 0] }}
+            animate={{ x: [0, -16, 0] }}
             transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
           >
-            <line x1="56" y1="110" x2="182" y2="110" stroke="var(--accent-ruby)" strokeWidth="2" />
-            <path d="M170 102 L184 110 L170 118" stroke="var(--accent-ruby)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <line x1="56" y1="110" x2="182" y2="110" stroke="var(--accent-ruby)" strokeWidth="2.2" />
+            <path d="M170 102 L184 110 L170 118" stroke="var(--accent-ruby)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M56 105 L64 110 L56 115" stroke="var(--accent-gold)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
           </motion.g>
         </svg>
       );
