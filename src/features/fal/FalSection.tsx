@@ -216,103 +216,88 @@ export function FalSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
           >
-            <div className="lg:col-span-6 space-y-6">
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-bold text-ruby bg-ruby/10 px-3 py-1 rounded-full">
-                  {selectedPoem.mood}
-                </span>
-                <span className="text-xs text-gold font-medium">
-                  غزل شماره {toPersianDigits(selectedPoem.ghazalNumber)}
-                </span>
-              </div>
-
-              <div className="space-y-2 border-r-2 border-gold pr-4 py-1">
-                <p className="font-display text-2xl sm:text-3xl text-primary leading-10">
-                  {selectedPoem.firstHemistich}
-                </p>
-                <p className="font-display text-2xl sm:text-3xl text-ruby leading-10">
-                  {selectedPoem.secondHemistich}
-                </p>
-              </div>
-
+            <div className="lg:col-span-6 space-y-8">
               <div>
-                <h3 className="text-sm font-bold text-gold mb-2">
-                  تعبیر فال شما
-                </h3>
-                <p className="text-base text-primary/90 leading-8">
-                  {selectedPoem.interpretation}
-                </p>
-              </div>
-
-              <div>
-                <span className="block text-xs font-medium text-secondary mb-2.5">
-                  انتخاب رنگ کارت استوری
+                <span className="block text-xs font-bold text-gold mb-3">
+                  غزل شماره {toPersianDigits(selectedPoem.ghazalNumber)} —{" "}
+                  <span className="text-ruby">{selectedPoem.mood}</span>
                 </span>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {STORY_THEMES.map((theme) => {
-                    const isSelected = theme.id === themeId;
-                    return (
-                      <button
-                        key={theme.id}
-                        type="button"
-                        onClick={() => setThemeId(theme.id)}
-                        className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-all cursor-pointer ${
-                          isSelected
-                            ? "border-ruby bg-ruby/10 text-ruby font-bold"
-                            : "border-gold-subtle bg-surface text-secondary hover:text-primary"
-                        }`}
-                      >
-                        <span
-                          className="w-3 h-3 rounded-full border border-gold/50"
-                          style={{ backgroundColor: theme.bg }}
-                        />
-                        <span>{theme.label}</span>
-                      </button>
-                    );
-                  })}
+
+                <div className="space-y-2 border-r-2 border-ruby/70 pr-5 py-1">
+                  <p className="text-xl sm:text-2xl font-extrabold text-primary leading-10">
+                    {selectedPoem.firstHemistich}
+                  </p>
+                  <p className="text-xl sm:text-2xl font-extrabold text-ruby leading-10">
+                    {selectedPoem.secondHemistich}
+                  </p>
                 </div>
               </div>
 
-              <div>
-                <label
-                  htmlFor="custom-wish"
-                  className="block text-xs font-medium text-secondary mb-2"
-                >
-                  نام یا آرزوی کوتاه (اختیاری برای درج روی کارت استوری)
-                </label>
-                <input
-                  id="custom-wish"
-                  type="text"
-                  maxLength={42}
-                  value={customWish}
-                  onChange={(e) => setCustomWish(e.target.value)}
-                  placeholder="مثلاً: به نیت سلامتی و روزهای روشن..."
-                  className="w-full rounded-xl border border-gold-subtle bg-surface px-4 py-3 text-sm text-primary placeholder:text-secondary/60 focus:border-ruby focus:outline-none transition-colors"
-                />
+              <p className="text-sm sm:text-base text-secondary leading-8">
+                {selectedPoem.interpretation}
+              </p>
+
+              <div className="space-y-5 pt-2 border-t border-gold-subtle">
+                <div className="flex items-center justify-between gap-4 pt-3">
+                  <span className="text-xs font-medium text-secondary">
+                    رنگ کارت استوری
+                  </span>
+                  <div className="flex items-center gap-3">
+                    {STORY_THEMES.map((theme) => {
+                      const isSelected = theme.id === themeId;
+                      return (
+                        <button
+                          key={theme.id}
+                          type="button"
+                          onClick={() => setThemeId(theme.id)}
+                          title={theme.label}
+                          aria-label={theme.label}
+                          className={`w-7 h-7 rounded-full border transition-transform cursor-pointer ${
+                            isSelected
+                              ? "scale-115 ring-2 ring-ruby ring-offset-2 ring-offset-main border-gold"
+                              : "border-gold/50 hover:scale-105"
+                          }`}
+                          style={{ backgroundColor: theme.bg }}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <input
+                    id="custom-wish"
+                    type="text"
+                    maxLength={42}
+                    value={customWish}
+                    onChange={(e) => setCustomWish(e.target.value)}
+                    placeholder="نام یا آرزوی خود را روی کارت بنویسید (اختیاری)..."
+                    aria-label="نام یا آرزوی کوتاه"
+                    className="w-full border-b border-gold/45 bg-transparent py-2.5 px-1 text-sm text-primary placeholder:text-secondary/60 focus:border-ruby focus:outline-none transition-colors"
+                  />
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-6 pt-1">
                 <motion.button
                   type="button"
                   onClick={handleDownloadStory}
                   disabled={isDownloading}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="inline-flex items-center gap-2 rounded-full bg-ruby px-6 py-3.5 text-sm font-bold text-[#FAF6EE] shadow-[0_10px_24px_rgba(155,27,48,0.22)] hover:bg-ruby/90 disabled:opacity-60 cursor-pointer"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="rounded-full bg-ruby px-7 py-3 text-sm font-bold text-[#FAF6EE] shadow-[0_10px_24px_rgba(155,27,48,0.22)] hover:bg-ruby/90 disabled:opacity-60 cursor-pointer"
                 >
-                  <span>
-                    {isDownloading
-                      ? "در حال ساخت تصویر..."
-                      : "دانلود کارت استوری (PNG)"}
-                  </span>
+                  {isDownloading
+                    ? "در حال آماده‌سازی..."
+                    : "دریافت کارت استوری"}
                 </motion.button>
 
                 <button
                   type="button"
                   onClick={handleCopyPoem}
-                  className="rounded-full border border-gold-subtle bg-surface px-5 py-3.5 text-sm font-medium text-primary hover:border-gold transition-colors cursor-pointer"
+                  className="text-xs sm:text-sm font-medium text-primary border-b border-gold/50 pb-0.5 hover:text-ruby hover:border-ruby transition-colors cursor-pointer"
                 >
                   {copiedFal ? "کپی شد ✓" : "کپی متن فال"}
                 </button>
@@ -320,9 +305,9 @@ export function FalSection() {
                 <button
                   type="button"
                   onClick={drawFortune}
-                  className="rounded-full border border-gold-subtle bg-transparent px-5 py-3.5 text-sm font-medium text-secondary hover:text-primary hover:border-gold transition-colors cursor-pointer"
+                  className="text-xs sm:text-sm font-medium text-secondary hover:text-primary border-b border-transparent hover:border-gold/50 pb-0.5 transition-colors cursor-pointer"
                 >
-                  فال دوباره
+                  نیت دوباره ↺
                 </button>
               </div>
             </div>
