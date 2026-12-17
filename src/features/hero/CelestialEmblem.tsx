@@ -32,7 +32,8 @@ const SUN_RAYS = RAY_ANGLES.map((angle) => {
 });
 
 export function CelestialEmblem({ scrollYProgress }: CelestialEmblemProps) {
-  const { discoverSecret } = useSecrets();
+  const { discoverSecret, discoveredIds } = useSecrets();
+  const isDiscovered = discoveredIds.includes("sasanian-equality");
   const outerRotate = useTransform(scrollYProgress, [0, 1], [0, 75]);
   const sunRotate = useTransform(scrollYProgress, [0, 1], [0, -90]);
   const sunScale = useTransform(scrollYProgress, [0, 0.7], [0.9, 1.18]);
@@ -54,8 +55,17 @@ export function CelestialEmblem({ scrollYProgress }: CelestialEmblemProps) {
           discoverSecret("sasanian-equality");
         }
       }}
-      className="relative flex items-center justify-center w-44 h-44 sm:w-56 sm:h-56 mx-auto mb-8 select-none cursor-pointer"
+      className="group relative flex items-center justify-center w-44 h-44 sm:w-56 sm:h-56 mx-auto mb-8 select-none cursor-pointer"
     >
+      {!isDiscovered && (
+        <span
+          className="absolute top-3 right-6 flex h-3 w-3 pointer-events-none"
+          aria-hidden="true"
+        >
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ruby opacity-75" />
+          <span className="relative inline-flex rounded-full h-3 w-3 bg-ruby" />
+        </span>
+      )}
       <div
         className="absolute inset-6 rounded-full blur-2xl opacity-20"
         style={{

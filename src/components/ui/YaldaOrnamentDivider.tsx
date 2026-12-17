@@ -11,7 +11,8 @@ interface YaldaOrnamentDividerProps {
 export function YaldaOrnamentDivider({
   variant = "pomegranate",
 }: YaldaOrnamentDividerProps) {
-  const { discoverSecret } = useSecrets();
+  const { discoverSecret, discoveredIds } = useSecrets();
+  const isPomegranateDiscovered = discoveredIds.includes("pomegranate-sun");
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -32,7 +33,19 @@ export function YaldaOrnamentDivider({
         className="h-px flex-1 origin-left bg-gradient-to-l from-gold/55 to-transparent"
         aria-hidden="true"
       />
-      <motion.div style={{ rotate: emblemRotate, scale: emblemScale }}>
+      <motion.div
+        style={{ rotate: emblemRotate, scale: emblemScale }}
+        className="relative"
+      >
+        {variant === "pomegranate" && !isPomegranateDiscovered && (
+          <span
+            className="absolute -top-1 -right-1 flex h-2.5 w-2.5 pointer-events-none"
+            aria-hidden="true"
+          >
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ruby opacity-80" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-ruby" />
+          </span>
+        )}
 
       {variant === "pomegranate" && (
         <motion.svg

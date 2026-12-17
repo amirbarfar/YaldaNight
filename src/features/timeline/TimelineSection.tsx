@@ -7,7 +7,8 @@ import { toPersianDigits } from "@/lib/persian";
 import { useSecrets } from "@/features/facts/SecretsContext";
 
 function ChapterMithra() {
-  const { discoverSecret } = useSecrets();
+  const { discoverSecret, discoveredIds } = useSecrets();
+  const isSunDiscovered = discoveredIds.includes("ancient-astronomy");
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -41,8 +42,17 @@ function ChapterMithra() {
             discoverSecret("ancient-astronomy");
           }
         }}
-        className="mx-auto w-72 h-36 sm:w-88 sm:h-44 flex items-end justify-center mb-6 cursor-pointer"
+        className="relative mx-auto w-72 h-36 sm:w-88 sm:h-44 flex items-end justify-center mb-6 cursor-pointer"
       >
+        {!isSunDiscovered && (
+          <span
+            className="absolute top-6 right-16 flex h-3 w-3 pointer-events-none"
+            aria-hidden="true"
+          >
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ruby opacity-80" />
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-ruby" />
+          </span>
+        )}
         <svg viewBox="0 0 260 130" className="w-full h-full overflow-visible" fill="none">
           <path
             d="M10 122 H250"
@@ -260,7 +270,8 @@ function ChapterSofreh() {
 }
 
 function ChapterGathering() {
-  const { discoverSecret } = useSecrets();
+  const { discoverSecret, discoveredIds } = useSecrets();
+  const isFlameDiscovered = discoveredIds.includes("vigil-of-light");
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -283,8 +294,17 @@ function ChapterGathering() {
           whileHover={{ scale: 1.2 }}
           whileTap={{ scale: 0.92 }}
           aria-label="شعله چراغ کرسی"
-          className="w-12 h-12 mx-auto mb-5 flex items-center justify-center cursor-pointer"
+          className="relative w-12 h-12 mx-auto mb-5 flex items-center justify-center cursor-pointer"
         >
+          {!isFlameDiscovered && (
+            <span
+              className="absolute -top-1 -right-1 flex h-2.5 w-2.5 pointer-events-none"
+              aria-hidden="true"
+            >
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ruby opacity-80" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-ruby" />
+            </span>
+          )}
           <motion.svg
             viewBox="0 0 40 48"
             className="w-8 h-10"

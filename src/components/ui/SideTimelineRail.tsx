@@ -15,8 +15,7 @@ const RAIL_NODES: RailNode[] = [
   { id: "chapter-cheleh", label: "راز چله" },
   { id: "chapter-sofreh", label: "سفره یلدا" },
   { id: "chapter-gathering", label: "شب‌نشینی" },
-  { id: "documentary", label: "مستند" },
-  { id: "facts", label: "رازها" },
+  { id: "documentary", label: "آوای شجریان" },
   { id: "shahnameh", label: "شاهنامه" },
   { id: "fal", label: "فال حافظ" },
 ];
