@@ -378,8 +378,8 @@ export function TimelineSection() {
         <div className="relative rounded-2xl border border-gold/30 bg-surface p-2 sm:p-3 shadow-[0_20px_60px_rgba(31,26,23,0.12)]">
           <div className="relative w-full aspect-video overflow-hidden rounded-xl bg-main">
             <iframe
-              src="https://www.aparat.com/video/video/embed/videohash/s09tlej/vt/frame"
-              title="استاد شجریان - شب یلدا"
+              src="https://www.aparat.com/video/video/embed/videohash/a81ge65/vt/frame"
+              title="صحبت حکام ظلمت شب یلداست - استاد شجریان"
               allowFullScreen
               loading="lazy"
               className="absolute inset-0 w-full h-full border-0"
