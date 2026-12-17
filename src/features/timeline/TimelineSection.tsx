@@ -398,12 +398,12 @@ export function TimelineSection() {
         <div className="relative rounded-2xl border border-gold/35 bg-surface p-2 sm:p-3 shadow-[0_20px_60px_rgba(31,26,23,0.1)]">
           <div className="relative w-full overflow-hidden rounded-xl bg-main">
             <iframe
-              title="آوای استاد شجریان - شب یلدا"
+              title="شب چله - شب یلدا"
               width="100%"
-              height="320"
+              height="175"
               allow="autoplay"
               loading="lazy"
-              src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/gooshe-net/sets/shajariyan_love_songs&color=%239b1b30&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"
+              src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/pedram-nafisi-415777884/shabe-chele-shabe-yalda&color=%239b1b30&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"
               className="w-full border-0"
             />
           </div>
