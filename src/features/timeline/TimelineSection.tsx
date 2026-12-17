@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { TIMELINE_STATIONS } from "@/data/timeline";
 import { TimelineStation } from "@/types/yalda";
@@ -91,9 +91,15 @@ function ChapterRow({ station, index }: ChapterRowProps) {
 export function TimelineSection() {
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
 
+  useEffect(() => {
+    setIsAudioPlaying(ambientAudio.getIsPlaying());
+    return ambientAudio.subscribe(() => {
+      setIsAudioPlaying(ambientAudio.getIsPlaying());
+    });
+  }, []);
+
   const handleToggleAudio = () => {
-    const playing = ambientAudio.toggle();
-    setIsAudioPlaying(playing);
+    ambientAudio.toggle();
   };
 
   return (
