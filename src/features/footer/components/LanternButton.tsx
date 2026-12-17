@@ -139,28 +139,16 @@ export function LanternButton({
               </motion.g>
             )}
 
-            <motion.g
-              animate={
-                isLit
-                  ? { scaleY: [1, 1.1, 0.95, 1], scaleX: [1, 0.95, 1.04, 1], rotate: [-1.5, 1.5, -1.5] }
-                  : { opacity: [0.7, 0.95, 0.7] }
-              }
-              transition={{
-                duration: 1.9,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              style={{ transformOrigin: "44px 55px" }}
-            >
+            <g>
               <path
                 d="M44 31 C49 38, 52 44, 52 49 A8 8 0 0 1 36 49 C36 44, 39 38, 44 31 Z"
                 fill="url(#lantern-flame-outer)"
-                fillOpacity={isLit ? 0.95 : 0.6}
+                fillOpacity={isLit ? 0.96 : 0.6}
               />
               <path
                 d="M44 37 C46.8 41.5, 48.2 45, 48.2 48.5 A4.2 4.2 0 0 1 39.8 48.5 C39.8 45, 41.2 41.5, 44 37 Z"
                 fill="#FCE39D"
-                fillOpacity={isLit ? 0.95 : 0.75}
+                fillOpacity={isLit ? 0.96 : 0.75}
               />
               <ellipse
                 cx="44"
@@ -169,7 +157,7 @@ export function LanternButton({
                 ry="2.8"
                 fill="#FFFDF5"
               />
-            </motion.g>
+            </g>
 
             <line
               x1="44"
