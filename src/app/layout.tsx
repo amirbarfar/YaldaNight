@@ -54,11 +54,52 @@ const iranNastaliq = localFont({
   display: "swap",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://yaldanight.vercel.app";
+
+const siteTitle =
+  "روایت: شب یلدا | بلندترین شب سال، تولد دوباره مهر و روشنایی";
+const siteDescription =
+  "اولین تجربه از مجموعه روایت؛ سفری تعاملی در ۹ بخش به دل آیین شب یلدا، نگارگری‌های کهن، قصه‌های سه‌بعدی شاهنامه و فال حافظ با قابلیت ساخت کارت استوری.";
+
 export const metadata: Metadata = {
-  title: "شب یلدا | بلندترین شب سال، تولد دوباره مهر و روشنایی",
-  description:
-    "تجربه‌ای تعاملی و شاعرانه از آیین باستانی شب یلدا؛ سفر در تاریخ، رازهای ناگفته و فال حافظ با قابلیت ساخت کارت استوری.",
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
   authors: [{ name: "امیر برفر", url: "https://github.com/amirbarfar" }],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "fa_IR",
+    url: "/",
+    siteName: "روایت",
+    title: siteTitle,
+    description: siteDescription,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "روایت: شب یلدا — بلندترین شب سال، تولد دوباره مهر و روشنایی",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "روایت: شب یلدا — بلندترین شب سال، تولد دوباره مهر و روشنایی",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
