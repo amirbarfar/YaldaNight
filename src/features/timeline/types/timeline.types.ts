@@ -36,5 +36,4 @@ export interface AudioShowcaseItem {
   iframeTitle: string;
   embedUrl: string;
   provider: "soundcloud" | "castbox";
-  scrollable?: boolean;
 }

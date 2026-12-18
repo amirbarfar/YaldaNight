@@ -63,8 +63,7 @@ export function ShajarianAudioCard() {
             {items.map((item) => (
               <div
                 key={item.id}
-                data-lenis-prevent={item.scrollable ? true : undefined}
-                className="w-1/2 shrink-0"
+                className="w-1/2 shrink-0 h-[176px] overflow-hidden"
               >
                 <iframe
                   ref={
@@ -79,12 +78,12 @@ export function ShajarianAudioCard() {
                   }
                   title={item.iframeTitle}
                   width="100%"
-                  height="230"
+                  height="176"
                   allow="autoplay"
-                  scrolling={item.scrollable ? "yes" : "no"}
+                  scrolling="no"
                   loading="lazy"
                   src={item.embedUrl}
-                  className="w-full h-[230px] border-0 block"
+                  className="w-full h-[176px] border-0 block overflow-hidden"
                 />
               </div>
             ))}

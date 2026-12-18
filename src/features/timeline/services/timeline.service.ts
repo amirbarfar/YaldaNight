@@ -88,6 +88,5 @@ export const AUDIO_SHOWCASE_ITEMS: AudioShowcaseItem[] = [
     iframeTitle: "پادکست رادیو صبح جمعه با نشاط - قسمت چهل و هفتم: ای صاحب فال!",
     embedUrl:
       "https://castbox.fm/app/castbox/player/id4728669/id1036824072?v=8.22.11&autoplay=0",
-    scrollable: true,
   },
 ];
