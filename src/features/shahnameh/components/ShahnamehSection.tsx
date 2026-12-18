@@ -3,7 +3,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { EASE_OUT_EXPO } from "@/lib/motion";
-import { toPersianDigits } from "@/lib/persian";
 import { useShahnamehBook } from "../hooks/useShahnamehBook";
 import { SHAHNAMEH_SHORT_TITLES } from "../services/shahnameh.service";
 import { BookArtPage, BookTextPage } from "./ShahnamehBookPages";
@@ -57,9 +56,6 @@ export function ShahnamehSection() {
                   : "text-secondary hover:text-primary font-medium"
               }`}
             >
-              <span className="ml-1 text-[11px] text-gold tabular-nums">
-                {toPersianDigits(index + 1)}.
-              </span>
               <span>{SHAHNAMEH_SHORT_TITLES[index] ?? tale.title}</span>
               {isActive && (
                 <motion.span
