@@ -28,26 +28,13 @@ export interface GatheringPillar {
   detail: string;
 }
 
-export type AudioShowcaseItem =
-  | {
-      kind: "iframe";
-      id: string;
-      tabLabel: string;
-      title: string;
-      subtitle: string;
-      iframeTitle: string;
-      embedUrl: string;
-    }
-  | {
-      kind: "audio";
-      id: string;
-      tabLabel: string;
-      title: string;
-      subtitle: string;
-      episodeTitle: string;
-      channelName: string;
-      audioUrl: string;
-      coverImage: string;
-      externalUrl: string;
-      externalLabel: string;
-    };
+export interface AudioShowcaseItem {
+  id: string;
+  tabLabel: string;
+  title: string;
+  subtitle: string;
+  iframeTitle: string;
+  embedUrl: string;
+  provider: "soundcloud" | "castbox";
+  scrollable?: boolean;
+}

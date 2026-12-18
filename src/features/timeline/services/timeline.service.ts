@@ -70,8 +70,8 @@ export const GATHERING_PILLARS: GatheringPillar[] = [
 
 export const AUDIO_SHOWCASE_ITEMS: AudioShowcaseItem[] = [
   {
-    kind: "iframe",
     id: "shajarian-yalda",
+    provider: "soundcloud",
     tabLabel: "آوای استاد شجریان",
     title: "آوای شب یلدا با صدای استاد شجریان",
     subtitle: "لحظه‌ای ماندگار با صدای جاودانهٔ استاد محمدرضا شجریان از ساندکلاد",
@@ -80,16 +80,14 @@ export const AUDIO_SHOWCASE_ITEMS: AudioShowcaseItem[] = [
       "https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/pedram-nafisi-415777884/shabe-chele-shabe-yalda&color=%239b1b30&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false",
   },
   {
-    kind: "audio",
     id: "amirparsa-podcast",
+    provider: "castbox",
     tabLabel: "پادکست امیرپارسا",
     title: "پادکست رادیو صبح جمعه با نشاط — امیرپارسا",
-    subtitle: "قسمت چهل و هفتم: «ای صاحب فال!» • آخرین قسمت فصل اول",
-    episodeTitle: "قسمت چهل و هفتم — ای صاحب فال!",
-    channelName: "رادیو صبح جمعه با نشاط • امیرپارسا",
-    audioUrl: "https://s3.castbox.fm/23/d9/8f/b5255e46668b5c4bff4b2de8b5.mp3",
-    coverImage: "/images/podcast-cover.jpg",
-    externalUrl: "https://castbox.fm/vd/1036824072",
-    externalLabel: "باز کردن در کست‌باکس ↗",
+    subtitle: "قسمت چهل و هفتم: «ای صاحب فال!» • آخرین قسمت فصل اول از کست‌باکس",
+    iframeTitle: "پادکست رادیو صبح جمعه با نشاط - قسمت چهل و هفتم: ای صاحب فال!",
+    embedUrl:
+      "https://castbox.fm/app/castbox/player/id4728669/id1036824072?v=8.22.11&autoplay=0",
+    scrollable: true,
   },
 ];

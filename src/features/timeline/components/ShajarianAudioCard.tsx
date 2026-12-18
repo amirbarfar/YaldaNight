@@ -3,17 +3,16 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { useAudioShowcase } from "../hooks/useAudioShowcase";
-import { PodcastEpisodePlayer } from "./PodcastEpisodePlayer";
 
 export function ShajarianAudioCard() {
   const {
     items,
     activeIndex,
     activeItem,
-    setIsAudioPlaying,
+    soundcloudIframeRef,
+    castboxIframeRef,
+    registerSoundCloudListeners,
     selectIndex,
-    nextSlide,
-    prevSlide,
     handlePointerDown,
     handlePointerUp,
   } = useAudioShowcase();
@@ -62,64 +61,50 @@ export function ShajarianAudioCard() {
             className="flex w-[200%] transition-transform duration-700 ease-out"
           >
             {items.map((item) => (
-              <div key={item.id} className="w-1/2 shrink-0">
-                {item.kind === "iframe" ? (
-                  <iframe
-                    title={item.iframeTitle}
-                    width="100%"
-                    height="185"
-                    allow="autoplay"
-                    loading="lazy"
-                    src={item.embedUrl}
-                    className="w-full border-0 block"
-                  />
-                ) : (
-                  <PodcastEpisodePlayer
-                    item={item}
-                    onPlayingChange={setIsAudioPlaying}
-                  />
-                )}
+              <div
+                key={item.id}
+                data-lenis-prevent={item.scrollable ? true : undefined}
+                className="w-1/2 shrink-0"
+              >
+                <iframe
+                  ref={
+                    item.provider === "soundcloud"
+                      ? soundcloudIframeRef
+                      : castboxIframeRef
+                  }
+                  onLoad={
+                    item.provider === "soundcloud"
+                      ? registerSoundCloudListeners
+                      : undefined
+                  }
+                  title={item.iframeTitle}
+                  width="100%"
+                  height="230"
+                  allow="autoplay"
+                  scrolling={item.scrollable ? "yes" : "no"}
+                  loading="lazy"
+                  src={item.embedUrl}
+                  className="w-full h-[230px] border-0 block"
+                />
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-3 px-2 flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={prevSlide}
-            aria-label="قطعه قبلی"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-secondary hover:text-ruby transition-colors cursor-pointer"
-          >
-            <span aria-hidden="true">→</span>
-            <span>قبلی</span>
-          </button>
-
-          <div className="flex items-center gap-2">
-            {items.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => selectIndex(idx)}
-                aria-label={item.tabLabel}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  idx === activeIndex
-                    ? "w-6 bg-ruby"
-                    : "w-2 bg-gold/35 hover:bg-gold/65"
-                }`}
-              />
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={nextSlide}
-            aria-label="قطعه بعدی"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-ruby hover:text-primary transition-colors cursor-pointer"
-          >
-            <span>بعدی</span>
-            <span aria-hidden="true">←</span>
-          </button>
+        <div className="mt-3 flex items-center justify-center gap-2">
+          {items.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => selectIndex(idx)}
+              aria-label={item.tabLabel}
+              className={`h-2 rounded-full transition-all cursor-pointer ${
+                idx === activeIndex
+                  ? "w-6 bg-ruby"
+                  : "w-2 bg-gold/35 hover:bg-gold/65"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </motion.div>

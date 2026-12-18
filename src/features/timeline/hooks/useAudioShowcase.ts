@@ -1,41 +1,93 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { AUDIO_SHOWCASE_ITEMS } from "../services/timeline.service";
 
 const AUTO_SWIPE_MS = 10000;
+const SOUNDCLOUD_ORIGIN = "https://w.soundcloud.com";
 
 export function useAudioShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+  const [isSoundCloudPlaying, setIsSoundCloudPlaying] = useState(false);
+  const [isCastboxActive, setIsCastboxActive] = useState(false);
+
+  const soundcloudIframeRef = useRef<HTMLIFrameElement | null>(null);
+  const castboxIframeRef = useRef<HTMLIFrameElement | null>(null);
   const pointerStartXRef = useRef<number | null>(null);
 
   const total = AUDIO_SHOWCASE_ITEMS.length;
   const activeItem = AUDIO_SHOWCASE_ITEMS[activeIndex];
+  const isPlaying = isSoundCloudPlaying || isCastboxActive;
+
+  const registerSoundCloudListeners = useCallback(() => {
+    const win = soundcloudIframeRef.current?.contentWindow;
+    if (!win) return;
+    ["play", "pause", "finish"].forEach((eventName) => {
+      win.postMessage(
+        JSON.stringify({ method: "addEventListener", value: eventName }),
+        SOUNDCLOUD_ORIGIN
+      );
+    });
+  }, []);
 
   useEffect(() => {
-    if (total <= 1 || isAudioPlaying) return;
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin !== SOUNDCLOUD_ORIGIN) return;
+      try {
+        const data =
+          typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        if (data?.method === "ready") {
+          registerSoundCloudListeners();
+        } else if (data?.method === "play") {
+          setIsSoundCloudPlaying(true);
+        } else if (data?.method === "pause" || data?.method === "finish") {
+          setIsSoundCloudPlaying(false);
+        }
+      } catch {
+      }
+    };
+
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, [registerSoundCloudListeners]);
+
+  useEffect(() => {
+    const handleWindowBlur = () => {
+      if (document.activeElement === castboxIframeRef.current) {
+        setIsCastboxActive(true);
+      }
+    };
+
+    window.addEventListener("blur", handleWindowBlur);
+    return () => window.removeEventListener("blur", handleWindowBlur);
+  }, []);
+
+  useEffect(() => {
+    if (total <= 1 || isPlaying) return;
     const timeout = setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % total);
     }, AUTO_SWIPE_MS);
 
     return () => clearTimeout(timeout);
-  }, [activeIndex, total, isAudioPlaying]);
+  }, [activeIndex, total, isPlaying]);
 
   const selectIndex = (index: number) => {
+    if (index !== 1) {
+      setIsCastboxActive(false);
+    }
     setActiveIndex(index);
   };
 
   const nextSlide = () => {
-    setActiveIndex((prev) => (prev + 1) % total);
+    selectIndex((activeIndex + 1) % total);
   };
 
   const prevSlide = () => {
-    setActiveIndex((prev) => (prev - 1 + total) % total);
+    selectIndex((activeIndex - 1 + total) % total);
   };
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement).closest("button, a, input")) return;
+    if ((event.target as HTMLElement).closest("button, a")) return;
     pointerStartXRef.current = event.clientX;
   };
 
@@ -55,10 +107,10 @@ export function useAudioShowcase() {
     items: AUDIO_SHOWCASE_ITEMS,
     activeIndex,
     activeItem,
-    setIsAudioPlaying,
+    soundcloudIframeRef,
+    castboxIframeRef,
+    registerSoundCloudListeners,
     selectIndex,
-    nextSlide,
-    prevSlide,
     handlePointerDown,
     handlePointerUp,
   };
