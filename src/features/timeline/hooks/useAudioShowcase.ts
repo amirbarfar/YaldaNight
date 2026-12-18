@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useInView } from "framer-motion";
 import { AUDIO_SHOWCASE_ITEMS } from "../services/timeline.service";
 
 const AUTO_SWIPE_MS = 10000;
@@ -11,10 +12,12 @@ export function useAudioShowcase() {
   const [isSoundCloudPlaying, setIsSoundCloudPlaying] = useState(false);
   const [isCastboxActive, setIsCastboxActive] = useState(false);
 
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const soundcloudIframeRef = useRef<HTMLIFrameElement | null>(null);
   const castboxIframeRef = useRef<HTMLIFrameElement | null>(null);
   const pointerStartXRef = useRef<number | null>(null);
 
+  const isInView = useInView(containerRef, { amount: 0.25 });
   const total = AUDIO_SHOWCASE_ITEMS.length;
   const activeItem = AUDIO_SHOWCASE_ITEMS[activeIndex];
   const isPlaying = isSoundCloudPlaying || isCastboxActive;
@@ -63,13 +66,13 @@ export function useAudioShowcase() {
   }, []);
 
   useEffect(() => {
-    if (total <= 1 || isPlaying) return;
+    if (total <= 1 || isPlaying || !isInView) return;
     const timeout = setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % total);
     }, AUTO_SWIPE_MS);
 
     return () => clearTimeout(timeout);
-  }, [activeIndex, total, isPlaying]);
+  }, [activeIndex, total, isPlaying, isInView]);
 
   const selectIndex = (index: number) => {
     if (index !== 1) {
@@ -107,6 +110,7 @@ export function useAudioShowcase() {
     items: AUDIO_SHOWCASE_ITEMS,
     activeIndex,
     activeItem,
+    containerRef,
     soundcloudIframeRef,
     castboxIframeRef,
     registerSoundCloudListeners,

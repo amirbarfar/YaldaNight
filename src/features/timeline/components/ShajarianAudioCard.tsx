@@ -9,6 +9,7 @@ export function ShajarianAudioCard() {
     items,
     activeIndex,
     activeItem,
+    containerRef,
     soundcloudIframeRef,
     castboxIframeRef,
     registerSoundCloudListeners,
@@ -19,6 +20,7 @@ export function ShajarianAudioCard() {
 
   return (
     <motion.div
+      ref={containerRef}
       id="documentary"
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
