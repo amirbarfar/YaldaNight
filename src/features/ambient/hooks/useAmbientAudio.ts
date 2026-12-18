@@ -17,26 +17,55 @@ export function useAmbientAudio() {
 
     const unsubscribe = ambientAudioService.subscribe(sync);
 
-    const handleFirstInteraction = () => {
-      ambientAudioService.tryAutoStart();
-      window.removeEventListener("pointerdown", handleFirstInteraction);
-      window.removeEventListener("keydown", handleFirstInteraction);
+    const events: (keyof WindowEventMap)[] = [
+      "pointerdown",
+      "touchend",
+      "click",
+      "keydown",
+    ];
+
+    const cleanupListeners = () => {
+      events.forEach((eventName) => {
+        window.removeEventListener(eventName, handleInteraction, true);
+      });
     };
 
-    window.addEventListener("pointerdown", handleFirstInteraction, {
-      once: true,
+    const handleInteraction = (event: Event) => {
+      if (ambientAudioService.isMutedByUser()) {
+        cleanupListeners();
+        return;
+      }
+
+      const target = event.target as Element | null;
+      if (target?.closest("[data-ambient-toggle]")) {
+        return;
+      }
+
+      void ambientAudioService.tryAutoStart().then((started) => {
+        if (started || ambientAudioService.isMutedByUser()) {
+          cleanupListeners();
+        }
+      });
+    };
+
+    void ambientAudioService.tryAutoStart().then((started) => {
+      if (started || ambientAudioService.isMutedByUser()) return;
+      events.forEach((eventName) => {
+        window.addEventListener(eventName, handleInteraction, {
+          capture: true,
+          passive: true,
+        });
+      });
     });
-    window.addEventListener("keydown", handleFirstInteraction, { once: true });
 
     return () => {
       unsubscribe();
-      window.removeEventListener("pointerdown", handleFirstInteraction);
-      window.removeEventListener("keydown", handleFirstInteraction);
+      cleanupListeners();
     };
   }, []);
 
   const toggle = () => {
-    ambientAudioService.toggle();
+    void ambientAudioService.toggle();
   };
 
   const nextTrack = () => {

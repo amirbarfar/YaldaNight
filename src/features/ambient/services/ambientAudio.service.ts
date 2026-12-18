@@ -4,12 +4,12 @@ const TRACKS: AmbientTrack[] = [
   {
     id: "setar-segah",
     name: "سه‌تار • دستگاه سه‌گاه",
-    url: "https://upload.wikimedia.org/wikipedia/commons/2/27/Segah-Setar.ogg",
+    url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/27/Segah-Setar.ogg/Segah-Setar.ogg.mp3",
   },
   {
     id: "santur-dehlavi",
     name: "سنتور • حسین دهلوی",
-    url: "https://upload.wikimedia.org/wikipedia/commons/d/df/Sadeghi-Dehlavi-Concertino_for_Santur_Full.ogg",
+    url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/df/Sadeghi-Dehlavi-Concertino_for_Santur_Full.ogg/Sadeghi-Dehlavi-Concertino_for_Santur_Full.ogg.mp3",
   },
   {
     id: "kamancheh-kalhor",
@@ -38,6 +38,7 @@ type Listener = () => void;
 class AmbientAudioService {
   private audio: HTMLAudioElement | null = null;
   private isPlaying = false;
+  private isStarting = false;
   private userMuted = false;
   private trackIndex = 0;
   private listeners = new Set<Listener>();
@@ -57,42 +58,50 @@ class AmbientAudioService {
     return this.isPlaying;
   }
 
+  public isMutedByUser(): boolean {
+    return this.userMuted;
+  }
+
   public getCurrentTrack(): AmbientTrack {
     return TRACKS[this.trackIndex];
   }
 
-  public toggle(): boolean {
+  public async toggle(): Promise<boolean> {
     if (this.isPlaying) {
       this.userMuted = true;
       this.stop();
       return false;
     }
     this.userMuted = false;
-    this.start();
-    return true;
+    return this.start();
   }
 
   public nextTrack(): AmbientTrack {
     this.trackIndex = (this.trackIndex + 1) % TRACKS.length;
     if (this.isPlaying) {
       this.stop(false);
-      this.start();
+      void this.start();
     } else {
       this.notify();
     }
     return TRACKS[this.trackIndex];
   }
 
-  public tryAutoStart(): boolean {
-    if (this.userMuted || this.isPlaying) return this.isPlaying;
-    this.start();
-    return this.isPlaying;
+  public async tryAutoStart(): Promise<boolean> {
+    if (this.userMuted || this.isPlaying || this.isStarting) {
+      return this.isPlaying;
+    }
+    return this.start();
   }
 
-  public start(): void {
-    if (this.isPlaying || typeof window === "undefined") return;
+  public async start(): Promise<boolean> {
+    if (this.isPlaying || this.isStarting || typeof window === "undefined") {
+      return this.isPlaying;
+    }
 
+    this.isStarting = true;
     const track = TRACKS[this.trackIndex];
+
     if (!this.audio) {
       this.audio = new Audio();
       this.audio.loop = true;
@@ -104,16 +113,18 @@ class AmbientAudioService {
       this.audio.src = track.url;
     }
 
-    this.audio
-      .play()
-      .then(() => {
-        this.isPlaying = true;
-        this.notify();
-      })
-      .catch(() => {
-        this.isPlaying = false;
-        this.notify();
-      });
+    try {
+      await this.audio.play();
+      this.isPlaying = true;
+      this.notify();
+      return true;
+    } catch {
+      this.isPlaying = false;
+      this.notify();
+      return false;
+    } finally {
+      this.isStarting = false;
+    }
   }
 
   public stop(notifyListeners = true): void {
@@ -121,6 +132,7 @@ class AmbientAudioService {
       this.audio.pause();
     }
     this.isPlaying = false;
+    this.isStarting = false;
     if (notifyListeners) {
       this.notify();
     }
