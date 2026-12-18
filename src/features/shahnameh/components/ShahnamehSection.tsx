@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { useShahnamehBook } from "../hooks/useShahnamehBook";
-import { SHAHNAMEH_SHORT_TITLES } from "../services/shahnameh.service";
+import { getUniqueStoryTabs } from "../services/shahnameh.service";
 import { BookArtPage, BookTextPage } from "./ShahnamehBookPages";
 
 export function ShahnamehSection() {
@@ -28,6 +28,8 @@ export function ShahnamehSection() {
     handlePointerUp,
   } = useShahnamehBook();
 
+  const storyTabs = getUniqueStoryTabs(tales);
+
   return (
     <section
       id="shahnameh"
@@ -35,7 +37,7 @@ export function ShahnamehSection() {
     >
       <SectionHeader
         title="کتابِ قصه‌های شب چله"
-        subtitle="صفحهٔ کتاب را به راست یا چپ بکشید (یا دکمه‌های ورق را بزنید)؛ همان قصه‌هایی که بزرگان در شب یلدا گردِ کرسی می‌خواندند."
+        subtitle="هر حکایت در دو برگ و با ابیات اصیل شاهنامه روایت شده است؛ صفحه را بکشید یا دکمه‌های ورق را بزنید."
         className="max-w-2xl mb-10"
       />
 
@@ -43,20 +45,20 @@ export function ShahnamehSection() {
         aria-label="فهرست حکایت‌ها"
         className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 border-b border-gold-subtle pb-4 mb-10"
       >
-        {tales.map((tale, index) => {
-          const isActive = index === selectedIndex;
+        {storyTabs.map((tab) => {
+          const isActive = activeTale.storyId === tab.storyId;
           return (
             <button
-              key={tale.id}
+              key={tab.storyId}
               type="button"
-              onClick={() => triggerFlip(index)}
+              onClick={() => triggerFlip(tab.startIndex)}
               className={`relative pb-1.5 text-xs sm:text-sm transition-colors cursor-pointer ${
                 isActive
                   ? "text-ruby font-bold"
                   : "text-secondary hover:text-primary font-medium"
               }`}
             >
-              <span>{SHAHNAMEH_SHORT_TITLES[index] ?? tale.title}</span>
+              <span>{tab.label}</span>
               {isActive && (
                 <motion.span
                   layoutId="bookIndexUnderline"

@@ -19,21 +19,24 @@ export function BookTextPage({ tale, index, total }: BookPageProps) {
       <div className="absolute inset-4 border border-gold/20 rounded-xl pointer-events-none" />
 
       <div className="relative z-10">
-        <div className="flex items-center justify-between text-xs text-gold font-bold mb-4">
-          <span>فصل {toPersianDigits(index + 1)}</span>
-          <span className="tabular-nums">
-            صفحه {toPersianDigits(index + 1)} از {toPersianDigits(total)}
+        <div className="flex items-center justify-between gap-3 text-xs text-gold font-bold mb-4">
+          <span>
+            {tale.storyLabel} • بخش {toPersianDigits(tale.pageInStory)} از{" "}
+            {toPersianDigits(tale.totalStoryPages)}
+          </span>
+          <span className="tabular-nums shrink-0">
+            برگ {toPersianDigits(index + 1)} از {toPersianDigits(total)}
           </span>
         </div>
 
-        <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl text-primary mb-2">
+        <h3 className="font-display text-xl sm:text-2xl lg:text-[28px] text-primary mb-2 leading-snug">
           {tale.title}
         </h3>
-        <p className="text-xs sm:text-sm font-medium text-ruby mb-5">
+        <p className="text-xs sm:text-sm font-medium text-ruby mb-4">
           {tale.subtitle}
         </p>
 
-        <div className="space-y-3.5 text-sm sm:text-[15px] text-primary/90 leading-8 mb-6">
+        <div className="space-y-3 text-sm sm:text-[15px] text-primary/90 leading-7 sm:leading-[1.9] mb-5">
           {tale.paragraphs.map((para, idx) => (
             <p key={idx}>{para}</p>
           ))}
@@ -77,7 +80,7 @@ export function BookArtPage({
             {tale.coupletSecond}
           </p>
           <span className="block text-[11px] text-secondary mt-2">
-            حکیم ابوالقاسم فردوسی
+            {tale.sourceLabel}
           </span>
         </div>
       </div>

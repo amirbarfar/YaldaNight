@@ -138,5 +138,26 @@ export function StoryIllustration({ artKey }: { artKey: StoryArtKey }) {
           <circle cx="110" cy="110" r="14" stroke="var(--accent-ruby)" strokeWidth="1.4" />
         </svg>
       );
+    case "sohrab":
+      return (
+        <svg viewBox="0 0 220 220" className="w-44 h-44 sm:w-52 sm:h-52 mx-auto overflow-visible" fill="none" aria-hidden="true">
+          <circle cx="110" cy="110" r="64" stroke="var(--accent-gold)" strokeWidth="1.4" strokeDasharray="4 5" />
+          <path d="M52 168 L168 52" stroke="var(--accent-gold)" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M168 168 L52 52" stroke="var(--accent-ruby)" strokeWidth="2.2" strokeLinecap="round" />
+          <motion.circle
+            cx="110"
+            cy="110"
+            r="22"
+            fill="var(--accent-ruby)"
+            fillOpacity="0.2"
+            stroke="var(--accent-gold)"
+            strokeWidth="2"
+            animate={{ scale: [1, 1.07, 1] }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+            style={{ transformOrigin: "110px 110px" }}
+          />
+          <circle cx="110" cy="110" r="8" fill="var(--accent-ruby)" stroke="var(--accent-gold)" strokeWidth="1.4" />
+        </svg>
+      );
   }
 }
