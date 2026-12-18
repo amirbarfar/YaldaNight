@@ -27,3 +27,14 @@ export interface GatheringPillar {
   title: string;
   detail: string;
 }
+
+export interface AudioShowcaseItem {
+  id: string;
+  tabLabel: string;
+  title: string;
+  subtitle: string;
+  iframeTitle: string;
+  embedUrl: string;
+  externalUrl?: string;
+  externalLabel?: string;
+}
