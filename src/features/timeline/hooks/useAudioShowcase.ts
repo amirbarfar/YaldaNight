@@ -3,50 +3,34 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { AUDIO_SHOWCASE_ITEMS } from "../services/timeline.service";
 
-const AUTO_SWIPE_SECONDS = 10;
+const AUTO_SWIPE_MS = 10000;
 
 export function useAudioShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [secondsLeft, setSecondsLeft] = useState(AUTO_SWIPE_SECONDS);
-  const [isAutoEnabled, setIsAutoEnabled] = useState(true);
-  const [isInteracting, setIsInteracting] = useState(false);
   const pointerStartXRef = useRef<number | null>(null);
 
   const total = AUDIO_SHOWCASE_ITEMS.length;
   const activeItem = AUDIO_SHOWCASE_ITEMS[activeIndex];
-  const isPaused = !isAutoEnabled || isInteracting;
 
   useEffect(() => {
-    if (isPaused || total <= 1) return;
+    if (total <= 1) return;
+    const timeout = setTimeout(() => {
+      setActiveIndex((prev) => (prev + 1) % total);
+    }, AUTO_SWIPE_MS);
 
-    const timer = setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          setActiveIndex((idx) => (idx + 1) % total);
-          return AUTO_SWIPE_SECONDS;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [isPaused, total]);
+    return () => clearTimeout(timeout);
+  }, [activeIndex, total]);
 
   const selectIndex = (index: number) => {
     setActiveIndex(index);
-    setSecondsLeft(AUTO_SWIPE_SECONDS);
   };
 
   const nextSlide = () => {
-    selectIndex((activeIndex + 1) % total);
+    setActiveIndex((prev) => (prev + 1) % total);
   };
 
   const prevSlide = () => {
-    selectIndex((activeIndex - 1 + total) % total);
-  };
-
-  const toggleAuto = () => {
-    setIsAutoEnabled((prev) => !prev);
+    setActiveIndex((prev) => (prev - 1 + total) % total);
   };
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -69,15 +53,9 @@ export function useAudioShowcase() {
     items: AUDIO_SHOWCASE_ITEMS,
     activeIndex,
     activeItem,
-    secondsLeft,
-    totalSeconds: AUTO_SWIPE_SECONDS,
-    isAutoEnabled,
-    isPaused,
     selectIndex,
     nextSlide,
     prevSlide,
-    toggleAuto,
-    setIsInteracting,
     handlePointerDown,
     handlePointerUp,
   };
