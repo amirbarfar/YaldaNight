@@ -19,8 +19,45 @@ export function useAmbientAudio() {
     const unsubscribe = ambientAudioService.subscribe(sync);
     ambientAudioService.preload();
 
+    const events: (keyof WindowEventMap)[] = ["click", "touchend", "keydown"];
+
+    const cleanupListeners = () => {
+      events.forEach((eventName) => {
+        window.removeEventListener(eventName, handleInteraction, true);
+      });
+    };
+
+    const handleInteraction = (event: Event) => {
+      if (ambientAudioService.isMutedByUser()) {
+        cleanupListeners();
+        return;
+      }
+
+      const target = event.target;
+      if (target instanceof Element && target.closest("[data-ambient-toggle]")) {
+        return;
+      }
+
+      void ambientAudioService.start(true).then((started) => {
+        if (started || ambientAudioService.isMutedByUser()) {
+          cleanupListeners();
+        }
+      });
+    };
+
+    void ambientAudioService.tryAutoStart().then((started) => {
+      if (started || ambientAudioService.isMutedByUser()) return;
+      events.forEach((eventName) => {
+        window.addEventListener(eventName, handleInteraction, {
+          capture: true,
+          passive: true,
+        });
+      });
+    });
+
     return () => {
       unsubscribe();
+      cleanupListeners();
     };
   }, []);
 

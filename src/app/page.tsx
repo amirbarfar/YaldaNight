@@ -2,7 +2,7 @@ import { FloatingMarginOrnaments } from "@/components/ui/FloatingMarginOrnaments
 import { ScrollFadeSection } from "@/components/ui/ScrollFadeSection";
 import { SideTimelineRail } from "@/components/ui/SideTimelineRail";
 import { YaldaOrnamentDivider } from "@/components/ui/YaldaOrnamentDivider";
-import { AmbientToggle, YaldaEntranceGate } from "@/features/ambient";
+import { AmbientToggle } from "@/features/ambient";
 import { SecretsShowcaseSection } from "@/features/facts";
 import { FalSection } from "@/features/fal";
 import { FooterSection } from "@/features/footer";
@@ -13,7 +13,6 @@ import { TimelineSection } from "@/features/timeline";
 export default function Home() {
   return (
     <main className="min-h-screen bg-main text-primary relative">
-      <YaldaEntranceGate />
       <SideTimelineRail />
       <FloatingMarginOrnaments />
       <HeroSection />
