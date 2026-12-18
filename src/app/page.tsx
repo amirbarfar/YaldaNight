@@ -17,11 +17,11 @@ export default function Home() {
       <FloatingMarginOrnaments />
       <HeroSection />
       <YaldaOrnamentDivider variant="pomegranate" />
-      <ScrollFadeSection>
-        <TimelineSection />
-      </ScrollFadeSection>
+      <TimelineSection />
       <YaldaOrnamentDivider variant="crescent" />
-      <SecretsShowcaseSection />
+      <ScrollFadeSection>
+        <SecretsShowcaseSection />
+      </ScrollFadeSection>
       <YaldaOrnamentDivider variant="feather" />
       <ScrollFadeSection>
         <ShahnamehSection />
@@ -30,9 +30,7 @@ export default function Home() {
       <ScrollFadeSection>
         <FalSection />
       </ScrollFadeSection>
-      <ScrollFadeSection>
-        <FooterSection />
-      </ScrollFadeSection>
+      <FooterSection />
       <AmbientToggle />
     </main>
   );
