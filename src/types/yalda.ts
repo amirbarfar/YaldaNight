@@ -21,7 +21,9 @@ export type {
 } from "@/features/hero/types/hero.types";
 export type {
   StoryArtKey,
+  ShahnamehCouplet,
   ShahnamehTale,
+  ShahnamehStoryTab,
   FlipDirection,
   FlipState,
 } from "@/features/shahnameh/types/shahnameh.types";

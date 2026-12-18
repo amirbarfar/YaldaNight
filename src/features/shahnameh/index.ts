@@ -5,9 +5,11 @@ export { useShahnamehBook } from "./hooks/useShahnamehBook";
 export {
   SHAHNAMEH_SHORT_TITLES,
   getUniqueStoryTabs,
+  getStoryPages,
 } from "./services/shahnameh.service";
 export type {
   StoryArtKey,
+  ShahnamehCouplet,
   ShahnamehTale,
   ShahnamehStoryTab,
   FlipDirection,

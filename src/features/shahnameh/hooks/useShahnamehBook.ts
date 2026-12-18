@@ -3,15 +3,21 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type PointerEvent,
 } from "react";
 import { SHAHNAMEH_TALES } from "@/data/shahnameh";
 import { easeInOutCubic } from "@/lib/motion";
+import { getStoryPages, getUniqueStoryTabs } from "../services/shahnameh.service";
 import { FlipDirection, FlipState } from "../types/shahnameh.types";
 
 export function useShahnamehBook() {
+  const storyTabs = useMemo(() => getUniqueStoryTabs(SHAHNAMEH_TALES), []);
+  const [activeStoryId, setActiveStoryId] = useState(
+    () => storyTabs[0]?.storyId ?? "kaveh"
+  );
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [flipState, setFlipState] = useState<FlipState | null>(null);
   const [mobileDirection, setMobileDirection] = useState(1);
@@ -30,8 +36,12 @@ export function useShahnamehBook() {
     targetIndex: number | null;
   } | null>(null);
 
-  const total = SHAHNAMEH_TALES.length;
-  const activeTale = SHAHNAMEH_TALES[selectedIndex];
+  const storyPages = useMemo(
+    () => getStoryPages(SHAHNAMEH_TALES, activeStoryId),
+    [activeStoryId]
+  );
+  const total = storyPages.length;
+  const activeTale = storyPages[selectedIndex] ?? storyPages[0];
 
   const applyProgressStyles = useCallback(
     (p: number, direction: FlipDirection) => {
@@ -118,6 +128,24 @@ export function useShahnamehBook() {
       }
     };
   }, [flipState, applyProgressStyles, runProgressAnimation]);
+
+  const selectStory = useCallback(
+    (storyId: string) => {
+      if (storyId === activeStoryId && selectedIndex === 0) return;
+
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      dragSessionRef.current = null;
+      progressRef.current = 0;
+      setFlipState(null);
+      setMobileDirection(1);
+      setActiveStoryId(storyId);
+      setSelectedIndex(0);
+    },
+    [activeStoryId, selectedIndex]
+  );
 
   const triggerFlip = (nextIndex: number) => {
     if (
@@ -224,13 +252,20 @@ export function useShahnamehBook() {
     }
   };
 
-  const leftBaseIndex =
-    flipState?.direction === "next" ? flipState.targetIndex : selectedIndex;
-  const rightBaseIndex =
-    flipState?.direction === "prev" ? flipState.targetIndex : selectedIndex;
+  const safeMax = Math.max(0, total - 1);
+  const leftBaseIndex = Math.min(
+    safeMax,
+    flipState?.direction === "next" ? flipState.targetIndex : selectedIndex
+  );
+  const rightBaseIndex = Math.min(
+    safeMax,
+    flipState?.direction === "prev" ? flipState.targetIndex : selectedIndex
+  );
 
   return {
-    tales: SHAHNAMEH_TALES,
+    storyTabs,
+    activeStoryId,
+    tales: storyPages,
     total,
     selectedIndex,
     activeTale,
@@ -243,6 +278,7 @@ export function useShahnamehBook() {
     sheenFrontRef,
     sheenBackRef,
     underShadowRef,
+    selectStory,
     triggerFlip,
     handlePointerDown,
     handlePointerMove,

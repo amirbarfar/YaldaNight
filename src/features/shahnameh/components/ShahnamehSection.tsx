@@ -3,12 +3,14 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { EASE_OUT_EXPO } from "@/lib/motion";
+import { toPersianDigits } from "@/lib/persian";
 import { useShahnamehBook } from "../hooks/useShahnamehBook";
-import { getUniqueStoryTabs } from "../services/shahnameh.service";
 import { BookArtPage, BookTextPage } from "./ShahnamehBookPages";
 
 export function ShahnamehSection() {
   const {
+    storyTabs,
+    activeStoryId,
     tales,
     total,
     selectedIndex,
@@ -22,36 +24,36 @@ export function ShahnamehSection() {
     sheenFrontRef,
     sheenBackRef,
     underShadowRef,
+    selectStory,
     triggerFlip,
     handlePointerDown,
     handlePointerMove,
     handlePointerUp,
   } = useShahnamehBook();
 
-  const storyTabs = getUniqueStoryTabs(tales);
-
   return (
     <section
       id="shahnameh"
-      className="scroll-mt-16 py-24 sm:py-32 px-5 sm:px-8 max-w-5xl mx-auto"
+      className="scroll-mt-16 py-24 sm:py-32 px-5 sm:px-8 max-w-6xl mx-auto"
     >
       <SectionHeader
         title="کتابِ قصه‌های شب چله"
-        subtitle="هر حکایت در دو برگ و با ابیات اصیل شاهنامه روایت شده است؛ صفحه را بکشید یا دکمه‌های ورق را بزنید."
+        subtitle="هر داستان با ابیات اصیل شاهنامه ورق به ورق روایت شده است؛ حکایت دلخواه را برگزینید، صفحه را بکشید یا ورق بزنید."
         className="max-w-2xl mb-10"
       />
 
       <nav
         aria-label="فهرست حکایت‌ها"
-        className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 border-b border-gold-subtle pb-4 mb-10"
+        className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-2.5 border-b border-gold-subtle pb-4 mb-10"
       >
         {storyTabs.map((tab) => {
-          const isActive = activeTale.storyId === tab.storyId;
+          const isActive = activeStoryId === tab.storyId;
           return (
             <button
               key={tab.storyId}
               type="button"
-              onClick={() => triggerFlip(tab.startIndex)}
+              aria-pressed={isActive}
+              onClick={() => selectStory(tab.storyId)}
               className={`relative pb-1.5 text-xs sm:text-sm transition-colors cursor-pointer ${
                 isActive
                   ? "text-ruby font-bold"
@@ -59,6 +61,9 @@ export function ShahnamehSection() {
               }`}
             >
               <span>{tab.label}</span>
+              <span className="mr-1 text-[10px] opacity-65 tabular-nums">
+                ({toPersianDigits(tab.pageCount)})
+              </span>
               {isActive && (
                 <motion.span
                   layoutId="bookIndexUnderline"
@@ -74,7 +79,7 @@ export function ShahnamehSection() {
       <div className="lg:hidden [perspective:1400px]">
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeTale.id}
+            key={`${activeStoryId}-${activeTale.id}`}
             initial={{
               opacity: 0,
               rotateY: mobileDirection > 0 ? -35 : 35,
@@ -86,7 +91,7 @@ export function ShahnamehSection() {
               rotateY: mobileDirection > 0 ? 35 : -35,
               scale: 0.96,
             }}
-            transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 0.42, ease: EASE_OUT_EXPO }}
             className="rounded-2xl border-2 border-gold/45 bg-surface overflow-hidden shadow-[0_20px_50px_rgba(31,26,23,0.12)]"
           >
             <BookTextPage tale={activeTale} index={selectedIndex} total={total} />
@@ -111,16 +116,24 @@ export function ShahnamehSection() {
           aria-hidden="true"
         />
 
-        <div
-          ref={bookRef}
-          dir="ltr"
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          style={{ perspective: "1600px" }}
-          className="relative grid grid-cols-2 min-h-[540px] rounded-2xl border-2 border-gold/50 bg-surface shadow-[0_28px_72px_rgba(31,26,23,0.15)] overflow-visible cursor-grab active:cursor-grabbing select-none"
-        >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeStoryId}
+            initial={{ opacity: 0, y: 10, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.99 }}
+            transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
+          >
+            <div
+              ref={bookRef}
+              dir="ltr"
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              style={{ perspective: "1600px" }}
+              className="relative grid grid-cols-2 h-[610px] rounded-2xl border-2 border-gold/50 bg-surface shadow-[0_28px_72px_rgba(31,26,23,0.15)] overflow-visible cursor-grab active:cursor-grabbing select-none"
+            >
           <div
             className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 bg-gradient-to-r from-black/[0.02] via-black/[0.14] to-black/[0.02] pointer-events-none z-30"
             aria-hidden="true"
@@ -254,7 +267,9 @@ export function ShahnamehSection() {
               </div>
             </div>
           )}
-        </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

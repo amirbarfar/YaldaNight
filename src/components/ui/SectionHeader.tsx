@@ -30,7 +30,7 @@ export function SectionHeader({
         </span>
       )}
       <h2 className={`font-display ${titleClassName} mb-3`}>{title}</h2>
-      <p className="text-sm sm:text-base text-secondary leading-relaxed">
+      <p className="text-sm sm:text-base text-secondary leading-relaxed text-balance">
         {subtitle}
       </p>
     </>
