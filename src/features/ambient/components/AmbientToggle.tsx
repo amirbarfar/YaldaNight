@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { EASE_OUT_EXPO } from "@/lib/motion";
 import { useAmbientAudio } from "../hooks/useAmbientAudio";
 
 export function AmbientToggle() {
@@ -8,54 +9,109 @@ export function AmbientToggle() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.6 }}
-      className="fixed bottom-6 right-6 z-40 inline-flex items-center rounded-full border border-gold/35 bg-surface/95 p-1 shadow-[0_8px_24px_rgba(31,26,23,0.12)] backdrop-blur-sm"
+      transition={{ duration: 0.6, delay: 0.5, ease: EASE_OUT_EXPO }}
+      className={`fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-1.5 rounded-full border p-1.5 backdrop-blur-md transition-shadow duration-300 ${
+        isPlaying
+          ? "border-ruby/35 bg-main/95 shadow-[0_12px_32px_rgba(155,27,48,0.16)]"
+          : "border-gold/40 bg-main/92 shadow-[0_10px_28px_rgba(31,26,23,0.1)] hover:border-gold/65"
+      }`}
     >
       <button
         type="button"
         onClick={toggle}
         aria-label={isPlaying ? "قطع نوای محیطی" : "پخش نوای محیطی"}
-        className="inline-flex items-center gap-2.5 rounded-full px-3.5 py-2 text-xs font-medium text-primary transition-colors hover:text-ruby cursor-pointer"
+        className="group inline-flex items-center gap-2.5 rounded-full pl-3 pr-1 py-0.5 text-right cursor-pointer focus:outline-none"
       >
-        <span className="flex items-end gap-[3px] h-3.5" aria-hidden="true">
-          {[0.5, 1, 0.7].map((scale, idx) => (
+        <span
+          className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+            isPlaying
+              ? "bg-ruby text-main shadow-[0_4px_12px_rgba(155,27,48,0.32)]"
+              : "bg-surface border border-gold/40 text-ruby group-hover:bg-ruby/10 group-hover:border-ruby/40"
+          }`}
+        >
+          {isPlaying && (
             <motion.span
-              key={idx}
-              animate={
-                isPlaying
-                  ? { height: ["4px", "14px", "6px", "12px", "4px"] }
-                  : { height: `${Math.round(scale * 7)}px` }
-              }
-              transition={
-                isPlaying
-                  ? {
-                      duration: 1.1 + idx * 0.2,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }
-                  : { duration: 0.2 }
-              }
-              className={`w-[2.5px] rounded-full ${
-                isPlaying ? "bg-ruby" : "bg-gold"
-              }`}
+              animate={{ rotate: 360 }}
+              transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+              className="absolute -inset-1 rounded-full border border-dashed border-gold/55 pointer-events-none"
+              aria-hidden="true"
             />
-          ))}
+          )}
+
+          {isPlaying ? (
+            <span
+              className="flex items-end gap-[2.5px] h-3.5"
+              aria-hidden="true"
+            >
+              {[0.55, 1, 0.7, 0.9].map((_, idx) => (
+                <motion.span
+                  key={idx}
+                  animate={{ height: ["4px", "13px", "5px", "11px", "4px"] }}
+                  transition={{
+                    duration: 1.05 + idx * 0.18,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="w-[2px] rounded-full bg-main"
+                />
+              ))}
+            </span>
+          ) : (
+            <svg
+              viewBox="0 0 16 16"
+              className="w-3.5 h-3.5 -mr-0.5"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M4.5 3.1c0-.5.55-.8.98-.54l7.6 4.9a.64.64 0 0 1 0 1.08l-7.6 4.9a.64.64 0 0 1-.98-.54V3.1Z" />
+            </svg>
+          )}
         </span>
-        <span>{isPlaying ? trackName : "پخش نوا"}</span>
+
+        <span className="flex flex-col leading-tight min-w-0">
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={isPlaying ? trackName : "idle"}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2 }}
+              className="text-xs font-bold text-primary group-hover:text-ruby transition-colors truncate max-w-[148px] sm:max-w-[180px]"
+            >
+              {isPlaying ? trackName : "پخش نوا"}
+            </motion.span>
+          </AnimatePresence>
+          <span className="text-[10px] text-secondary truncate max-w-[148px] sm:max-w-[180px]">
+            {isPlaying ? "در حال پخش" : trackName}
+          </span>
+        </span>
       </button>
 
-      <span className="h-4 w-px bg-gold-subtle" aria-hidden="true" />
+      <span className="h-5 w-px bg-gold/25" aria-hidden="true" />
 
       <button
         type="button"
         onClick={nextTrack}
         title="تعویض نوا"
         aria-label="تعویض نوا"
-        className="px-3 py-2 text-[11px] font-medium text-gold hover:text-ruby transition-colors cursor-pointer"
+        className="inline-flex items-center gap-1.5 rounded-full bg-surface/85 border border-gold/25 px-3 py-1.5 text-[11px] font-medium text-gold hover:bg-ruby/10 hover:border-ruby/35 hover:text-ruby transition-all cursor-pointer"
       >
-        تعویض نوا
+        <span>تعویض نوا</span>
+        <svg
+          viewBox="0 0 16 16"
+          className="w-3 h-3 shrink-0"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9.5 3.5 5 8l4.5 4.5" />
+          <path d="M4 3.5v9" />
+        </svg>
       </button>
     </motion.div>
   );
