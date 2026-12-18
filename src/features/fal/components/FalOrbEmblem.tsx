@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export function FalOrbEmblem() {
   return (
-    <div className="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center mb-6">
+    <div className="relative w-36 h-36 sm:w-52 sm:h-52 flex items-center justify-center mb-5 sm:mb-6">
       <motion.svg
         viewBox="0 0 180 180"
         className="w-full h-full overflow-visible"

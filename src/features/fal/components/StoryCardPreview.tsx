@@ -52,7 +52,7 @@ export const StoryCardPreview = forwardRef<
         color: theme.text,
         borderColor: theme.border,
       }}
-      className="relative aspect-[9/16] w-full max-w-[330px] sm:max-w-[350px] mx-auto p-5 flex flex-col justify-between overflow-hidden rounded-2xl border shadow-[0_24px_64px_rgba(31,26,23,0.18)] select-none transition-colors duration-300"
+      className="relative aspect-[9/16] w-full max-w-[300px] sm:max-w-[350px] mx-auto p-4 sm:p-5 flex flex-col justify-between overflow-hidden rounded-2xl border shadow-[0_24px_64px_rgba(31,26,23,0.18)] select-none transition-colors duration-300"
     >
       <div
         className="absolute inset-3 pointer-events-none rounded-xl border"
@@ -120,13 +120,13 @@ export const StoryCardPreview = forwardRef<
 
         <div className="space-y-1 px-1">
           <p
-            className="font-nastaliq text-xl sm:text-2xl font-normal leading-[2.15]"
+            className="font-nastaliq text-lg sm:text-2xl font-normal leading-[2.05] sm:leading-[2.15]"
             style={{ color: theme.text }}
           >
             {poem.firstHemistich}
           </p>
           <p
-            className="font-nastaliq text-xl sm:text-2xl font-normal leading-[2.15]"
+            className="font-nastaliq text-lg sm:text-2xl font-normal leading-[2.05] sm:leading-[2.15]"
             style={{ color: theme.accent }}
           >
             {poem.secondHemistich}

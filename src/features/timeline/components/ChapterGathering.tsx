@@ -18,9 +18,9 @@ export function ChapterGathering() {
       transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
       className="scroll-mt-24 max-w-4xl mx-auto w-full"
     >
-      <div className="relative rounded-t-[140px] sm:rounded-t-[200px] rounded-b-3xl border border-gold/35 bg-surface/60 pt-16 sm:pt-20 pb-10 sm:pb-12 px-6 sm:px-14 text-center shadow-[0_18px_50px_rgba(31,26,23,0.06)] overflow-hidden">
+      <div className="relative rounded-t-[96px] sm:rounded-t-[200px] rounded-b-3xl border border-gold/35 bg-surface/60 pt-12 sm:pt-20 pb-8 sm:pb-12 px-5 sm:px-14 text-center shadow-[0_18px_50px_rgba(31,26,23,0.06)] overflow-hidden">
         <div
-          className="absolute inset-3 sm:inset-4 rounded-t-[130px] sm:rounded-t-[188px] rounded-b-2xl border border-gold/15 pointer-events-none"
+          className="absolute inset-2.5 sm:inset-4 rounded-t-[86px] sm:rounded-t-[188px] rounded-b-2xl border border-gold/15 pointer-events-none"
           aria-hidden="true"
         />
 
@@ -31,12 +31,12 @@ export function ChapterGathering() {
 
         <div className="relative z-10 max-w-2xl mx-auto">
           <div
-            className="relative w-16 h-16 mx-auto mb-5 flex items-center justify-center"
+            className="relative w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-5 flex items-center justify-center"
             aria-hidden="true"
           >
             <motion.svg
               viewBox="0 0 40 48"
-              className="w-11 h-14"
+              className="w-10 h-12 sm:w-11 sm:h-14"
               fill="none"
               animate={{ scale: [1, 1.06, 1] }}
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
@@ -55,39 +55,39 @@ export function ChapterGathering() {
             </motion.svg>
           </div>
 
-          <span className="text-xs font-bold text-gold block mb-2">
+          <span className="text-xs font-bold text-gold block mb-1.5 sm:mb-2">
             فصل {toPersianDigits(4)} — {station.era}
           </span>
-          <h3 className="font-display text-3xl sm:text-4xl text-primary mb-5">
+          <h3 className="font-display text-2xl sm:text-4xl text-primary mb-4 sm:mb-5">
             {station.title}
           </h3>
-          <div className="space-y-4 text-base sm:text-lg text-primary/90 leading-9 mb-8">
+          <div className="space-y-3.5 sm:space-y-4 text-[15px] sm:text-lg text-primary/90 leading-8 sm:leading-9 mb-6 sm:mb-8">
             <p>
               در شب یلدا، خانه‌ها پناهگاه نور و همبستگی می‌شدند. خانواده‌ها از
               پیر و جوان گردِ کرسی گرم می‌نشستند و چراغ‌ها را تا سپیده‌دم روشن
               نگه می‌داشتند تا خورشید را در نبرد با تاریکی تنها نگذارند.
             </p>
-            <p className="text-sm sm:text-base text-secondary leading-8">
+            <p className="text-[13.5px] sm:text-base text-secondary leading-7 sm:leading-8">
               این شب‌نشینی تنها گذراندنِ زمان نبود؛ آیینی برای گره‌زدنِ حافظهٔ
               جمعی، قصه و امید به طلوعِ صبحِ تازه بود.
             </p>
           </div>
         </div>
 
-        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-7 border-t border-gold/25 text-center">
+        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 pt-6 sm:pt-7 border-t border-gold/25 text-center">
           {GATHERING_PILLARS.map((pillar) => (
-            <div key={pillar.title} className="space-y-1.5 px-2">
-              <h4 className="font-display text-xl sm:text-2xl text-ruby">
+            <div key={pillar.title} className="space-y-1 sm:space-y-1.5 px-2">
+              <h4 className="font-display text-lg sm:text-2xl text-ruby">
                 {pillar.title}
               </h4>
-              <p className="text-xs sm:text-sm text-secondary leading-7">
+              <p className="text-xs sm:text-sm text-secondary leading-6 sm:leading-7">
                 {pillar.detail}
               </p>
             </div>
           ))}
         </div>
 
-        <p className="relative z-10 text-xs sm:text-sm font-medium text-gold mt-7">
+        <p className="relative z-10 text-xs sm:text-sm font-medium text-gold mt-6 sm:mt-7">
           {station.highlight}
         </p>
       </div>

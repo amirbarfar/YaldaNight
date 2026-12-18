@@ -26,9 +26,9 @@ export function ShajarianAudioCard() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
-      className="scroll-mt-24 mt-28 sm:mt-36 max-w-3xl mx-auto"
+      className="scroll-mt-24 mt-16 sm:mt-36 max-w-3xl mx-auto"
     >
-      <div className="text-center max-w-xl mx-auto mb-8 min-h-20 flex flex-col justify-center">
+      <div className="text-center max-w-xl mx-auto mb-6 sm:mb-8 min-h-16 sm:min-h-20 flex flex-col justify-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeItem.id}
@@ -37,7 +37,7 @@ export function ShajarianAudioCard() {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.25 }}
           >
-            <h3 className="font-display text-3xl sm:text-4xl text-primary mb-2">
+            <h3 className="font-display text-2xl sm:text-4xl text-primary mb-1.5 sm:mb-2">
               {activeItem.title}
             </h3>
             <p className="text-xs sm:text-sm text-secondary leading-relaxed">

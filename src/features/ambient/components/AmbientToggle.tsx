@@ -13,7 +13,7 @@ export function AmbientToggle() {
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.5, ease: EASE_OUT_EXPO }}
-      className={`fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-1.5 rounded-full border p-1.5 backdrop-blur-md transition-shadow duration-300 ${
+      className={`fixed bottom-3.5 right-3.5 sm:bottom-6 sm:right-6 max-w-[calc(100vw-1.75rem)] z-40 inline-flex items-center gap-1 sm:gap-1.5 rounded-full border p-1 sm:p-1.5 backdrop-blur-md transition-shadow duration-300 ${
         isPlaying
           ? "border-ruby/35 bg-main/95 shadow-[0_12px_32px_rgba(155,27,48,0.16)]"
           : "border-gold/40 bg-main/92 shadow-[0_10px_28px_rgba(31,26,23,0.1)] hover:border-gold/65"
@@ -23,10 +23,10 @@ export function AmbientToggle() {
         type="button"
         onClick={toggle}
         aria-label={isPlaying ? "قطع نوای محیطی" : "پخش نوای محیطی"}
-        className="group inline-flex items-center gap-2.5 rounded-full pl-3 pr-1 py-0.5 text-right cursor-pointer focus:outline-none"
+        className="group inline-flex items-center gap-2 sm:gap-2.5 rounded-full pl-2 sm:pl-3 pr-1 py-0.5 text-right cursor-pointer focus:outline-none min-w-0"
       >
         <span
-          className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+          className={`relative flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
             isPlaying
               ? "bg-ruby text-main shadow-[0_4px_12px_rgba(155,27,48,0.32)]"
               : "bg-surface border border-gold/40 text-ruby group-hover:bg-ruby/10 group-hover:border-ruby/40"
@@ -79,25 +79,25 @@ export function AmbientToggle() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.2 }}
-              className="text-xs font-bold text-primary group-hover:text-ruby transition-colors truncate max-w-[148px] sm:max-w-[180px]"
+              className="text-[11px] sm:text-xs font-bold text-primary group-hover:text-ruby transition-colors truncate max-w-[125px] sm:max-w-[180px]"
             >
               {isPlaying ? trackName : "پخش نوای یلدا"}
             </motion.span>
           </AnimatePresence>
-          <span className="text-[10px] text-secondary truncate max-w-[148px] sm:max-w-[180px]">
+          <span className="text-[10px] text-secondary truncate max-w-[125px] sm:max-w-[180px]">
             {isPlaying ? "در حال پخش" : trackName}
           </span>
         </span>
       </button>
 
-      <span className="h-5 w-px bg-gold/25" aria-hidden="true" />
+      <span className="h-5 w-px bg-gold/25 shrink-0" aria-hidden="true" />
 
       <button
         type="button"
         onClick={nextTrack}
         title="تعویض نوا"
         aria-label="تعویض نوا"
-        className="inline-flex items-center gap-1.5 rounded-full bg-surface/85 border border-gold/25 px-3 py-1.5 text-[11px] font-medium text-gold hover:bg-ruby/10 hover:border-ruby/35 hover:text-ruby transition-all cursor-pointer"
+        className="inline-flex shrink-0 items-center gap-1 sm:gap-1.5 rounded-full bg-surface/85 border border-gold/25 px-2.5 sm:px-3 py-1.5 text-[10.5px] sm:text-[11px] font-medium text-gold hover:bg-ruby/10 hover:border-ruby/35 hover:text-ruby transition-all cursor-pointer"
       >
         <span>تعویض نوا</span>
         <svg

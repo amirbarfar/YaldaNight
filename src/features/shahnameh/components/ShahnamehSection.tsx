@@ -34,17 +34,17 @@ export function ShahnamehSection() {
   return (
     <section
       id="shahnameh"
-      className="scroll-mt-16 py-24 sm:py-32 px-5 sm:px-8 max-w-6xl mx-auto"
+      className="scroll-mt-16 py-14 sm:py-32 px-4 sm:px-8 max-w-6xl mx-auto"
     >
       <SectionHeader
         title="کتابِ قصه‌های شب چله"
         subtitle="هر داستان با ابیات اصیل شاهنامه ورق به ورق روایت شده است؛ حکایت دلخواه را برگزینید، صفحه را بکشید یا ورق بزنید."
-        className="max-w-2xl mb-10"
+        className="max-w-2xl mb-7 sm:mb-10"
       />
 
       <nav
         aria-label="فهرست حکایت‌ها"
-        className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-2.5 border-b border-gold-subtle pb-4 mb-10"
+        className="flex flex-wrap items-center justify-center gap-x-3.5 sm:gap-x-5 gap-y-2 border-b border-gold-subtle pb-3.5 sm:pb-4 mb-7 sm:mb-10"
       >
         {storyTabs.map((tab) => {
           const isActive = activeStoryId === tab.storyId;

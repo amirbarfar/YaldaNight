@@ -23,7 +23,7 @@ export function YaldaOrnamentDivider({
   return (
     <div
       ref={ref}
-      className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-center gap-5"
+      className="max-w-4xl mx-auto px-4 sm:px-6 py-2 sm:py-4 flex items-center justify-center gap-4 sm:gap-5"
       aria-hidden="true"
     >
       <motion.span

@@ -18,10 +18,10 @@ export function FooterSection() {
   } = useFooterLantern();
 
   return (
-    <footer className="relative mt-24 pt-20 pb-24 sm:pb-6 px-5 sm:px-8 overflow-hidden">
+    <footer className="relative mt-14 sm:mt-24 pt-12 sm:pt-20 pb-24 sm:pb-6 px-4 sm:px-8 overflow-hidden">
       <svg
         viewBox="0 0 1200 90"
-        className="w-full max-w-6xl mx-auto h-12 sm:h-16 mb-10 overflow-visible"
+        className="w-full max-w-6xl mx-auto h-10 sm:h-16 mb-8 sm:mb-10 overflow-visible"
         fill="none"
         preserveAspectRatio="none"
         aria-hidden="true"
@@ -35,7 +35,7 @@ export function FooterSection() {
       </svg>
 
       <div className="max-w-3xl mx-auto text-center relative">
-        <div className="relative flex flex-col items-center mb-8">
+        <div className="relative flex flex-col items-center mb-6 sm:mb-8">
           <LanternButton
             litCount={litCount}
             isLit={isLit}
@@ -49,11 +49,11 @@ export function FooterSection() {
           </p>
         </div>
 
-        <h2 className="font-nastaliq text-5xl sm:text-6xl font-normal text-primary leading-[1.7] mb-4">
+        <h2 className="font-nastaliq text-4xl sm:text-6xl font-normal text-primary leading-[1.7] mb-3 sm:mb-4">
           یلدایتان روشن و پربرکت
         </h2>
 
-        <div className="min-h-16 flex items-center justify-center mb-10">
+        <div className="min-h-14 sm:min-h-16 flex items-center justify-center mb-8 sm:mb-10">
           <AnimatePresence mode="wait">
             <motion.p
               key={isLit ? blessingIndex : "default"}
@@ -61,7 +61,7 @@ export function FooterSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.4 }}
-              className="text-sm sm:text-base text-secondary leading-8 max-w-lg mx-auto"
+              className="text-[13px] sm:text-base text-secondary leading-7 sm:leading-8 max-w-lg mx-auto"
             >
               {isLit
                 ? activeBlessing
@@ -70,7 +70,7 @@ export function FooterSection() {
           </AnimatePresence>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-6 mb-14">
+        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-10 sm:mb-14">
           <button
             type="button"
             onClick={copyPageLink}
@@ -88,16 +88,16 @@ export function FooterSection() {
           </button>
         </div>
 
-        <div className="pt-8 border-t border-gold-subtle/70 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span className="font-nastaliq text-xl sm:text-2xl font-normal text-ruby leading-[2]">
+        <div className="pt-6 sm:pt-8 border-t border-gold-subtle/70 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4">
+          <span className="font-nastaliq text-lg sm:text-2xl font-normal text-ruby leading-[1.9] sm:leading-[2]">
             یادگارِ کهنِ ایران‌زمین — شبِ پیروزیِ روشنایی بر تاریکی
           </span>
-          <span className="font-nastaliq text-xl sm:text-2xl font-normal text-gold leading-[2]">
+          <span className="font-nastaliq text-lg sm:text-2xl font-normal text-gold leading-[1.9] sm:leading-[2]">
             با مهر و ارادت به فرهنگ، شعر و تاریخِ جاودانِ ایران
           </span>
         </div>
 
-        <p className="mt-10 sm:mt-12 text-xs text-secondary/85">
+        <p className="mt-8 sm:mt-12 text-xs text-secondary/85">
           طراحی و توسعه با مهر توسط{" "}
           <a
             href="https://www.instagram.com/amir.h.barfar/"

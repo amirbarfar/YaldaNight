@@ -13,18 +13,18 @@ export function TimelineSection() {
   return (
     <section
       id="timeline"
-      className="relative py-20 sm:py-28 px-5 sm:px-8 max-w-6xl mx-auto overflow-x-clip"
+      className="relative py-14 sm:py-28 px-4 sm:px-8 max-w-6xl mx-auto overflow-x-clip"
     >
       <ScrollFadeSection>
         <SectionHeader
           title="داستانِ شب یلدا"
           subtitle="چهار پرده از یک آیین چند هزار ساله؛ از رصدخانه‌های باستان تا کرسیِ امشب"
-          titleClassName="text-4xl sm:text-6xl text-primary"
-          className="max-w-xl mb-20 sm:mb-28"
+          titleClassName="text-3xl sm:text-6xl text-primary"
+          className="max-w-xl mb-12 sm:mb-28"
         />
       </ScrollFadeSection>
 
-      <div className="flex flex-col gap-28 sm:gap-36">
+      <div className="flex flex-col gap-16 sm:gap-36">
         <ScrollFadeSection>
           <ChapterMithra />
         </ScrollFadeSection>

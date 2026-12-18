@@ -40,7 +40,7 @@ export function CelestialEmblem({ scrollYProgress }: CelestialEmblemProps) {
   return (
     <motion.div
       style={{ opacity: emblemOpacity, y: emblemY }}
-      className="relative flex items-center justify-center w-44 h-44 sm:w-56 sm:h-56 mx-auto mb-8 select-none"
+      className="relative flex items-center justify-center w-36 h-36 sm:w-56 sm:h-56 mx-auto mb-6 sm:mb-8 select-none"
       aria-hidden="true"
     >
       <div

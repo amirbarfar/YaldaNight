@@ -38,7 +38,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-16 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center px-5 sm:px-6 pt-12 pb-24 sm:py-16 overflow-hidden"
     >
       <HeroSideOrnaments scrollYProgress={scrollYProgress} />
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -76,7 +76,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="font-display text-base sm:text-lg text-ruby mb-6"
+          className="font-display text-sm sm:text-lg text-ruby mb-4 sm:mb-6"
         >
           سی‌ام آذر — گاه‌شماری کهن ایران
         </motion.p>
@@ -87,7 +87,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.15, ease: EASE_OUT_EXPO }}
-          className="font-nastaliq text-7xl sm:text-8xl md:text-9xl font-normal text-primary leading-[1.5] pt-2 mb-3"
+          className="font-nastaliq text-6xl sm:text-8xl md:text-9xl font-normal text-primary leading-[1.45] sm:leading-[1.5] pt-1 sm:pt-2 mb-2 sm:mb-3"
         >
           شب یلدا
         </motion.h1>
@@ -96,12 +96,12 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.25 }}
-          className="text-base sm:text-lg text-secondary max-w-md leading-relaxed mb-10"
+          className="text-sm sm:text-lg text-secondary max-w-xs sm:max-w-md leading-relaxed mb-7 sm:mb-10"
         >
           بلندترین شب سال، تولد دوباره مهر و روشنایی
         </motion.p>
 
-        <div className="mb-12">
+        <div className="mb-8 sm:mb-12">
           <CountdownTimer />
         </div>
 

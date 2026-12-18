@@ -42,9 +42,9 @@ export function SecretLightbox({ fact, isOpen, onClose }: SecretLightboxProps) {
                 className="object-cover"
               />
             </div>
-            <div className="mt-3 flex items-center justify-between gap-4 px-1">
+            <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 px-1">
               <div>
-                <h4 className="font-display text-lg sm:text-xl text-primary">
+                <h4 className="font-display text-base sm:text-xl text-primary">
                   {fact.title}
                 </h4>
                 <p className="text-xs sm:text-sm text-secondary mt-0.5">
@@ -54,7 +54,7 @@ export function SecretLightbox({ fact, isOpen, onClose }: SecretLightboxProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="shrink-0 rounded-full border border-gold/35 px-3.5 py-1.5 text-xs font-medium text-primary hover:border-ruby hover:text-ruby transition-colors cursor-pointer"
+                className="self-end sm:self-auto shrink-0 rounded-full border border-gold/35 px-3.5 py-1.5 text-xs font-medium text-primary hover:border-ruby hover:text-ruby transition-colors cursor-pointer"
               >
                 بستن
               </button>

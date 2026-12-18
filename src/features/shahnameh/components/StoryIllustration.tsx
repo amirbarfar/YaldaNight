@@ -8,7 +8,7 @@ function SceneSvg({ children }: { children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 220 220"
-      className="w-40 h-40 sm:w-48 sm:h-48 mx-auto overflow-visible"
+      className="w-28 h-28 sm:w-44 sm:h-44 mx-auto overflow-visible"
       fill="none"
       aria-hidden="true"
     >

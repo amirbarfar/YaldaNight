@@ -23,10 +23,10 @@ export function ChapterMithra() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.75 }}
-      className="scroll-mt-24 relative text-center max-w-3xl mx-auto py-8"
+      className="scroll-mt-24 relative text-center max-w-3xl mx-auto py-4 sm:py-8"
     >
       <div
-        className="relative mx-auto w-72 h-40 sm:w-96 sm:h-48 flex items-end justify-center mb-10"
+        className="relative mx-auto w-60 h-32 sm:w-96 sm:h-48 flex items-end justify-center mb-6 sm:mb-10"
         aria-hidden="true"
       >
         <svg viewBox="0 0 260 144" className="w-full h-full overflow-visible" fill="none">
@@ -88,14 +88,14 @@ export function ChapterMithra() {
         </svg>
       </div>
 
-      <div className="pt-2">
+      <div className="pt-1 sm:pt-2">
         <span className="text-xs font-bold text-ruby">
           فصل {toPersianDigits(1)} — {station.era}
         </span>
-        <h3 className="font-display text-3xl sm:text-5xl text-primary mt-2 mb-5">
+        <h3 className="font-display text-2xl sm:text-5xl text-primary mt-2 mb-3.5 sm:mb-5">
           {station.title}
         </h3>
-        <div className="space-y-4 text-base sm:text-lg text-primary/90 leading-9 max-w-2xl mx-auto">
+        <div className="space-y-3.5 sm:space-y-4 text-[15px] sm:text-lg text-primary/90 leading-8 sm:leading-9 max-w-2xl mx-auto">
           <p>
             هزاران سال پیش، پیش از آنکه بسیاری از تمدن‌های جهان تقویمی دقیق برای
             گردش آسمان داشته باشند، نیاکان ما در فلات ایران با رصد ستارگان
@@ -110,7 +110,9 @@ export function ChapterMithra() {
             روزها لحظه‌به‌لحظه بلندتر می‌شوند.
           </p>
         </div>
-        <p className="text-sm font-medium text-gold mt-6">{station.highlight}</p>
+        <p className="text-[13px] sm:text-sm font-medium text-gold mt-5 sm:mt-6">
+          {station.highlight}
+        </p>
       </div>
     </motion.article>
   );

@@ -13,9 +13,9 @@ export function WinterCycleBridge() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.35 }}
       transition={{ duration: 0.65 }}
-      className="my-6 sm:my-10 py-8 sm:py-12 px-4 sm:px-8 max-w-4xl mx-auto w-full text-center border-y border-gold/25"
+      className="my-2 sm:my-10 py-6 sm:py-12 px-3 sm:px-8 max-w-4xl mx-auto w-full text-center border-y border-gold/25"
     >
-      <span className="block text-[11px] sm:text-xs font-bold text-gold mb-6">
+      <span className="block text-[11px] sm:text-xs font-bold text-gold mb-5 sm:mb-6">
         گذرگاهِ آفتاب در زمستان ایرانی — روی هر منزل بزنید
       </span>
 

@@ -22,9 +22,9 @@ export function CountdownTimer() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="flex flex-col items-center gap-1.5 border-y border-gold-subtle py-4 px-8"
+        className="flex flex-col items-center gap-1.5 border-y border-gold-subtle py-3.5 sm:py-4 px-5 sm:px-8"
       >
-        <span className="font-nastaliq text-4xl sm:text-5xl font-normal text-gold leading-[1.7]">
+        <span className="font-nastaliq text-3xl sm:text-5xl font-normal text-gold leading-[1.7]">
           یلدا مبارک
         </span>
         <span className="text-xs text-secondary">
@@ -46,21 +46,21 @@ export function CountdownTimer() {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.3 }}
-      className="flex flex-col items-center gap-4"
+      className="flex flex-col items-center gap-3 sm:gap-4"
     >
       <div
-        className="inline-flex items-center divide-x divide-gold-subtle border-y border-gold-subtle py-3.5 px-2 sm:px-6"
+        className="inline-flex items-center divide-x divide-gold-subtle border-y border-gold-subtle py-3 sm:py-3.5 px-1.5 sm:px-6"
         dir="ltr"
       >
         {units.map((unit) => (
           <div
             key={unit.label}
-            className="flex flex-col items-center px-4 sm:px-7"
+            className="flex flex-col items-center px-3 sm:px-7"
           >
-            <span className="text-2xl sm:text-3xl font-light text-primary tabular-nums tracking-tight">
+            <span className="text-xl sm:text-3xl font-light text-primary tabular-nums tracking-tight">
               {padTwoDigitsPersian(unit.value)}
             </span>
-            <span className="text-[11px] text-secondary mt-1">
+            <span className="text-[10px] sm:text-[11px] text-secondary mt-1">
               {unit.label}
             </span>
           </div>

@@ -16,8 +16,8 @@ export function SectionHeader({
   eyebrow,
   title,
   subtitle,
-  titleClassName = "text-4xl sm:text-5xl text-primary",
-  className = "max-w-2xl mb-10 sm:mb-14",
+  titleClassName = "text-3xl sm:text-5xl text-primary",
+  className = "max-w-2xl mb-8 sm:mb-14",
   animated = true,
 }: SectionHeaderProps) {
   const content = (
@@ -29,8 +29,8 @@ export function SectionHeader({
           <span className="w-6 h-px bg-gold/60" aria-hidden="true" />
         </span>
       )}
-      <h2 className={`font-display ${titleClassName} mb-3`}>{title}</h2>
-      <p className="text-sm sm:text-base text-secondary leading-relaxed text-balance">
+      <h2 className={`font-display ${titleClassName} mb-2.5 sm:mb-3`}>{title}</h2>
+      <p className="text-[13px] sm:text-base text-secondary leading-relaxed text-balance">
         {subtitle}
       </p>
     </>

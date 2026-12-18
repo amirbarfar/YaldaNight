@@ -29,7 +29,7 @@ export function SecretsShowcaseSection() {
     <section
       id="secrets"
       onKeyDown={handleKeyDown}
-      className="relative py-20 sm:py-28 px-5 sm:px-8 max-w-6xl mx-auto"
+      className="relative py-14 sm:py-28 px-4 sm:px-8 max-w-6xl mx-auto"
     >
       <SectionHeader
         eyebrow="گنجینه اسرارِ شب چله"
@@ -41,7 +41,7 @@ export function SecretsShowcaseSection() {
       <div
         role="tablist"
         aria-label="فهرست رازهای یلدا"
-        className="grid grid-cols-2 lg:grid-cols-4 border-b border-gold/25 mb-8 sm:mb-10"
+        className="grid grid-cols-2 lg:grid-cols-4 border-b border-gold/25 mb-6 sm:mb-10"
       >
         {facts.map((fact, idx) => {
           const isActive = idx === activeIndex;
@@ -52,12 +52,12 @@ export function SecretsShowcaseSection() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveIndex(idx)}
-              className={`relative group flex items-center gap-3 py-3.5 sm:py-4 px-3 sm:px-4 text-right transition-colors cursor-pointer ${
+              className={`relative group flex items-center gap-2 sm:gap-3 py-3 sm:py-4 px-2 sm:px-4 text-right transition-colors cursor-pointer ${
                 isActive ? "text-primary" : "text-secondary hover:text-primary"
               }`}
             >
               <span
-                className={`font-display text-xl sm:text-2xl tabular-nums transition-colors ${
+                className={`font-display text-base sm:text-2xl tabular-nums transition-colors ${
                   isActive ? "text-ruby" : "text-gold/75 group-hover:text-gold"
                 }`}
               >
@@ -66,7 +66,7 @@ export function SecretsShowcaseSection() {
 
               <div className="min-w-0 flex-1">
                 <span
-                  className={`block text-xs sm:text-sm font-bold truncate ${
+                  className={`block text-[11.5px] sm:text-sm font-bold truncate ${
                     isActive ? "text-ruby" : "text-primary/85"
                   }`}
                 >
@@ -79,7 +79,7 @@ export function SecretsShowcaseSection() {
 
               <FactEmblem
                 emblemKey={fact.emblemKey}
-                className={`w-5 h-5 shrink-0 transition-opacity ${
+                className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-opacity ${
                   isActive ? "opacity-100" : "opacity-50 group-hover:opacity-85"
                 }`}
               />
@@ -97,7 +97,7 @@ export function SecretsShowcaseSection() {
         })}
       </div>
 
-      <div className="relative rounded-3xl overflow-hidden border border-gold/30 bg-main shadow-[0_22px_55px_rgba(31,26,23,0.08)]">
+      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-gold/30 bg-main shadow-[0_22px_55px_rgba(31,26,23,0.08)]">
         <div
           className="absolute inset-0 pointer-events-none select-none"
           aria-hidden="true"
@@ -127,22 +127,22 @@ export function SecretsShowcaseSection() {
         </div>
 
         <div
-          className="absolute inset-3 sm:inset-4 border border-gold/20 rounded-2xl pointer-events-none z-10"
+          className="absolute inset-2.5 sm:inset-4 border border-gold/20 rounded-xl sm:rounded-2xl pointer-events-none z-10"
           aria-hidden="true"
         />
 
-        <div className="relative z-20 p-6 sm:p-10 lg:p-14 text-right">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <div className="flex items-center gap-3">
-              <span className="font-display text-3xl sm:text-4xl text-ruby tabular-nums">
+        <div className="relative z-20 p-5 sm:p-10 lg:p-14 text-right">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-4 sm:mb-6">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <span className="font-display text-2xl sm:text-4xl text-ruby tabular-nums">
                 {padTwoDigitsPersian(activeIndex + 1)}
               </span>
-              <span className="h-4 w-px bg-gold/45" aria-hidden="true" />
+              <span className="h-3.5 sm:h-4 w-px bg-gold/45" aria-hidden="true" />
               <FactEmblem
                 emblemKey={activeFact.emblemKey}
-                className="w-6 h-6 shrink-0"
+                className="w-5 h-5 sm:w-6 sm:h-6 shrink-0"
               />
-              <span className="text-xs sm:text-sm font-medium text-gold">
+              <span className="text-[11px] sm:text-sm font-medium text-gold">
                 {activeFact.eraTag}
               </span>
             </div>
@@ -150,7 +150,7 @@ export function SecretsShowcaseSection() {
             <button
               type="button"
               onClick={openLightbox}
-              className="inline-flex items-center gap-1.5 rounded-full bg-main/85 backdrop-blur-sm border border-gold/35 px-3.5 py-1.5 text-[11px] sm:text-xs font-medium text-primary hover:border-ruby/50 hover:text-ruby transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-main/85 backdrop-blur-sm border border-gold/35 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-medium text-primary hover:border-ruby/50 hover:text-ruby transition-colors cursor-pointer"
             >
               <span>مشاهده کامل نگاره</span>
               <span aria-hidden="true">↗</span>
@@ -164,24 +164,24 @@ export function SecretsShowcaseSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-              className="max-w-3xl space-y-5"
+              className="max-w-3xl space-y-4 sm:space-y-5"
             >
-              <h3 className="font-display text-2xl sm:text-4xl lg:text-[2.6rem] text-primary leading-snug">
+              <h3 className="font-display text-xl sm:text-4xl lg:text-[2.6rem] text-primary leading-snug">
                 {activeFact.question}
               </h3>
 
-              <div className="space-y-4">
-                <p className="text-base sm:text-[17px] text-primary/95 leading-8 sm:leading-9">
+              <div className="space-y-3 sm:space-y-4">
+                <p className="text-[14.5px] sm:text-[17px] text-primary/95 leading-7 sm:leading-9">
                   {activeFact.fact}
                 </p>
-                <p className="text-sm sm:text-base text-primary/80 leading-8">
+                <p className="text-[13px] sm:text-base text-primary/80 leading-7 sm:leading-8">
                   {activeFact.deepDive}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-7 pt-6 border-t border-gold/30">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-7 pt-4 sm:pt-6 border-t border-gold/30">
                 {activeFact.details.map((item) => (
-                  <div key={item.label} className="space-y-1.5">
+                  <div key={item.label} className="space-y-1 sm:space-y-1.5">
                     <span className="block text-xs font-bold text-ruby">
                       {item.label}
                     </span>
@@ -192,7 +192,7 @@ export function SecretsShowcaseSection() {
                 ))}
               </div>
 
-              <div className="pt-2 flex items-start gap-2.5 text-xs sm:text-sm text-primary/90 leading-7">
+              <div className="pt-1 sm:pt-2 flex items-start gap-2.5 text-xs sm:text-sm text-primary/90 leading-6 sm:leading-7">
                 <span className="text-gold shrink-0 mt-0.5" aria-hidden="true">
                   ◆
                 </span>
@@ -204,7 +204,7 @@ export function SecretsShowcaseSection() {
             </motion.article>
           </AnimatePresence>
 
-          <div className="mt-9 pt-5 border-t border-gold/25 flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-6 sm:mt-9 pt-4 sm:pt-5 border-t border-gold/25 flex flex-wrap items-center justify-between gap-4">
             <button
               type="button"
               onClick={() => setActiveIndex(prevIndex)}
