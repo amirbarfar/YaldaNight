@@ -81,7 +81,7 @@ export function AmbientToggle() {
               transition={{ duration: 0.2 }}
               className="text-xs font-bold text-primary group-hover:text-ruby transition-colors truncate max-w-[148px] sm:max-w-[180px]"
             >
-              {isPlaying ? trackName : "پخش نوا"}
+              {isPlaying ? trackName : "پخش نوای یلدا"}
             </motion.span>
           </AnimatePresence>
           <span className="text-[10px] text-secondary truncate max-w-[148px] sm:max-w-[180px]">
