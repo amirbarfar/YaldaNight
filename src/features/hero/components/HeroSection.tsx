@@ -38,7 +38,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative min-h-screen flex flex-col items-center justify-center px-5 sm:px-6 pt-12 pb-24 sm:py-16 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center px-5 sm:px-6 pt-20 pb-20 sm:pt-24 sm:pb-20 overflow-hidden"
     >
       <HeroSideOrnaments scrollYProgress={scrollYProgress} />
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
