@@ -70,7 +70,7 @@ export function FooterSection() {
           </AnimatePresence>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-10 sm:mb-14">
+        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-12 sm:mb-16">
           <button
             type="button"
             onClick={copyPageLink}
@@ -87,27 +87,21 @@ export function FooterSection() {
             بازگشت به آغاز شب ↑
           </button>
         </div>
+      </div>
 
-        <div className="pt-6 sm:pt-8 border-t border-gold-subtle/70 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4">
-          <span className="font-nastaliq text-lg sm:text-2xl font-normal text-ruby leading-[1.9] sm:leading-[2]">
-            یادگارِ کهنِ ایران‌زمین — شبِ پیروزیِ روشنایی بر تاریکی
-          </span>
-          <span className="font-nastaliq text-lg sm:text-2xl font-normal text-gold leading-[1.9] sm:leading-[2]">
-            با مهر و ارادت به فرهنگ، شعر و تاریخِ جاودانِ ایران
-          </span>
-        </div>
-
-        <p className="mt-8 sm:mt-12 text-xs text-secondary/85">
+      <div className="max-w-6xl mx-auto pt-6 sm:pt-7 pb-2 border-t border-gold-subtle/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-secondary/85">
+        <span>مجموعهٔ روایت — آیین شب یلدا</span>
+        <span>
           طراحی و توسعه با مهر توسط{" "}
           <a
             href="https://www.instagram.com/amir.h.barfar/"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-bold text-ruby hover:text-gold transition-colors"
+            className="font-semibold text-gold hover:text-ruby transition-colors"
           >
             امیر برفر
           </a>
-        </p>
+        </span>
       </div>
     </footer>
   );
